@@ -23,9 +23,16 @@ Navigation, data fetching and shared app state belong in the app, never in the l
 | `npm install` | Install everything |
 | `npm run ios` / `npm run android` | Build and open the development app. Expo Go is not used |
 | `npm run storybook` | Component catalog, opened in the same development app |
-| `npm run typecheck` / `npm test` | Checks |
+| `npm run check` | Lint, types and tests together. Run it before every commit |
+| `npm run build:theme` | Rebuilds `src/theme.css` from the Figma snapshot. Never edit that file by hand |
 
 Add packages with `npx expo install <name>` inside `apps/mobile`, so versions match Expo 58. Do not upgrade to the newest npm version on its own.
+
+## Components
+Each has a `README.md` with when to use it and when not.
+`Button`, `Icon`, `Spinner`, `Text`
+
+`apps/mobile/src/app/compare/<name>.tsx` shows a component the way its Figma page does, for checking by eye. Open it with `?theme=light` or `?theme=dark`.
 
 ## Building a screen
 1. Look for a component in the library first. Do not restyle one to imitate another.
@@ -48,7 +55,7 @@ Add packages with `npx expo install <name>` inside `apps/mobile`, so versions ma
 ## Adding a component
 1. Read it in Figma: variants, properties, tokens, light and dark.
 2. Start from the `uniwind` version in React Native Reusables if one exists, then restyle it.
-3. Create `src/components/<name>/` with the component, `.stories.tsx` (every variant and state), `.test.tsx`, `README.md` (when to use it, when not to) and `<name>.figma.ts` (Code Connect template file).
+3. Create `packages/mobile-ui/src/components/<name>/` with the component, `.stories.tsx` (every variant and state), `.test.tsx`, `README.md` (when to use it, when not to) and `<name>.figma.ts` (Code Connect template file).
 4. Export it from `src/index.ts` and record differences from Figma in `FIGMA-FIXES.md`.
 5. Warn the owner if the component is a web pattern rather than a mobile one.
 

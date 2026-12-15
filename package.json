@@ -15,10 +15,17 @@
     "android": "npm run android -w mobile",
     "storybook": "npm run storybook -w mobile",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present",
+    "build:theme": "npm run build:theme -w @vacuumlabs/mobile-ui",
+    "lint": "eslint .",
+    "check": "npm run lint && npm run typecheck && npm run test"
   },
   "overrides": {
     "react-native-svg": "15.16.0",
     "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4"
   }
 }

@@ -1,6 +1,6 @@
 # Mapovanie tém: React Native Reusables ↔ Figma
 
-Stav: **čaká na schválenie.** Kód témy vznikne až potom. Osemmiestne hodnoty majú na konci priehľadnosť.
+Stav: **schválené 15. 12. 2026**, vrátane bielej pre `destructive-foreground`. Z tabuľky vzniká `src/theme.css` príkazom `npm run build:theme`. Osemmiestne hodnoty majú na konci priehľadnosť.
 
 ## 1. Priama zhoda
 Reusables premennú pozná a Figma ju má pod rovnakým názvom.
@@ -37,7 +37,7 @@ Písmo, veľkosti textu, medzery a tiene majú vo Figme rovnakú stupnicu ako Ta
 ## 2. Chýba v Reusables, Figma ju má
 | Premenná v kóde | Figma | Light | Dark |
 |---|---|---|---|
-| `destructive-foreground` | `base/destructive-foreground` | `#fef2f2` | `#fef2f2` |
+| `destructive-foreground` | `base/destructive-foreground` (Figma má `#fef2f2`) | `#ffffff` | `#ffffff` |
 | `success` | `base/success` | `#16a34a` | `#16a34a` |
 | `success-foreground` | `base/success-foreground` | `#f0fdf4` | `#f0fdf4` |
 | `warning` | `base/warning` | `#f97316` | `#ea580c` |
@@ -73,4 +73,4 @@ Písmo, veľkosti textu, medzery a tiene majú vo Figme rovnakú stupnicu ako Ta
 | `calendar` a ostatné `custom/*` | Až keď príde na rad ich komponent |
 
 ## Na rozhodnutie
-`destructive-foreground` je `#fef2f2` a na červenej má v light kontrast 4,41 (treba 4,5). Čistá biela má 4,83, v dark 6,22. Odporúčanie: biela.
+`destructive-foreground` je `#fef2f2` a na červenej má v light kontrast 4,41 (treba 4,5). Čistá biela má 4,83, v dark 6,22. Schválená je biela.

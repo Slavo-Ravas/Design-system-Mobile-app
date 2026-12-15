@@ -5,7 +5,10 @@
   "main": "src/index.ts",
   "types": "src/index.ts",
   "sideEffects": false,
-  "scripts": { "typecheck": "tsc --noEmit" },
+  "scripts": {
+    "build:theme": "node scripts/build-theme.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.figma.json"
+  },
   "peerDependencies": {
     "@gorhom/bottom-sheet": "*",
     "@shopify/flash-list": "*",
@@ -16,5 +19,18 @@
     "react-native-reanimated": "*",
     "react-native-svg": "*",
     "uniwind": "*"
+  },
+  "devDependencies": {
+    "@figma/code-connect": "^2.2.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./src/theme.css"
+  },
+  "dependencies": {
+    "@expo-google-fonts/geist": "^0.4.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
   }
 }

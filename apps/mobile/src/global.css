@@ -1,4 +1,6 @@
 @import 'tailwindcss';
 @import 'uniwind';
 
+@import '@vacuumlabs/mobile-ui/theme.css';
+
 @source '../../../packages/mobile-ui/src';

@@ -98,3 +98,14 @@ Komponent je hotový, keď:
 - je vyskúšaný s čítačkou obrazovky, veľkým písmom a obmedzeným pohybom
 
 Čo sa nedá overiť, napíšem výslovne. TalkBack a VoiceOver v simulátore overím len čiastočne, záverečnú skúšku treba spraviť na skutočnom telefóne. Nakoniec prejdem celú appku na oboch platformách, na malom aj veľkom telefóne.
+
+## Priebeh
+| Krok | Stav |
+|---|---|
+| 0. Dokumenty | Hotové |
+| 1. Dôkaz, že stack funguje | Balíky sa zostavia a testy prejdú. Na simulátore a emulátore zatiaľ neoverené |
+| 2. Mapovacia tabuľka | Schválená |
+| 3. Téma, Text, Icon, Spinner | Kód hotový. Na zariadeniach neoverené. Code Connect pre Text a Icon chýba |
+| 4. Button | Kód hotový, s Figmou porovnaný len v prehliadači. Čaká na iOS a Android |
+
+`react-native-web` slúži iba na rýchly náhľad v prehliadači počas vývoja. Web nie je cieľová platforma.

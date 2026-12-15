@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "web-preview", "runtimeExecutable": "npm", "runtimeArgs": ["exec", "-w", "mobile", "--", "expo", "start", "--web", "--port", "8090"], "port": 8090 }
+  ]
+}

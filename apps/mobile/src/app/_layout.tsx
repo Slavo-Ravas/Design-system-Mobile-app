@@ -1,9 +1,10 @@
 import '../global.css';
-import { Geist_400Regular } from '@expo-google-fonts/geist/400Regular';
-import { Geist_600SemiBold } from '@expo-google-fonts/geist/600SemiBold';
+
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import { fonts } from '@vacuumlabs/mobile-ui';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
+import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Uniwind } from 'uniwind';
 
@@ -11,13 +12,15 @@ import { Uniwind } from 'uniwind';
 Uniwind.setTheme('light');
 
 export default function RootLayout() {
-  const [loaded] = useFonts({ Geist_400Regular, Geist_600SemiBold });
+  const [loaded] = useFonts(fonts);
   if (!loaded) return null;
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView style={styles.root}>
       <BottomSheetModalProvider>
-        <Stack />
+        <Stack screenOptions={{ headerShown: false }} />
       </BottomSheetModalProvider>
     </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({ root: { flex: 1 } });
