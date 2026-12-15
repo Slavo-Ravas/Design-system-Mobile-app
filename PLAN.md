@@ -1,0 +1,100 @@
+# PLAN: Figma dizajn systém → React Native knižnica + VL Mobile Kit
+
+## Context
+Figma súbor „Mobile App Library“ (`9mpQpAPVTVY6FsxGdLL8Yu`) má dobrý základ tokenov, ale nemá kód a agenti ho nevedia správne použiť: popis má jediný komponent mimo ikon. Cieľom je jeden repozitár s knižnicou komponentov a ukážkovou appkou pre iOS a Android. Figma je zdroj pravdy a agenti z knižnice vedia stavať bez hádania.
+
+## Tvoje rozhodnutia
+| Téma | Rozhodnutie |
+|---|---|
+| Písmo | Geist (licencia SIL OFL), váhy Regular, Medium, SemiBold, Bold |
+| Téma | Predvolená vždy light, dark sa zapína v nastaveniach appky |
+| Dotyk | Input, Select a stredný textový Button 48. Malé prvky vyzerajú ako vo Figme, dotyková plocha sa rozšíri na 48 |
+| Prvá vlna | Základ pre formuláre (nižšie). Na webové komponenty vždy upozorniť |
+| Ikony | Lucide + značkové a vlastné ikony z Figmy ako SVG |
+| Balík / appka | `@vacuumlabs/mobile-ui` (súkromný) / VL Mobile Kit |
+| Systémy | iOS 16.4+, Android 10+ |
+| Platformy | Rovnaký vzhľad, natívne správanie |
+| Kontrast success, warning, info | Nechať podľa Figmy, zapísať ako známy nedostatok prístupnosti |
+| Pressed, Disabled, Loading | Presne podľa Figmy (60 %, 50 %, 50 % + spinner). Doplní sa iba chýbajúci Focused |
+| Opravy Figmy | Claude pripraví zmeny a texty, do Figmy zapíše až po výslovnom áno |
+
+## Čo potrebujem od teba pred krokom 1
+1. Nainštalovať **Xcode 26.4+** z App Store a **Android Studio** (s jedným emulátorom). Na Macu teraz nie sú.
+2. Spustiť príkazy, ktoré pýtajú heslo alebo súhlas s licenciou. Dám ti presné znenie.
+
+PLAN.md, CLAUDE.md, tokeny a mapovacia tabuľka vzniknú aj bez nich. Button sa bez nich nedá označiť za hotový.
+
+## Stack
+Verzie určuje Expo 58 cez `npx expo install`, nie „latest“ z npm.
+
+- Expo 58, React Native 0.88, React 19.3, Reanimated 4.7, Gesture Handler 3.3, FlashList 2.3
+- Uniwind 1.14 (bezplatná verzia) + Tailwind 4.3
+- Komponenty z vetvy `uniwind` v React Native Reusables, skopírované a prestylované
+- Gorhom Bottom Sheet 5.2, Storybook 11, Jest + `jest-expo`, React Native Testing Library 14
+- TypeScript vo verzii zo šablóny Expo (TypeScript 7 až keď ho podporia lint nástroje)
+- npm workspaces, vlastný development build namiesto Expo Go
+
+Expo 59 nepoužijem: je na npm šesť dní a nie je označené ako stabilné.
+
+### Riziká, ktoré overí krok 1
+| Riziko | Čo urobím, ak zlyhá |
+|---|---|
+| Bottom Sheet uvádza podporu Reanimated 3 a Gesture Handler 2, Expo 58 má 4.7 a 3.3; má otvorené chyby | Zastavím sa, ukážem chybu a odporučím opravu alebo náhradu. Nič nevymením potichu |
+| Storybook 11 s Uniwind nie je zdokumentovaný | Najprv oprava konfigurácie, potom sa ozvem |
+| Medzery v názve tohto priečinka môžu rozbiť iOS build | Požiadam ťa o premenovanie priečinka |
+| Reusables sú testované na Expo 56 | Rozdiely opravím v skopírovanom kóde |
+
+## Štruktúra
+```
+PLAN.md, CLAUDE.md, FIGMA-FIXES.md
+packages/mobile-ui/       tokeny a komponenty, nič iné
+  tokens/figma-variables.json   snímka premenných z Figmy
+  scripts/build-theme           vyrobí theme.css z tokenov
+  src/theme.css                 generované, needituje sa ručne
+  src/components/<nazov>/       komponent, stories, testy, README, *.figma.ts
+  src/icons/                    značkové a vlastné SVG
+apps/mobile/              Expo Router, TanStack Query a Form, Zustand, Storybook
+```
+- Automatická kontrola (lint) zakáže v knižnici navigáciu, dáta a stav appky, aj napevno zadané farby a rozmery.
+- Tokeny čítam z Figmy cez MCP pripojenie, lebo API na premenné je len pre Enterprise. Aktualizácia je príkaz pre agenta, popísaný v CLAUDE.md.
+
+## Pravidlá prekladu z Figmy
+- Názov vlastnosti → prop v camelCase. Dvojica `Show Left Icon` + `Left Icon` → jeden voliteľný prop `leftIcon`.
+- `Disabled` a `Loading` zo `State` → `disabled`, `loading`. Pressed a Focused rieši kód.
+- **Button:** `size` (large, medium, small), `variant`, `buttonText`, `leftIcon`, `rightIcon`, `version` (text, icon), `disabled`, `loading`. Ikonový Button musí mať popis pre čítačku obrazovky.
+- Kolízie (Alert `Title` a `Description`, Chip `Label` a `Icon`) sa zlúčia do jedného voliteľného propu.
+- Line height sa prepočíta na body, každá váha písma je samostatný súbor (nutné na Androide), výšky sú minimálne, aby väčšie písmo nič neorezalo.
+- Rozdiel medzi Figmou a kódom sa vždy zapíše do `FIGMA-FIXES.md`.
+
+## Upozornenie: čo je skôr pre web
+- **V prvej vlne:** rozbaľovacie menu pri `Select`. Na mobile sa otvorí ako bottom sheet.
+- **Neskôr, rozhodneme spolu:** Table, Pagination, Scroll Area, Combobox, Button Group, viacstĺpcový a `Persian` kalendár, hover stavy, sidebar tokeny, breakpointy v Carousel.
+- **Nestavať:** Native Components (klávesnica, Face ID, status bar). Sú to makety, appka použije systémové.
+
+## Postup
+0. **Dokumenty.** Git repozitár (len lokálne), `PLAN.md` po slovensky, `CLAUDE.md` po anglicky pre agentov, `FIGMA-FIXES.md` s auditom a prioritami.
+1. **Dôkaz, že stack funguje.** Prázdna appka a Storybook na iOS aj Androide. Skúška: trieda z knižnice, light/dark, Geist, bottom sheet s inputom a klávesnicou, zoznam, jeden test.
+2. **STOP 1: mapovacia tabuľka.** Premenné Reusables ↔ tvoje tokeny v light a dark, vrátane toho, čo chýba na oboch stranách. Až potom kód témy.
+3. **Téma**, základné komponenty Text a Icon, Spinner.
+4. **STOP 2: Button** vedľa Figmy v light a dark na iOS aj Androide, s Code Connect súborom `button.figma.ts` a návrhom opráv vo Figme.
+5. **Zvyšok prvej vlny** v dlhých blokoch:
+   - Input, Field, Textarea, Select
+   - Checkbox, Radio, Switch
+   - Card, Badge, Alert, Divider
+   - Bottom Sheet, Top Bar, Bottom Navigation
+6. **Appka:** zoznam komponentov, prepínač témy, vzorové prihlásenie, zoznam, detail a nastavenia. Dáta sú ukážkové, bez servera.
+7. **STOP 3: čokoľvek, čo opúšťa počítač.** GitHub, Code Connect, cloud build, obchody. Prihlásenie a publikovanie spúšťaš ty, dám ti príkazy.
+
+Commit po každom komponente. Zastavím sa aj vtedy, keď som zablokovaný alebo treba zmeniť niečo schválené.
+
+## Obsah CLAUDE.md
+Čo je kde, príkazy, tabuľka tokenov, zoznam komponentov s „kedy použiť / kedy nie“, pravidlá názvov, postup pridania komponentu, definícia hotového, známe nedostatky kontrastu, zákazy (webové elementy, napevno zadané hodnoty, zápis do Figmy a publikovanie bez súhlasu).
+
+## Overenie
+Komponent je hotový, keď:
+- typová kontrola, lint a testy prejdú (`npm run check`)
+- má stories pre všetky varianty a stavy, README a Code Connect súbor
+- je porovnaný s Figmou v light a dark na iOS simulátore aj Android emulátore
+- je vyskúšaný s čítačkou obrazovky, veľkým písmom a obmedzeným pohybom
+
+Čo sa nedá overiť, napíšem výslovne. TalkBack a VoiceOver v simulátore overím len čiastočne, záverečnú skúšku treba spraviť na skutočnom telefóne. Nakoniec prejdem celú appku na oboch platformách, na malom aj veľkom telefóne.
