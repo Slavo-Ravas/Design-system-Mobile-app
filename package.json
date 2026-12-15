@@ -1,0 +1,24 @@
+{
+  "name": "vl-mobile-kit",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "npm run start -w mobile",
+    "ios": "npm run ios -w mobile",
+    "android": "npm run android -w mobile",
+    "storybook": "npm run storybook -w mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "overrides": {
+    "react-native-svg": "15.16.0",
+    "react-dom": "19.3.0"
+  }
+}

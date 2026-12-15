@@ -17,3 +17,4 @@ apps/mobile/android/
 *.mobileprovision
 *.keystore
 .claude/settings.local.json
+apps/mobile/.rnstorybook/storybook.requires.ts
