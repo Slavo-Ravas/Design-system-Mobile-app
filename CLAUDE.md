@@ -3,6 +3,9 @@
 A React Native component library (`@vacuumlabs/mobile-ui`) and an iOS/Android app that uses it.
 Figma is the source of truth: file key `9mpQpAPVTVY6FsxGdLL8Yu`. The owner is a designer, so explain choices in plain language. Decisions and progress live in `PLAN.md`.
 
+## Working with the owner
+The owner wants to use the terminal as little as possible. Run commands yourself. When something needs the owner, give click-by-click steps in an app (Xcode, Android Studio, a website) first. Offer a terminal command only when there is no other way, one at a time, and say what it does.
+
 ## Where things are
 | Path | What |
 |---|---|
@@ -58,4 +61,4 @@ Type checks, linting and tests pass, and the component was compared with Figma i
 
 ## Never
 - Write to Figma, push to GitHub, publish Code Connect, start a cloud build or submit to a store without an explicit yes from the owner.
-- Handle passwords, tokens or signing certificates. Give the owner the exact command to run instead.
+- Handle passwords, tokens or signing certificates. The owner does sign-ins and publishing.
