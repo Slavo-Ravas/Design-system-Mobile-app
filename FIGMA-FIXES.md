@@ -78,6 +78,7 @@ Pribúdajú pri každom komponente.
 | Top Bar, Bottom Navigation | – | Text rastie so systémom najviac na 150 % | Inak by z popisku ostalo „L…“ |
 | Text | H1 je ExtraBold | Bold | ExtraBold nie je medzi štyrmi váhami |
 | Spinner | `Icon` sa dá vymeniť | Vždy LoaderCircle | Jeden vzhľad čakania v celej appke |
+| Alert | Vo farebnom Alerte v dark nevidno tlačidlo (biela na svetlej) | Tlačidlo má tmavé pozadie | Inak sa nedá prečítať. Vyriešia to tmavé pozadia Alertu |
 | Accordion | Až 8 pevných položiek ako prepínače | `items`, ľubovoľný počet | Obsah prichádza z dát |
 | Avatar | – | Iniciály nerastú so systémovým písmom | Kruh má pevnú veľkosť |
 | Blockquote | Kurzíva | Bez kurzívy | Geist v appke kurzívu nemá |

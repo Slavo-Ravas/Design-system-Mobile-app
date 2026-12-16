@@ -111,7 +111,8 @@ Komponent je hotový, keď:
 | 5. Zvyšok prvej vlny | Hotové 16. 12. 2026: Input, Field, Textarea, Select, Checkbox, RadioButton, Switch, Card, Badge, Alert, Divider, Bottom Sheet, Top Bar, Bottom Navigation. Porovnané s Figmou v light a dark na iOS aj Androide, vyskúšané s najväčším písmom. VoiceOver, TalkBack a obmedzený pohyb treba skúsiť na telefóne |
 | 5b. Zvyšné komponenty | Hotové 16. 12. 2026: všetko ostatné z Figmy okrem Persian kalendára, Cursor, Emoji a Native Components. Porovnané v light a dark na iOS aj Androide, vyskúšané s veľkým písmom. VoiceOver, TalkBack a obmedzený pohyb treba skúsiť na telefóne |
 | 5c. Presné meranie | Hotové 16. 12. 2026: 147 ukážok zmeraných na bod oproti Figme v light a dark na iOS aj Androide, grafy, sheet, toast a karusel porovnané obrázkom. Opravené odchýlky sú v histórii, vedomé rozdiely vo `FIGMA-FIXES.md` |
-| 6. Appka | Ďalší krok. Zatiaľ len zoznam porovnávacích obrazoviek |
+| 6. Appka | Hotové 16. 12. 2026: malá appka na firemné výdavky (prihlásenie, prehľad, zoznam, detail, nový výdavok, knižnica komponentov, nastavenia s témou). Dáta sú ukážkové, po reštarte sa vrátia na začiatok. Prejdená na iPhone 18 Pro a Android emulátore v light a dark, časť obrazoviek aj s veľkým písmom (Android). Malý telefón a čítačky obrazovky neoverené |
+| 7. STOP 3 | Čaká na rozhodnutie, čo a kam zverejniť |
 
 `react-native-web` slúži iba na rýchly náhľad v prehliadači počas vývoja. Web nie je cieľová platforma.
 

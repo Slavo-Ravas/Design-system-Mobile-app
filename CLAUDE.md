@@ -65,6 +65,22 @@ Web patterns kept because they are in Figma: `Table`, `Pagination`, vertical `Sc
 
 `compare/measure` draws 147 specimens at their Figma size and sends real positions, sizes, colors and fonts to `apps/mobile/scripts/figma-compare`. After changing a component run `node apps/mobile/scripts/figma-compare/recv.mjs` in the background, then `bash apps/mobile/scripts/figma-compare/run.sh ios light` (also `android`, `dark`). Remaining differences must be listed in `FIGMA-FIXES.md`. Looking at screenshots is not enough.
 
+## The sample app
+A small tracker of company expenses. Everything is made up and kept in memory, there is no server and sign-in accepts any email and a password of 8 characters.
+| Path in `apps/mobile/src` | What |
+|---|---|
+| `app/sign-in.tsx`, `app/(tabs)`, `app/expense`, `app/catalog` | Screens. `app/_layout.tsx` decides what is open to a signed-in person |
+| `app/compare` | Checking screens. They stay outside the sign-in guard so the measuring works |
+| `features/<name>` | Data, queries and stores of one feature |
+| `lib/screen.tsx` | `Screen`: top bar, scrolling, keyboard and a fixed button at the bottom. Start a new screen with it |
+| `lib/go-back.ts` | `goBack()` for every back button. It also works when the screen was opened from a link |
+| `app.test.tsx` | Tests of whole flows |
+
+- Server data goes through TanStack Query, forms through TanStack Form, only settings through Zustand.
+- Open a screen that has a form as a normal screen, not as a native modal. A native modal covers toasts and bottom sheets.
+- The "No connection" switch in Settings makes every request fail, for checking error states.
+- A list where new rows come to the top needs `maintainVisibleContentPosition={{ disabled: true }}`, otherwise FlashList hides them.
+
 ## Building a screen
 1. Look for a component in the library first. Do not restyle one to imitate another.
 2. Import from `@vacuumlabs/mobile-ui`, not from deep paths. Only the large icon sets have their own: `/flags`, `/payment-icons`, `/crypto-icons`, `/brand-icons`, `/store-badges`.

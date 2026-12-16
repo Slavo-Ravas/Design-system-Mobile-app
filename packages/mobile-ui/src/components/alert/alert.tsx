@@ -62,7 +62,16 @@ export function Alert({ variant = 'default', title, description, icon, buttonTex
           )}
         </View>
       </View>
-      {buttonText && <Button size="small" variant="outline" buttonText={buttonText} onPress={onButtonPress} />}
+      {buttonText && (
+        <Button
+          size="small"
+          variant="outline"
+          buttonText={buttonText}
+          onPress={onButtonPress}
+          // Colored alerts stay light in dark, where the outline button is white text without a background.
+          className={variant === 'default' ? undefined : 'dark:bg-background'}
+        />
+      )}
     </View>
   );
 }

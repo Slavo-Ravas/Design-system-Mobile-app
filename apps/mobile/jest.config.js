@@ -7,8 +7,8 @@ module.exports = {
   roots: ['<rootDir>/src', '<rootDir>/../../packages/mobile-ui/src'],
   // Worklets and Reanimated run natively. Their resolver picks the versions meant for tests.
   resolver: 'react-native-reanimated/jest/resolver.js',
-  // Uniwind ships untranspiled code, so it has to be compiled for the tests.
-  transformIgnorePatterns: preset.transformIgnorePatterns.map((p) => p.replace('(?!', '(?!uniwind|')),
+  // Uniwind and FlashList ship untranspiled code, so they have to be compiled for the tests.
+  transformIgnorePatterns: preset.transformIgnorePatterns.map((p) => p.replace('(?!', '(?!uniwind|@shopify/flash-list|')),
   moduleNameMapper: {
     // Gestures and layout do not run in tests. The mock renders what is inside the sheet.
     '^@gorhom/bottom-sheet$': '@gorhom/bottom-sheet/mock',

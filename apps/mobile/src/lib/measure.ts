@@ -46,5 +46,5 @@ export function measureTree(root: unknown): Measured[] {
 }
 
 export function report(name: string, data: unknown) {
-  return fetch(`http://localhost:8099/${Platform.OS}-${name}`, { method: 'POST', body: JSON.stringify(data) });
+  return fetch(`http://localhost:8099/${Platform.OS}-${name}`, { method: 'POST', body: JSON.stringify(data) }).catch(() => console.warn('Start scripts/figma-compare/recv.mjs first.'));
 }
