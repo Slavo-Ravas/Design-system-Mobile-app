@@ -3,8 +3,9 @@ export type Point = { x: number; y: number };
 /** Round numbers for the grid that cover all values and zero. */
 export function niceScale(values: number[], lines = 4) {
   const low = Math.min(0, ...values);
-  const high = Math.max(0, ...values);
-  const rough = (high - low || 1) / lines;
+  // With zeros only, the axis still needs some height.
+  const high = Math.max(0, ...values) || (low === 0 ? 1 : 0);
+  const rough = (high - low) / lines;
   const power = 10 ** Math.floor(Math.log10(rough));
   const step = ([1, 2, 2.5, 5, 10].find((n) => n * power >= rough) ?? 10) * power;
   const min = Math.floor(low / step) * step;

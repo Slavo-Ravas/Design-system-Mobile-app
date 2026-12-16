@@ -14,3 +14,13 @@ Turns one option on or off, independent of the others.
 - The whole row can be pressed. Without `label` it does not compile until it has `accessibilityLabel`.
 - `box` draws a border around the row. `controlPosition="right"` moves the checkbox to the other side.
 - Keep at least 16 points between rows without a description, so their touch areas do not overlap.
+
+## CheckboxGroup
+
+Checkboxes that belong together, with a name for screen readers.
+
+```tsx
+<CheckboxGroup accessibilityLabel="Notifications">
+  <Checkbox label="E-mail" checked={email} onCheckedChange={setEmail} />
+</CheckboxGroup>
+```

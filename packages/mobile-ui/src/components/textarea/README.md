@@ -12,3 +12,14 @@ Text with more than one line.
 ```
 
 It grows with the text. Give it `className="max-h-40"` to make it scroll inside instead.
+
+## Addons
+
+`topAddon` and `bottomAddon` are rows inside the frame, for example a counter and a Send button.
+
+```tsx
+<Textarea
+  accessibilityLabel="Message"
+  bottomAddon={<Text variant="muted">{text.length}/280</Text>}
+/>
+```

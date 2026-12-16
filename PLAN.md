@@ -68,7 +68,8 @@ apps/mobile/              Expo Router, TanStack Query a Form, Zustand, Storybook
 
 ## Upozornenie: čo je skôr pre web
 - **V prvej vlne:** rozbaľovacie menu pri `Select`. Na mobile sa otvorí ako bottom sheet.
-- **Neskôr, rozhodneme spolu:** Table, Pagination, Scroll Area, Combobox, Button Group, viacstĺpcový a `Persian` kalendár, hover stavy, sidebar tokeny, breakpointy v Carousel.
+- **Postavené a prispôsobené mobilu:** Table, Pagination, Scroll Area, Combobox, Button Group, viacmesačný kalendár, Carousel. README každého hovorí, kedy ho nepoužiť.
+- **Nepostavené:** `Persian` kalendár, hover stavy, sidebar tokeny, Cursor, Emoji.
 - **Nestavať:** Native Components (klávesnica, Face ID, status bar). Sú to makety, appka použije systémové.
 
 ## Postup
@@ -108,6 +109,7 @@ Komponent je hotový, keď:
 | 3. Téma, Text, Icon, Spinner | Hotové na oboch systémoch v rámci Buttonu. Samostatné porovnanie Text a Code Connect pre Text a Icon chýba |
 | 4. Button | Porovnaný s Figmou v light a dark na iOS aj Androide. Schválený 16. 12. 2026 |
 | 5. Zvyšok prvej vlny | Hotové 16. 12. 2026: Input, Field, Textarea, Select, Checkbox, RadioButton, Switch, Card, Badge, Alert, Divider, Bottom Sheet, Top Bar, Bottom Navigation. Porovnané s Figmou v light a dark na iOS aj Androide, vyskúšané s najväčším písmom. VoiceOver, TalkBack a obmedzený pohyb treba skúsiť na telefóne |
+| 5b. Zvyšné komponenty | Hotové 16. 12. 2026: všetko ostatné z Figmy okrem Persian kalendára, Cursor, Emoji a Native Components. Porovnané v light a dark na iOS aj Androide, vyskúšané s veľkým písmom. VoiceOver, TalkBack a obmedzený pohyb treba skúsiť na telefóne |
 | 6. Appka | Ďalší krok. Zatiaľ len zoznam porovnávacích obrazoviek |
 
 `react-native-web` slúži iba na rýchly náhľad v prehliadači počas vývoja. Web nie je cieľová platforma.
@@ -117,4 +119,5 @@ Komponent je hotový, keď:
 - Tlačidlo Späť na Androide zatvára sheet. Rieši to komponent Bottom Sheet.
 - Sheet, ktorý ešte nebol otvorený, sa nesmie zatvárať (`dismiss`), inak sa už nikdy neotvorí.
 - Ikony nerastú s veľkým systémovým písmom. Zatiaľ ponechané, texty pri nich rastú.
-- Input - Complex (popisok vnútri poľa, predvoľba telefónu) nie je v prvej vlne.
+- Keď prvku na Androide neskôr pribudne pozadie, môže stratiť zaoblenie. Pomôže nový `key` pri zmene (Calendar).
+- Sady ikon majú spolu asi 2 MB, preto sa importujú zvlášť (`@vacuumlabs/mobile-ui/flags`).

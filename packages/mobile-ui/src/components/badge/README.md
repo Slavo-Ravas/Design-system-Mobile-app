@@ -11,3 +11,11 @@ A short status or category. It cannot be pressed.
 ```
 
 White text on `success`, `pending`, `info` and `verified` has low contrast. The color must not be the only place that carries the information.
+
+## BadgeNumber
+
+A small count, for example of unread messages. Over 99 it shows `99+`. It is never alone: the name of the tab or row it belongs to should include the number for screen readers.
+
+```tsx
+<BadgeNumber badgeText={3} variant="error" />
+```

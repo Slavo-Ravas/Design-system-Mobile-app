@@ -1,5 +1,20 @@
 import {
-  ButtonGroup, CheckboxGroup, Checkbox, Chip, FloatingButton, InputButtonGroup, Pagination, Slider, Switch, SwitchGroup, Tabs, toast, Toggle, ToggleGroup, Button, type ToastOptions,
+  ButtonGroup,
+  CheckboxGroup,
+  Checkbox,
+  Chip,
+  FloatingButton,
+  InputButtonGroup,
+  Pagination,
+  Slider,
+  Switch,
+  SwitchGroup,
+  Tabs,
+  toast,
+  Toggle,
+  ToggleGroup,
+  Button,
+  type ToastOptions,
 } from '@vacuumlabs/mobile-ui';
 import { Bold, Circle, Italic, Plus, Underline } from 'lucide-react-native';
 import { useState } from 'react';
@@ -29,7 +44,7 @@ export default function CompareActions() {
         {(['primary', 'secondary'] as const).map((variant) =>
           [on, !on].map((selected, index) => (
             <Chip key={`${variant}${index}`} variant={variant} selected={selected} icon={Circle} label="Text" onSelectedChange={() => setOn(!on)} />
-          )),
+          ))
         )}
       </View>
       <Tabs items={tabs} value={tab} onValueChange={setTab} />
@@ -64,7 +79,12 @@ export default function CompareActions() {
           ]}
         />
       ))}
-      <InputButtonGroup accessibilityLabel="Web" placeholder="Type something" startButton={{ buttonText: 'Button', onPress: noop }} endButton={{ icon: Plus, accessibilityLabel: 'Add', onPress: noop }} />
+      <InputButtonGroup
+        accessibilityLabel="Web"
+        placeholder="Type something"
+        startButton={{ buttonText: 'Button', onPress: noop }}
+        endButton={{ icon: Plus, accessibilityLabel: 'Add', onPress: noop }}
+      />
       <View className="flex-row items-center gap-4">
         <FloatingButton buttonText="Button" leftIcon={Plus} onPress={noop} />
         <FloatingButton leftIcon={Plus} accessibilityLabel="Add" onPress={noop} />
@@ -82,7 +102,13 @@ export default function CompareActions() {
       <Pagination page={page} pageCount={10} onPageChange={setPage} />
       <Pagination showLabels page={page} pageCount={10} onPageChange={setPage} />
       {toasts.map((type) => (
-        <Button key={type} size="small" variant="outline" buttonText={`Toast ${type}`} onPress={() => toast({ type, title: 'Title Text', description: 'Description', action: { label: 'Undo', onPress: noop } })} />
+        <Button
+          key={type}
+          size="small"
+          variant="outline"
+          buttonText={`Toast ${type}`}
+          onPress={() => toast({ type, title: 'Title Text', description: 'Description', action: { label: 'Undo', onPress: noop } })}
+        />
       ))}
     </CompareScreen>
   );

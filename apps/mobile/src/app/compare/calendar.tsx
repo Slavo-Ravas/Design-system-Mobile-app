@@ -18,10 +18,24 @@ export default function CompareCalendar() {
   return (
     <CompareScreen>
       <Calendar value={date} onValueChange={setDate} />
-      <Calendar monthAndYearSelector showWeekNumbers weekStartsOn={1} locale="sk" value={date} onValueChange={setDate} isUnavailable={(d) => d.getDate() === 15} />
+      <Calendar
+        monthAndYearSelector
+        showWeekNumbers
+        weekStartsOn={1}
+        locale="sk"
+        value={date}
+        onValueChange={setDate}
+        isUnavailable={(d) => d.getDate() === 15}
+      />
       <Calendar mode="range" numberOfMonths={2} defaultMonth={january} value={range} onValueChange={setRange} />
       <Calendar defaultMonth={january} value={date} onValueChange={setDate} extraText={(d) => `$${90 + (d.getDate() % 5) * 10}`} />
-      <TimePresets accessibilityLabel="Time" times={['9:00', '9:30', '10:00', '10:30', '11:00', '11:30']} unavailable={['10:00']} value={time} onValueChange={setTime} />
+      <TimePresets
+        accessibilityLabel="Time"
+        times={['9:00', '9:30', '10:00', '10:30', '11:00', '11:30']}
+        unavailable={['10:00']}
+        value={time}
+        onValueChange={setTime}
+      />
       <Table
         caption="Caption text"
         rows={invoices}

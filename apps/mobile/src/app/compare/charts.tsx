@@ -5,7 +5,14 @@ import { CompareScreen } from '../../lib/compare-screen';
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 const one = [186, 305, 237, 73, 209, 214].map((v, i) => ({ label: months[i] as string, values: [v] }));
-const two = [[186, 80], [305, 200], [237, 120], [73, 190], [209, 130], [214, 140]].map((values, i) => ({ label: months[i] as string, values }));
+const two = [
+  [186, 80],
+  [305, 200],
+  [237, 120],
+  [73, 190],
+  [209, 130],
+  [214, 140],
+].map((values, i) => ({ label: months[i] as string, values }));
 const series = [{ label: 'Item 1' }, { label: 'Item 2' }];
 const parts = [275, 200, 187, 173, 90].map((value, i) => ({ label: `Item ${i + 1}`, value }));
 

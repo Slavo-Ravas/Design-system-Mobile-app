@@ -24,30 +24,48 @@ Navigation, data fetching and shared app state belong in the app, never in the l
 | `npm run ios` / `npm run android` | Build and open the development app. Expo Go is not used |
 | `npm run storybook` | Component catalog, opened in the same development app |
 | `npm run check` | Lint, types and tests together. Run it before every commit |
+| `npm run build:icons` | Rebuilds the icon sets from `packages/mobile-ui/assets/figma` |
 | `npm run build:theme` | Rebuilds `src/theme.css` from the Figma snapshot. Never edit that file by hand |
 
 Add packages with `npx expo install <name>` inside `apps/mobile`, so versions match Expo 58. Do not upgrade to the newest npm version on its own.
 
 ## Components
 Each has a `README.md` with when to use it and when not.
-`Alert`, `Badge`, `BottomNavigation`, `BottomSheet`, `Button`, `Card`, `Checkbox`, `Divider`, `Field`, `Icon`, `Input`, `RadioButton` (with `RadioGroup`), `Select`, `Spinner`, `Switch`, `Text`, `Textarea`, `TopBar`
+| Group | Components |
+|---|---|
+| Actions | `Button`, `ButtonGroup`, `InputButtonGroup`, `FloatingButton`, `Chip`, `Toggle`, `ToggleGroup` |
+| Forms | `Field`, `FieldSeparator`, `Input`, `InputAddonButton`, `InputCheck`, `InputComplex`, `InputOTP`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `CheckboxGroup`, `RadioButton`, `RadioGroup`, `Switch`, `SwitchGroup`, `Slider`, `DatePicker`, `TimePicker`, `SearchInput` |
+| Navigation | `TopBar`, `SearchBar`, `SearchTopBar`, `BottomNavigation`, `Tabs`, `Pagination` |
+| Content | `Text`, `Icon`, `Card`, `Item`, `ItemMedia`, `ItemGroup`, `ActionItem`, `ActionItemGroup`, `Avatar`, `AvatarGroup`, `Badge`, `BadgeNumber`, `Accordion`, `Carousel`, `Calendar`, `TimePresets`, `Table`, `AspectRatio`, `ScrollArea`, `Divider`, `List`, `Blockquote`, `Code`, `InlineCode` |
+| Feedback | `Alert`, `toast()`, `BottomSheet`, `Empty`, `Progress`, `Skeleton`, `Spinner` |
+| Charts | `BarChart`, `LineChart`, `AreaChart`, `PieChart`, `RadarChart`, `RadialChart`, `ChartCard`, `ChartLegend`, `ChartTooltip` |
+| Icon sets, own import paths | `Flag`, `PaymentIcon`, `CryptoIcon`, `BrandIcon`, `StoreBadge` (see `src/icon-sets/README.md`) |
 
-`MobileUIProvider` wraps the whole app once. `BottomSheet` and `Select` need it.
+Web patterns kept because they are in Figma: `Table`, `Pagination`, vertical `ScrollArea`, `Combobox`, `ButtonGroup`. Prefer a list, loading while scrolling, `Select` or one `Button`.
+
+`MobileUIProvider` wraps the whole app once. `BottomSheet`, `Select`, `Combobox`, `DatePicker`, `TimePicker` and `toast()` need it.
 
 | Choosing | Use |
 |---|---|
 | One of 2–4 options | `RadioButton` |
-| One of 5 or more | `Select` |
+| One of 5 to 15 | `Select` |
+| One or more of a long list | `Combobox` |
 | Any number of options | `Checkbox` |
 | A setting that applies at once | `Switch` |
 | Error of one field | `errorText` of `Field` |
 | Message for the whole screen | `Alert` |
+| Confirming what just happened | `toast()` |
+| Filter above a list | `Chip` |
+| Parts of one screen | `Tabs` |
+| Row that leads somewhere | `ActionItem` |
+| First loading of a screen | `Skeleton` |
+| Nothing to show | `Empty` |
 
-`apps/mobile/src/app/compare/` has screens that show components the way their Figma pages do (`button`, `form`, `controls`, `display`, `navigation`, `sheet`), for checking by eye. Open one with `?theme=light` or `?theme=dark`.
+`apps/mobile/src/app/compare/` has screens that show components the way their Figma pages do (`button`, `form`, `controls`, `display`, `navigation`, `sheet`, `content`, `actions`, `inputs`, `calendar`, `charts`, `icons`), for checking by eye. Open one with `?theme=light` or `?theme=dark`, scroll with `&y=800`.
 
 ## Building a screen
 1. Look for a component in the library first. Do not restyle one to imitate another.
-2. Import from `@vacuumlabs/mobile-ui`, not from deep paths.
+2. Import from `@vacuumlabs/mobile-ui`, not from deep paths. Only the large icon sets have their own: `/flags`, `/payment-icons`, `/crypto-icons`, `/brand-icons`, `/store-badges`.
 3. Style with token classes such as `bg-background` and `text-muted-foreground`. The same class works in light and dark.
 4. If something is missing, say so and propose it. Do not build a one-off copy in the app.
 
@@ -63,7 +81,8 @@ Each has a `README.md` with when to use it and when not.
 - The `focus:` class does nothing on a `Pressable` in the app. Track focus with `onFocus` and `onBlur`, as Button does, and draw the ring from `focus-ring`.
 - Anything that fades as a whole with `opacity-*` needs `needsOffscreenAlphaCompositing`. Without it Android fades the background and the text separately.
 - Text that a screen reader hears but nobody sees (Back, Close) is a prop with an English default. The app translates it.
-- Text in bars stops growing at 150 % (`BAR_TEXT_LIMIT`). Nowhere else limits it.
+- Text in bars, tabs, pagination, calendar days and charts stops growing at 150 % (`BAR_TEXT_LIMIT`). Initials in `Avatar` do not grow. Nowhere else limits it.
+- On Android a view that gets its background later can lose its rounding. If it does, give it a new `key` with the change, as the day in `Calendar` does.
 - Never call `dismiss` on a sheet that was not open. It then refuses to open.
 - Geist has one font file per weight. Pick the weight through the library's `Text`, not through `fontWeight`.
 - iOS and Android look the same. System behavior differs: back gesture, keyboard, dialogs, date pickers, haptics.

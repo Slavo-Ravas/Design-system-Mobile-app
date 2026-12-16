@@ -1,5 +1,23 @@
 import {
-  Accordion, ActionItem, AspectRatio, Avatar, AvatarGroup, BadgeNumber, Blockquote, Button, Code, Empty, FieldSeparator, InlineCode, Item, ItemGroup, ItemMedia, List, Progress, Skeleton, Text,
+  Accordion,
+  ActionItem,
+  AspectRatio,
+  Avatar,
+  AvatarGroup,
+  BadgeNumber,
+  Blockquote,
+  Button,
+  Code,
+  Empty,
+  FieldSeparator,
+  InlineCode,
+  Item,
+  ItemGroup,
+  ItemMedia,
+  List,
+  Progress,
+  Skeleton,
+  Text,
 } from '@vacuumlabs/mobile-ui';
 import { BadgeCheck, FolderOpen, Plus } from 'lucide-react-native';
 import { View } from 'react-native';
@@ -36,7 +54,13 @@ export default function CompareContent() {
       <FieldSeparator text="Field Separator" />
       <Skeleton />
       <ItemGroup>
-        <Item size="small" media={<ItemMedia icon={FolderOpen} />} title="Item title" description="Item description goes here" actions={<Button size="small" variant="outline" buttonText="Action" />} />
+        <Item
+          size="small"
+          media={<ItemMedia icon={FolderOpen} />}
+          title="Item title"
+          description="Item description goes here"
+          actions={<Button size="small" variant="outline" buttonText="Action" />}
+        />
         <Item size="small" variant="muted" media={<Avatar size={8} fallbackText="CN" />} title="Item title" description="Muted" />
       </ItemGroup>
       <ActionItem icon={BadgeCheck} title="Item title" onPress={() => {}} />

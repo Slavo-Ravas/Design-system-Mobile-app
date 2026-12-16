@@ -10,3 +10,13 @@ Turns a setting on or off. It takes effect immediately.
 ```
 
 It looks the same on iOS and Android. With reduced motion the thumb jumps instead of sliding.
+
+## SwitchGroup
+
+Switches that belong together, with a name for screen readers.
+
+```tsx
+<SwitchGroup accessibilityLabel="Notifications">
+  <Switch label="E-mail" checked={email} onCheckedChange={setEmail} />
+</SwitchGroup>
+```

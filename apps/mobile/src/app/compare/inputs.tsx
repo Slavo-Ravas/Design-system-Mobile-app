@@ -1,5 +1,19 @@
 import {
-  Combobox, DatePicker, Field, Input, InputAddonButton, InputCheck, InputComplex, InputOTP, SearchBar, SearchInput, Text, Textarea, TimePicker, type DateRange, Button,
+  Combobox,
+  DatePicker,
+  Field,
+  Input,
+  InputAddonButton,
+  InputCheck,
+  InputComplex,
+  InputOTP,
+  SearchBar,
+  SearchInput,
+  Text,
+  Textarea,
+  TimePicker,
+  type DateRange,
+  Button,
 } from '@vacuumlabs/mobile-ui';
 import { ArrowUp, CircleDashed } from 'lucide-react-native';
 import { useState } from 'react';
@@ -38,7 +52,16 @@ export default function CompareInputs() {
       <Field label="City">
         <Combobox placeholder="Choose a city" options={cities} value={city} onValueChange={setCity} />
       </Field>
-      <Combobox multiple title="Cities" options={[{ label: 'West', options: cities.slice(3) }, { label: 'East', options: cities.slice(0, 3) }]} value={many} onValueChange={setMany} />
+      <Combobox
+        multiple
+        title="Cities"
+        options={[
+          { label: 'West', options: cities.slice(3) },
+          { label: 'East', options: cities.slice(0, 3) },
+        ]}
+        value={many}
+        onValueChange={setMany}
+      />
       <DatePicker title="Date" value={date} onValueChange={setDate} />
       <DatePicker title="Stay" mode="range" iconPosition="right" value={range} onValueChange={setRange} />
       <TimePicker title="Time" value={time} onValueChange={setTime} />

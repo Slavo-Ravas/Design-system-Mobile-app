@@ -17,3 +17,11 @@ One line of text.
 - All `TextInput` props work. Set `keyboardType` and `autoComplete`, so the right keyboard and suggestions appear.
 - `leftAddon` and `rightAddon` take an Icon of `size-4`, a short Text or a small icon Button.
 - Inside a Bottom Sheet it moves above the keyboard by itself.
+
+## InputAddonButton and InputCheck
+
+A small button, or a green check, for `rightAddon`. The button looks small and has a touch area of 48.
+
+```tsx
+<Input accessibilityLabel="Coupon" rightAddon={<InputAddonButton buttonText="Apply" onPress={apply} />} />
+```

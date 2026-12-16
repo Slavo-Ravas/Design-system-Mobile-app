@@ -50,6 +50,7 @@ Do Figmy sa nič nezapisuje bez výslovného súhlasu. Stav: ☐ otvorené, ☑ 
 | ☐ | 20 textov bez štýlu (Item, Bottom Navigation, Scroll Area…) | Priradiť štýl |
 | ☐ | Hover stavy, sidebar tokeny, `Persian` kalendár, breakpointy | Odstrániť, ak sa na mobile nepoužijú |
 | ☐ | Značkové ikony už nie sú v Lucide | Presunúť z Icons do Assets |
+| ☐ | Preklepy v názvoch ikon: `Uzbekista N`, `andorra`, `Sao Tome and Prince`, `Etherium`, `Lightcoin`, `DevianArt`, `Youtube Music`, `Google Podcast`. V Chart / Card `Footer Descripion Text` | Opraviť. Keď sa opravia, treba upraviť aj kód (`build-icon-sets.mjs`, súbory `*.figma.ts`) |
 | ☐ | Chýbajú návrhy pre veľké písmo, otvorenú klávesnicu a malý telefón | Doplniť vzorové obrazovky |
 
 ## Rozdiely medzi Figmou a kódom
@@ -78,6 +79,30 @@ Pribúdajú pri každom komponente.
 | Top Bar, Bottom Navigation | – | Text rastie so systémom najviac na 150 % | Inak by z popisku ostalo „L…“ |
 | Text | H1 je ExtraBold | Bold | ExtraBold nie je medzi štyrmi váhami |
 | Spinner | `Icon` sa dá vymeniť | Vždy LoaderCircle | Jeden vzhľad čakania v celej appke |
+| Accordion | Až 8 pevných položiek ako prepínače | `items`, ľubovoľný počet | Obsah prichádza z dát |
+| Action Item | 44 vysoký | 48 | Dotyková plocha |
+| Avatar | – | Iniciály nerastú so systémovým písmom | Kruh má pevnú veľkosť |
+| Blockquote | Kurzíva | Bez kurzívy | Geist v appke kurzívu nemá |
+| Button Group, Floating Button s textom, Input OTP, Search Input, Date Picker, Time Picker, Time Presets | 36 vysoké | 48 | Dotyková plocha |
+| Calendar | Deň 32, mesiace vedľa seba | Deň 40, mesiace pod sebou, mesiac má vždy 6 riadkov | Dotyk, šírka telefónu, výška neskáče |
+| Calendar | `Persian` | Nepostavený | Vyžiadal by si ďalšiu knižnicu |
+| Carousel | `Breakpoint` lg, md, sm, šípky po stranách | `itemsPerView`, šípky pod obrázkami | Breakpoint je webový pojem, šípky by ukrojili zo šírky |
+| Combobox | Menu pod poľom, typ `With Group Label` | Sheet na celú výšku s hľadaním, popisok dáva Field | Pri otvorenej klávesnici by na menu nebolo miesto |
+| Code | Tmavý blok v oboch témach | `muted` podľa témy, systémové písmo s pevnou šírkou | Tokeny namiesto pevnej farby |
+| Grafy | Popisy a čísla v grafe | Rastú najviac na 150 % | Inak sa prekryjú |
+| Grafy | Pevné dáta v makete | Vykreslené z dát, dotyk ukáže presné hodnoty | |
+| Chart / Radial | Rôzny začiatok kruhu | Začína hore v smere hodín, s popismi má 270° | Rovnako ako koláčový graf |
+| Chip | Pressed a Disabled chýbajú | Doplnené | Filter sa musí dať vypnúť |
+| Pagination | Previous a Next slovom, viac čísel | Predvolene len šípky, najviac tri čísla | Šírka telefónu |
+| Scroll Area | Vlastný posúvač | Posúvač systému | Natívne správanie |
+| Sonner | Viac správ naraz | `toast()`, jedna správa hore, dá sa odsunúť prstom | Dole by ju zakryla klávesnica a lišta |
+| Table | Pevné stĺpce | Posúva sa do strany, keď sa nezmestí | Šírka telefónu |
+| Tabs | `Style`, Underlined 36 | `variant`, 48 | Zhodne s ostatnými, dotyk |
+| Time Picker | Vlastné okno so sekundami | Výber systému bez sekúnd | Natívne správanie |
+| Toggle | `State=Pressed` | Prop `pressed` | Je to hodnota, nie dotyk |
+| Social Media Icon | Čierne logá sú čierne aj v dark | V dark sú biele | Inak ich nevidno |
+| Ikony | Preklepy v názvoch | Opravené v kóde | Pozri P2 |
+| Cursor, Emoji, Persian kalendár, hover stavy, obrázky vo výplniach | Vo Figme sú | Nepostavené | Na telefóne nemajú využitie |
 
 ## Pripravené texty a zmeny pre Figmu
 Zapíšu sa až po súhlase.
@@ -115,3 +140,57 @@ Zapíšu sa až po súhlase.
 **Top Bar, popis:** „Názov obrazovky, cesta späť a jedna až dve akcie. Scroll=True použiť, keď sa obsah pod lištou posunul.“
 
 **Bottom Navigation, popis:** „Prepína tri až päť hlavných sekcií appky. Nie na akcie ani kroky postupu.“
+
+**Accordion, popis:** „Otázky, ktoré po ťuknutí ukážu odpoveď. Nie na obsah, ktorý musí vidieť každý.“
+
+**Avatar, popis:** „Človek alebo tím v malom kruhu. Bez fotky ukáže iniciály. Nie na logá služieb.“
+
+**Badge Number, popis:** „Malý počet, napríklad neprečítané správy. Nad 99 ukáže 99+.“
+
+**Blockquote, popis:** „Citát oddelený od textu. Nie na upozornenia (Alert).“
+
+**ButtonGroup, popis:** „Dve až štyri krátke akcie rovnakej dôležitosti spojené do jedného celku. Skôr webový prvok, na mobile najprv zvážiť jedno tlačidlo. Nie na výber hodnoty (Toggle Group).“
+
+**Calendar, popis:** „Výber dňa alebo obdobia, keď pomáha vidieť dni vedľa seba. Vo formulári použiť Date Picker.“
+
+**Carousel, popis:** „Pár obrázkov alebo kariet, ktoré sa posúvajú prstom. Nie na dôležitý obsah, veľa ľudí ho neposunie.“
+
+**Chart, popis:** „Čísla, pri ktorých tvar povie viac než hodnota. Jedno alebo dve čísla stačí napísať.“
+
+**Chip, popis:** „Filter, ktorý sa zapína a vypína nad zoznamom. Nie na stav (Badge) ani akciu (Button).“
+
+**Combobox, popis:** „Výber z dlhého zoznamu s hľadaním, nad 15 možností. Otvorí sheet na celú výšku. Pri kratšom zozname Select.“
+
+**Date Picker, popis:** „Pole formulára pre dátum alebo obdobie. Otvorí kalendár v bottom sheete.“
+
+**Time Picker, popis:** „Pole formulára pre čas. Otvorí výber času daného systému.“
+
+**Empty, popis:** „Prázdny zoznam alebo žiadne výsledky: prečo je prázdny a čo urobiť ďalej. Nie na chyby (Alert).“
+
+**Floating Button, popis:** „Hlavná akcia obrazovky nad obsahom, najviac jedna. Nie na uloženie formulára.“
+
+**Input - Complex, popis:** „Pole s popiskom vnútri, pre prihlásenie a platbu. V jednom formulári nemiešať s Field a Input.“
+
+**InputOTP, popis:** „Jednorazový kód zo SMS alebo PIN. Nie na heslo.“
+
+**Item, popis:** „Riadok s obrázkom, textom a akciou: nastavenia, menu, krátky zoznam.“
+
+**Pagination, popis:** „Pohyb po číslovaných stranách. Webový prvok, v bežnom zozname radšej načítavať pri posúvaní.“
+
+**Progress, popis:** „Koľko je hotové, keď poznáme koniec. Inak Spinner.“
+
+**Scroll Area, popis:** „Vlastné posúvanie vnútri obrazovky, najmä rad do strany. Zvislé je webový prvok.“
+
+**Search Bar, popis:** „Hľadanie v appke. Search Top Bar nahrádza Top Bar na obrazovke hľadania.“
+
+**Skeleton, popis:** „Sivé tvary pri prvom načítaní obrazovky. Nie po akcii (Button Loading).“
+
+**Slider, popis:** „Číslo alebo rozsah ťahaním, keď nezáleží na presnosti. Hodnotu vypísať vedľa.“
+
+**Table, popis:** „Pár stĺpcov na porovnanie. Webový prvok, na mobile je skoro vždy lepší zoznam.“
+
+**Tabs, popis:** „Prepína dve až štyri časti jednej obrazovky. Nie hlavné sekcie (Bottom Navigation).“
+
+**Sonner, popis:** „Krátka správa, ktorá sama zmizne: uložené, odoslané, zmazané s možnosťou vrátiť. Nie na chyby, ktoré treba riešiť (Alert).“
+
+**Toggle, popis:** „Tlačidlo, ktoré ostane stlačené: tučné písmo, deň alebo týždeň. Nie na nastavenia (Switch).“
