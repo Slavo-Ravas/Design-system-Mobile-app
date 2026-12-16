@@ -6,7 +6,7 @@ import { cn } from '../../lib/cn';
 import { Icon } from '../icon/icon';
 import { Text, TextClassContext } from '../text/text';
 
-const container = cva('flex-row items-center gap-1 self-start rounded-full px-2 py-0.5', {
+export const container = cva('flex-row items-center gap-1 self-start rounded-full px-2 py-0.5', {
   variants: {
     variant: {
       default: 'bg-primary',
@@ -21,7 +21,7 @@ const container = cva('flex-row items-center gap-1 self-start rounded-full px-2 
   },
 });
 
-const content = cva('shrink font-sans-semibold text-xs', {
+export const content = cva('shrink font-sans-semibold text-xs', {
   variants: {
     variant: {
       default: 'text-primary-foreground',

@@ -4,7 +4,7 @@ import { Uniwind, useUniwind } from 'uniwind';
 
 import { CompareScreen } from '../lib/compare-screen';
 
-const screens = ['button', 'form', 'controls', 'display', 'navigation', 'sheet'] as const;
+const screens = ['button', 'form', 'controls', 'display', 'navigation', 'sheet', 'content', 'actions', 'inputs', 'calendar', 'charts', 'icons'] as const;
 
 // TEMPORARY list of the comparison screens. Replaced by the real app in step 6 of PLAN.md.
 export default function Home() {

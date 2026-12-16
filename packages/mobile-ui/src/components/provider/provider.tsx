@@ -4,8 +4,9 @@ import { StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { OpenSheetContext } from '../bottom-sheet/sheet-context';
+import { Toaster } from '../toast/toaster';
 
-/** Wrap the whole app in this once. Bottom Sheet and Select do not open without it. */
+/** Wrap the whole app in this once. Bottom Sheet, Select, Combobox, DatePicker and toast do not work without it. */
 export function MobileUIProvider({ children }: { children: ReactNode }) {
   const [openSheets, setOpenSheets] = useState(0);
   const reportOpen = useCallback(() => {
@@ -26,6 +27,7 @@ export function MobileUIProvider({ children }: { children: ReactNode }) {
             {children}
           </View>
         </BottomSheetModalProvider>
+        <Toaster />
       </OpenSheetContext.Provider>
     </GestureHandlerRootView>
   );

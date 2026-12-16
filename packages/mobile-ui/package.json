@@ -7,10 +7,12 @@
   "sideEffects": false,
   "scripts": {
     "build:theme": "node scripts/build-theme.mjs",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.figma.json"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.figma.json",
+    "build:icons": "node scripts/build-icon-sets.mjs"
   },
   "peerDependencies": {
     "@gorhom/bottom-sheet": "*",
+    "@react-native-community/datetimepicker": "*",
     "@shopify/flash-list": "*",
     "lucide-react-native": "*",
     "react": "*",
@@ -26,7 +28,12 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./theme.css": "./src/theme.css"
+    "./theme.css": "./src/theme.css",
+    "./brand-icons": "./src/icon-sets/brand.tsx",
+    "./crypto-icons": "./src/icon-sets/crypto.tsx",
+    "./flags": "./src/icon-sets/flag.tsx",
+    "./payment-icons": "./src/icon-sets/payment.tsx",
+    "./store-badges": "./src/icon-sets/store.tsx"
   },
   "dependencies": {
     "@expo-google-fonts/geist": "^0.4.2",

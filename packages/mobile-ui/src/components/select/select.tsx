@@ -1,8 +1,9 @@
-import { Check, ChevronDown, type LucideIcon } from 'lucide-react-native';
+import { ChevronDown, type LucideIcon } from 'lucide-react-native';
 import { Fragment, useState } from 'react';
 import { Keyboard, Pressable } from 'react-native';
 
 import { cn } from '../../lib/cn';
+import { OptionGroupLabel, OptionRow } from '../../lib/option-row';
 import { useFocus } from '../../lib/use-focus';
 import { BottomSheet } from '../bottom-sheet/bottom-sheet';
 import { useField } from '../field/field-context';
@@ -64,35 +65,20 @@ export function Select({ options, value, onValueChange, placeholder, icon, title
       <BottomSheet open={open} onOpenChange={setOpen} title={title ?? accessibilityLabel} closeLabel={closeLabel} className="gap-0 px-3 pt-0">
         {groups.map((group, index) => (
           <Fragment key={group.label ?? index}>
-            {group.label && (
-              <Text role="heading" className="px-3 py-1.5 font-sans-medium text-xs text-muted-foreground">
-                {group.label}
-              </Text>
-            )}
-            {group.options.map((option) => {
-              const checked = option.value === value;
-              return (
-                <Pressable
-                  key={option.value}
-                  role="radio"
-                  disabled={option.disabled}
-                  accessibilityState={{ checked, disabled: option.disabled }}
-                  needsOffscreenAlphaCompositing
-                  onPress={() => {
-                    onValueChange(option.value);
-                    setOpen(false);
-                  }}
-                  className={cn(
-                    'min-h-control flex-row items-center gap-2 rounded-sm px-3 py-2 active:bg-accent',
-                    checked && 'bg-accent',
-                    option.disabled && 'opacity-50',
-                  )}
-                >
-                  <Text className="flex-1 text-sm">{option.label}</Text>
-                  {checked && <Icon as={Check} className="size-4" />}
-                </Pressable>
-              );
-            })}
+            {group.label && <OptionGroupLabel>{group.label}</OptionGroupLabel>}
+            {group.options.map((option) => (
+              <OptionRow
+                key={option.value}
+                role="radio"
+                label={option.label}
+                disabled={option.disabled}
+                checked={option.value === value}
+                onPress={() => {
+                  onValueChange(option.value);
+                  setOpen(false);
+                }}
+              />
+            ))}
           </Fragment>
         ))}
       </BottomSheet>
