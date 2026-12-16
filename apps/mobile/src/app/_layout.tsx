@@ -14,6 +14,7 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const { theme } = useUniwind();
+  const statusBar = theme === 'dark' ? 'light' : 'dark';
   const background = String(useCSSVariable('--color-background'));
   const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 60_000 } } }));
   const signedIn = useSettings((state) => state.email !== null);
@@ -30,8 +31,15 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={client}>
       <MobileUIProvider>
-        <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: background } }}>
+        <StatusBar style={statusBar} />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: background },
+            // iOS asks the screen again after every return to the app and would forget the color set above.
+            statusBarStyle: statusBar,
+          }}
+        >
           <Stack.Protected guard={signedIn} redirectTo="/sign-in">
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="expense/new" />
