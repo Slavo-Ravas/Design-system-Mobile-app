@@ -3,6 +3,7 @@ import { type ReactNode, useState } from 'react';
 import { type LayoutChangeEvent, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BAR_TEXT_LIMIT } from '../../lib/bar-text';
 import { cn } from '../../lib/cn';
 import { Button } from '../button/button';
 import { Text } from '../text/text';
@@ -65,19 +66,28 @@ export function TopBar({
         </View>
         <View className="shrink items-center">
           {title && (
-            <Text role="heading" numberOfLines={1} className="font-sans-bold text-sm">
+            <Text role="heading" maxFontSizeMultiplier={BAR_TEXT_LIMIT} numberOfLines={1} className="font-sans-bold text-sm">
               {title}
             </Text>
           )}
           {supportedText && (
-            <Text numberOfLines={1} className="text-xs text-muted-foreground">
+            <Text maxFontSizeMultiplier={BAR_TEXT_LIMIT} numberOfLines={1} className="text-xs text-muted-foreground">
               {supportedText}
             </Text>
           )}
         </View>
         <View className="flex-1 flex-row justify-end" style={{ minWidth }}>
           <View className="flex-row gap-1" onLayout={measure('right')}>
-          {actionText && <Button size="medium" variant="link" buttonText={actionText} onPress={onActionPress} className="-mr-4" />}
+          {actionText && (
+            <Button
+              size="medium"
+              variant="link"
+              buttonText={actionText}
+              maxFontSizeMultiplier={BAR_TEXT_LIMIT}
+              onPress={onActionPress}
+              className="-mr-4"
+            />
+          )}
           {actionButtons?.map(({ icon, ...action }) => (
             <Button key={action.accessibilityLabel} version="icon" size="medium" variant="ghost" leftIcon={icon} {...action} />
           ))}

@@ -30,9 +30,20 @@ Add packages with `npx expo install <name>` inside `apps/mobile`, so versions ma
 
 ## Components
 Each has a `README.md` with when to use it and when not.
-`Button`, `Icon`, `Spinner`, `Text`
+`Alert`, `Badge`, `BottomNavigation`, `BottomSheet`, `Button`, `Card`, `Checkbox`, `Divider`, `Field`, `Icon`, `Input`, `RadioButton` (with `RadioGroup`), `Select`, `Spinner`, `Switch`, `Text`, `Textarea`, `TopBar`
 
-`apps/mobile/src/app/compare/<name>.tsx` shows a component the way its Figma page does, for checking by eye. Open it with `?theme=light` or `?theme=dark`.
+`MobileUIProvider` wraps the whole app once. `BottomSheet` and `Select` need it.
+
+| Choosing | Use |
+|---|---|
+| One of 2–4 options | `RadioButton` |
+| One of 5 or more | `Select` |
+| Any number of options | `Checkbox` |
+| A setting that applies at once | `Switch` |
+| Error of one field | `errorText` of `Field` |
+| Message for the whole screen | `Alert` |
+
+`apps/mobile/src/app/compare/` has screens that show components the way their Figma pages do (`button`, `form`, `controls`, `display`, `navigation`, `sheet`), for checking by eye. Open one with `?theme=light` or `?theme=dark`.
 
 ## Building a screen
 1. Look for a component in the library first. Do not restyle one to imitate another.
@@ -51,6 +62,9 @@ Each has a `README.md` with when to use it and when not.
 - Respect reduced motion.
 - The `focus:` class does nothing on a `Pressable` in the app. Track focus with `onFocus` and `onBlur`, as Button does, and draw the ring from `focus-ring`.
 - Anything that fades as a whole with `opacity-*` needs `needsOffscreenAlphaCompositing`. Without it Android fades the background and the text separately.
+- Text that a screen reader hears but nobody sees (Back, Close) is a prop with an English default. The app translates it.
+- Text in bars stops growing at 150 % (`BAR_TEXT_LIMIT`). Nowhere else limits it.
+- Never call `dismiss` on a sheet that was not open. It then refuses to open.
 - Geist has one font file per weight. Pick the weight through the library's `Text`, not through `fontWeight`.
 - iOS and Android look the same. System behavior differs: back gesture, keyboard, dialogs, date pickers, haptics.
 

@@ -106,11 +106,15 @@ Komponent je hotový, keď:
 | 1. Dôkaz, že stack funguje | Hotové 16. 12. 2026 na iPhone 18 Pro (iOS 27.3) a Android emulátore (API 37): Geist, témy, bottom sheet s inputom a klávesnicou, zoznam, Storybook. Najstaršie systémy (iOS 16.4, Android 10) neoverené |
 | 2. Mapovacia tabuľka | Schválená |
 | 3. Téma, Text, Icon, Spinner | Hotové na oboch systémoch v rámci Buttonu. Samostatné porovnanie Text a Code Connect pre Text a Icon chýba |
-| 4. Button | Porovnaný s Figmou v light a dark na iOS aj Androide. Čaká na schválenie (STOP 2). VoiceOver a TalkBack treba skúsiť na telefóne |
+| 4. Button | Porovnaný s Figmou v light a dark na iOS aj Androide. Schválený 16. 12. 2026 |
+| 5. Zvyšok prvej vlny | Hotové 16. 12. 2026: Input, Field, Textarea, Select, Checkbox, RadioButton, Switch, Card, Badge, Alert, Divider, Bottom Sheet, Top Bar, Bottom Navigation. Porovnané s Figmou v light a dark na iOS aj Androide, vyskúšané s najväčším písmom. VoiceOver, TalkBack a obmedzený pohyb treba skúsiť na telefóne |
+| 6. Appka | Ďalší krok. Zatiaľ len zoznam porovnávacích obrazoviek |
 
 `react-native-web` slúži iba na rýchly náhľad v prehliadači počas vývoja. Web nie je cieľová platforma.
 
 ### Zistenia pre ďalšie komponenty
 - Bottom Sheet potrebuje `keyboardBlurBehavior="restore"`, inak po zavretí klávesnice ostane hore. `android_keyboardInputMode="adjustResize"` nepoužívať, klávesnica zakryje pole.
-- Tlačidlo Späť na Androide pri otvorenom sheete zavrie appku. Vyriešiť v komponente Bottom Sheet.
-- Ikony nerastú s veľkým systémovým písmom. Rozhodnúť pri formulárových komponentoch.
+- Tlačidlo Späť na Androide zatvára sheet. Rieši to komponent Bottom Sheet.
+- Sheet, ktorý ešte nebol otvorený, sa nesmie zatvárať (`dismiss`), inak sa už nikdy neotvorí.
+- Ikony nerastú s veľkým systémovým písmom. Zatiaľ ponechané, texty pri nich rastú.
+- Input - Complex (popisok vnútri poľa, predvoľba telefónu) nie je v prvej vlne.

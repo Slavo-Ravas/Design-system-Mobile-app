@@ -5,7 +5,7 @@ import { withUniwind } from 'uniwind';
 
 import { cn } from '../../lib/cn';
 import { useFocus } from '../../lib/use-focus';
-import { InSheetContext } from '../bottom-sheet/in-sheet-context';
+import { InSheetContext } from '../bottom-sheet/sheet-context';
 import { useField } from '../field/field-context';
 import { TextClassContext } from '../text/text';
 

@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BAR_TEXT_LIMIT } from '../../lib/bar-text';
 import { cn } from '../../lib/cn';
 import { useFocus } from '../../lib/use-focus';
 import { Icon } from '../icon/icon';
@@ -57,6 +58,7 @@ function Item({ label, icon, disabled = false, active, showLabel, onPress }: Ite
             <Icon as={icon} className={highlighted ? 'text-primary' : 'text-muted-foreground'} />
             {showLabel && (
               <Text
+                maxFontSizeMultiplier={BAR_TEXT_LIMIT}
                 numberOfLines={1}
                 className={cn(
                   'font-sans-semibold text-xs',

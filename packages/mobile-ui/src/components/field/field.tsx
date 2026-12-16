@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useMemo } from 'react';
-import { AccessibilityInfo, Platform, View } from 'react-native';
+import { AccessibilityInfo, Platform, Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { Text } from '../text/text';
@@ -12,7 +12,7 @@ export type FieldProps = {
   /** What is wrong and how to fix it. Turns the field red. */
   errorText?: string;
   disabled?: boolean;
-  /** A small link under the field, such as "Forgot your password?". */
+  /** A link on the right of the label, such as "Forgot your password?". */
   linkText?: string;
   onLinkPress?: () => void;
   /** One Input, Textarea or Select. */
@@ -41,16 +41,23 @@ export function Field({
 
   return (
     <View className={cn('gap-1', className)}>
-      {label && (
-        // The control already carries this name, so screen readers do not read it twice.
-        <Text
-          accessibilityElementsHidden
-          importantForAccessibility="no"
-          variant="small"
-          className={error ? 'text-destructive' : undefined}
-        >
-          {label}
-        </Text>
+      {(label || linkText) && (
+        <View className="flex-row flex-wrap items-start justify-between gap-x-2">
+          {/* The control already carries this name, so screen readers do not read it twice. */}
+          <Text
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+            variant="small"
+            className={error ? 'text-destructive' : undefined}
+          >
+            {label}
+          </Text>
+          {linkText && (
+            <Pressable role="link" hitSlop={{ top: 24, bottom: 4, left: 14, right: 14 }} onPress={onLinkPress} className="active:opacity-60">
+              <Text className="text-sm">{linkText}</Text>
+            </Pressable>
+          )}
+        </View>
       )}
       <FieldContext.Provider value={state}>{children}</FieldContext.Provider>
       {helper && (
@@ -59,11 +66,6 @@ export function Field({
           className={cn('text-sm', error ? 'text-destructive' : 'text-muted-foreground')}
         >
           {helper}
-        </Text>
-      )}
-      {linkText && (
-        <Text role="link" onPress={onLinkPress} className="self-start py-1 text-sm text-foreground underline">
-          {linkText}
         </Text>
       )}
     </View>

@@ -7,15 +7,15 @@ import {
   BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
 import { X } from 'lucide-react-native';
-import { type PropsWithChildren, type ReactNode, useCallback, useEffect, useRef } from 'react';
-import { BackHandler, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { type ReactNode, useCallback, useContext, useEffect, useRef } from 'react';
+import { BackHandler, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useResolveClassNames } from 'uniwind';
 
 import { cn } from '../../lib/cn';
 import { Button } from '../button/button';
 import { Text } from '../text/text';
-import { InSheetContext } from './in-sheet-context';
+import { InSheetContext, OpenSheetContext } from './sheet-context';
 
 const SNAP_POINTS = { default: undefined, fullScreen: ['100%'], expandable: ['50%', '100%'] };
 
@@ -49,6 +49,7 @@ export function BottomSheet({
   children,
   className,
 }: BottomSheetProps) {
+  const reportOpen = useContext(OpenSheetContext);
   const sheet = useRef<BottomSheetModal>(null);
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
@@ -63,28 +64,23 @@ export function BottomSheet({
   const close = useCallback(() => change.current(false), []);
 
   useEffect(() => {
-    if (!open) {
-      sheet.current?.dismiss();
-      return;
-    }
-    sheet.current?.present();
+    // Closing happens in the cleanup. Dismissing a sheet that was never open would block it for good.
+    if (!open) return;
+    const modal = sheet.current;
+    modal?.present();
     // Without this, Back on Android would leave the screen and keep the sheet open.
     const back = BackHandler.addEventListener('hardwareBackPress', () => {
       close();
       return true;
     });
-    return () => back.remove();
-  }, [open, close]);
+    const release = reportOpen();
+    return () => {
+      back.remove();
+      release();
+      modal?.dismiss();
+    };
+  }, [open, close, reportOpen]);
 
-  const renderContainer = useCallback(
-    ({ children: content }: PropsWithChildren) => (
-      // Keeps VoiceOver inside the sheet.
-      <View style={StyleSheet.absoluteFill} pointerEvents="box-none" accessibilityViewIsModal onAccessibilityEscape={close}>
-        {content}
-      </View>
-    ),
-    [close],
-  );
   const renderBackdrop = useCallback(
     (props: BottomSheetBackdropProps) => (
       <BottomSheetBackdrop
@@ -92,16 +88,18 @@ export function BottomSheet({
         appearsOnIndex={0}
         disappearsOnIndex={-1}
         opacity={1}
-        // The close button does the same and is easier to find with a screen reader.
-        accessible={false}
+        // With a header the close button does this. Without one, screen readers need another way out.
+        accessible={!title}
+        accessibilityLabel={closeLabel}
+        accessibilityHint=""
         style={[props.style, overlay]}
       />
     ),
-    [overlay],
+    [overlay, title, closeLabel],
   );
   const renderHandle = useCallback(
     () => (
-      <View>
+      <View onAccessibilityEscape={close}>
         {showDragger && (
           <View className="items-center pt-2 pb-2">
             <View className="h-1 w-24 rounded-full bg-muted" />
@@ -143,8 +141,8 @@ export function BottomSheet({
       onDismiss={close}
       // `true` would hide everything inside from VoiceOver.
       accessible={false}
+      accessibilityLabel={title ?? ''}
       backgroundStyle={background}
-      containerComponent={renderContainer}
       backdropComponent={renderBackdrop}
       handleComponent={renderHandle}
       footerComponent={footer ? renderFooter : undefined}
@@ -155,7 +153,7 @@ export function BottomSheet({
         contentContainerStyle={{ paddingBottom: footer ? 0 : insets.bottom }}
       >
         <InSheetContext.Provider value>
-          <View className={cn('gap-3 px-5 pt-2.5 pb-5', className)}>{children}</View>
+          <View onAccessibilityEscape={close} className={cn('gap-3 px-5 pt-2.5 pb-5', className)}>{children}</View>
         </InSheetContext.Provider>
       </BottomSheetScrollView>
     </BottomSheetModal>

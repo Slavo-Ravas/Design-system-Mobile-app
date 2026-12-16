@@ -22,7 +22,7 @@ export default function CompareForm() {
       <Field label="Label" description="This is an input description.">
         <Input placeholder="Placeholder" />
       </Field>
-      <Field label="Label" errorText="This is an input description." linkText="Forgot your password?">
+      <Field label="Label" errorText="This is an input description." linkText="Forgot your password?" onLinkPress={() => {}}>
         <Input placeholder="Placeholder" />
       </Field>
       <Textarea accessibilityLabel="Textarea" placeholder="Placeholder" />

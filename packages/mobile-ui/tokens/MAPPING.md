@@ -53,12 +53,13 @@ Písmo, veľkosti textu, medzery a tiene majú vo Figme rovnakú stupnicu ako Ta
 | `selected` | `custom/bg-primary\5 dark:bg-primary\10` | `#1717170d` | `#ffffff1a` | vybraný riadok Checkbox, Radio, Switch |
 | `switch-track` | `custom/input dark:input\80` | `#e5e5e5` | `#ffffff1f` | vypnutý Switch |
 | `focus-ring` | `custom/outline` | `#a3a3a380` | `#73737380` | obrys Focused |
+| `destructive-surface` | `base/destructive-foreground` | `#fef2f2` | `#fef2f2` | pozadie Alertu Error. V kóde je `destructive-foreground` biela, preto vlastný názov |
 | `focus-ring-destructive` | `custom/destructive\20 dark:destructive\40` | `#dc262633` | `#f8717166` | obrys Focused pri chybe |
 
 ## 4. Chýba vo Figme
 | Premenná | Návrh | Prečo |
 |---|---|---|
-| `overlay` | čierna s priehľadnosťou podľa Bottom Sheet | Stmavenie za sheetom ide vo Figme priamo na `black` |
+| `overlay` | čierna 60 %, `#00000099` v light aj dark | Stmavenie za sheetom ide vo Figme priamo na `black` |
 | `control-height` | 48 | Tvoje rozhodnutie, Figma má 36 |
 
 ## 5. Nepreberá sa

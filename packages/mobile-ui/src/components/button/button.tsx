@@ -75,6 +75,8 @@ type Shared = Omit<PressableProps, 'children' | 'disabled' | 'role' | 'accessibi
   disabled?: boolean;
   /** Shows a spinner and ignores presses. */
   loading?: boolean;
+  /** Limits how far the text grows with the system setting. Only for bars with a fixed width. */
+  maxFontSizeMultiplier?: number;
   className?: string;
 };
 
@@ -108,6 +110,7 @@ export function Button({
   rightIcon,
   disabled = false,
   loading = false,
+  maxFontSizeMultiplier,
   className,
   ...props
 }: ButtonProps) {
@@ -127,7 +130,7 @@ export function Button({
         className={cn(container({ variant, version, size, inactive, focused: focused && !inactive }), className)}
       >
         {loading ? <Spinner size={4} /> : leftIcon && <Icon as={leftIcon} className="size-4" />}
-        {version === 'text' && <Text>{buttonText}</Text>}
+        {version === 'text' && <Text maxFontSizeMultiplier={maxFontSizeMultiplier}>{buttonText}</Text>}
         {rightIcon && <Icon as={rightIcon} className="size-4" />}
       </Pressable>
     </TextClassContext.Provider>
