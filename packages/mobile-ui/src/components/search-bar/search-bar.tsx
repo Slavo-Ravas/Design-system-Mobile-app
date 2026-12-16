@@ -42,7 +42,7 @@ export function SearchTopBar({ scroll = false, className, ...props }: SearchTopB
   const { top } = useSafeAreaInsets();
   return (
     <View style={{ paddingTop: top }} className={cn('border-b border-transparent', scroll && 'border-border bg-background', className)}>
-      <SearchBar {...props} />
+      <SearchBar {...props} className="-mb-px" />
     </View>
   );
 }

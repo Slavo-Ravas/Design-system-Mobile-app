@@ -36,7 +36,7 @@ export function LineChart({ curve = 'smooth', showDots = false, colorByItem = fa
                   {points.map(
                     (point, i) =>
                       (showDots || showValues || colorByItem || selected === i) && (
-                        <Circle key={i} cx={point.x} cy={point.y} r={colorByItem ? 5 : 4} fill={colors.chart[colorByItem ? colorAt(i) : color]} />
+                        <Circle key={i} cx={point.x} cy={point.y} r={colorByItem ? 5 : 3} fill={colors.chart[colorByItem ? colorAt(i) : color]} />
                       ),
                   )}
                 </Fragment>
@@ -46,7 +46,7 @@ export function LineChart({ curve = 'smooth', showDots = false, colorByItem = fa
           {showValues &&
             data.map((d, i) =>
               d.values.map((value, index) => (
-                <View key={`${d.label}-${index}`} pointerEvents="none" style={{ position: 'absolute', width: 48, left: x(i) - 24, top: y(value) - 8 - 16 * scale }}>
+                <View key={`${d.label}-${index}`} pointerEvents="none" style={{ position: 'absolute', width: 48, left: x(i) - 24, top: y(value) - 5 - 16 * scale }}>
                   <ChartText className="text-center">{formatValue(value)}</ChartText>
                 </View>
               )),
@@ -72,7 +72,8 @@ export function AreaChart({ curve = 'smooth', stacked = false, gradient = false,
   const id = useId().replace(/\W/g, '');
   const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
   const shown = data.map(({ values }) => (stacked === 'expanded' ? values.map((v) => (v / (sum(values) || 1)) * 100) : values));
-  const base = (i: number, index: number) => (stacked ? sum((shown[i] ?? []).slice(0, index)) : 0);
+  // The first series is on the top, as in Figma.
+  const base = (i: number, index: number) => (stacked ? sum((shown[i] ?? []).slice(index + 1)) : 0);
   const top = (i: number, index: number) => base(i, index) + (shown[i]?.[index] ?? 0);
   return (
     <Plot {...plot} domain={stacked === 'expanded' ? [0, 100] : shown.flatMap((_, i) => series.map((_s, index) => top(i, index)))}>
@@ -81,8 +82,8 @@ export function AreaChart({ curve = 'smooth', stacked = false, gradient = false,
           <Defs>
             {series.map((s, index) => (
               <LinearGradient key={s.label} id={`${id}${index}`} x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0.05" stopColor={colors.chart[colorAt(index, s.color)]} stopOpacity={0.6} />
-                <Stop offset="0.95" stopColor={colors.chart[colorAt(index, s.color)]} stopOpacity={0.05} />
+                <Stop offset="0" stopColor={colors.chart[colorAt(index, s.color)]} stopOpacity={0.4} />
+                <Stop offset="1" stopColor={colors.chart[colorAt(index, s.color)]} stopOpacity={0} />
               </LinearGradient>
             ))}
           </Defs>
@@ -94,7 +95,7 @@ export function AreaChart({ curve = 'smooth', stacked = false, gradient = false,
               <Fragment key={s.label}>
                 <Path d={areaPath(upper, lower, curve)} fill={gradient ? `url(#${id}${index})` : color} fillOpacity={gradient ? 1 : 0.4} />
                 <Path d={linePath(upper, curve)} stroke={color} strokeWidth={1} fill="none" />
-                {selected !== null && upper[selected] && <Circle cx={upper[selected].x} cy={upper[selected].y} r={4} fill={color} />}
+                {selected !== null && upper[selected] && <Circle cx={upper[selected].x} cy={upper[selected].y} r={3} fill={color} />}
               </Fragment>
             );
           })}

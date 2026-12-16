@@ -27,7 +27,7 @@ export const content = cva('shrink font-sans-semibold text-xs', {
       default: 'text-primary-foreground',
       secondary: 'text-secondary-foreground',
       outline: 'text-foreground',
-      verified: 'text-info-foreground',
+      verified: 'text-verified-foreground',
       success: 'text-success-foreground',
       pending: 'text-warning-foreground',
       error: 'text-destructive-foreground',

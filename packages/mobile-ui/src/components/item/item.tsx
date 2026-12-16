@@ -50,12 +50,13 @@ export function Item({ title, description, media, actions, variant = 'default', 
   );
   const body = (
     <>
-      {media}
-      <View className="flex-1">
+      {media && <View className={title && description ? 'self-start' : undefined}>{media}</View>}
+      <View className={cn('flex-1', title && (description ? '-mt-0.5 gap-0.5' : '-my-0.5'))}>
         {title && <Text variant="small">{title}</Text>}
         {description && <Text className="text-sm text-muted-foreground">{description}</Text>}
       </View>
-      {actions && <View className="flex-row items-center gap-2">{actions}</View>}
+      {/* A 48 high button does not make the row taller than in Figma. */}
+      {actions && <View className="-my-1 flex-row items-center gap-2">{actions}</View>}
     </>
   );
   if (!onPress) return <View className={classes}>{body}</View>;
@@ -102,9 +103,10 @@ export function ActionItem({ title, icon, onPress, disabled = false, className }
       role="button"
       disabled={disabled}
       accessibilityState={{ disabled }}
+      hitSlop={{ top: 2, bottom: 2 }}
       onPress={onPress}
       className={cn(
-        'min-h-control flex-row items-center gap-3 rounded-md border border-border px-2.75 py-2.5 active:bg-accent',
+        'min-h-11 flex-row items-center gap-3 rounded-md border border-border px-2.75 py-2.5 active:bg-accent',
         focused && 'ring-3 ring-focus-ring',
         className,
       )}

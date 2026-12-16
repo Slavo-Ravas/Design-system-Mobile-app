@@ -91,7 +91,7 @@ export function Calendar({
     const title = names.title.format(shown);
     if (index > 0) {
       return (
-        <Text role="heading" variant="small" className="py-2 text-center">
+        <Text role="heading" variant="small" className="py-1.5 text-center">
           {title}
         </Text>
       );
@@ -100,10 +100,10 @@ export function Calendar({
     const firstYear = min?.getFullYear() ?? thisYear - 100;
     const lastYear = max?.getFullYear() ?? thisYear + 10;
     return (
-      <View className="min-h-9 flex-row items-center justify-between gap-2">
+      <View className="min-h-8 flex-row items-center justify-between gap-2">
         <Button
           version="icon"
-          size="medium"
+          size="small"
           variant="ghost"
           leftIcon={ChevronLeft}
           accessibilityLabel={previousLabel}
@@ -134,7 +134,7 @@ export function Calendar({
         )}
         <Button
           version="icon"
-          size="medium"
+          size="small"
           variant="ghost"
           leftIcon={ChevronRight}
           accessibilityLabel={nextLabel}
@@ -152,9 +152,9 @@ export function Calendar({
         // One month always has six rows, so the arrows stay in place.
         const weeks = monthWeeks(shown, weekStartsOn, numberOfMonths === 1 ? 6 : undefined);
         return (
-          <View key={index} className="gap-2">
+          <View key={index}>
             {header(shown, index)}
-            <View className="flex-row" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <View className="mt-4 min-h-5.25 flex-row items-center" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
               {showWeekNumbers && <View className="w-8" />}
               {weeks[0]?.map((date) => (
                 <Text key={date.getDay()} maxFontSizeMultiplier={BAR_TEXT_LIMIT} className="flex-1 text-center text-xs text-muted-foreground">
@@ -162,7 +162,8 @@ export function Calendar({
                 </Text>
               ))}
             </View>
-            <View className="gap-1">
+            {/* Days are circles of 32 in a touch area of 40, so the rows are as far apart as in Figma. */}
+            <View className={cn('mt-1', extraText && 'gap-1')}>
               {weeks.map((week) => (
                 <View key={dayKey(week[0] as Date)} className="flex-row items-center">
                   {showWeekNumbers && (
@@ -231,14 +232,14 @@ function Day({ date, label, extra, tall, outside, today, selected, band, disable
       accessibilityLabel={extra ? `${label}, ${extra}` : label}
       accessibilityState={{ selected: chosen, disabled: disabled || unavailable }}
       disabled={quiet}
-      hitSlop={{ top: 2, bottom: 2 }}
       onPress={onPress}
       className={cn('flex-1 items-center justify-center active:opacity-60', tall ? 'h-12' : 'h-10')}
     >
       {band && (
         <View
           className={cn(
-            'absolute inset-y-0 bg-accent',
+            'absolute bg-accent',
+            tall ? 'inset-y-0' : 'inset-y-1',
             band.start ? 'left-1/2' : 'left-0',
             // One point over the edge, or Android leaves hairlines between the days.
             band.end ? 'right-1/2' : band.rowEnd ? 'right-0' : '-right-px',
@@ -252,7 +253,7 @@ function Day({ date, label, extra, tall, outside, today, selected, band, disable
         key={chosen ? 'chosen' : 'plain'}
         className={cn(
           'items-center justify-center',
-          tall ? 'h-12 w-full rounded-md' : 'size-10 rounded-full',
+          tall ? 'h-12 w-full rounded-md' : 'size-8 rounded-full',
           today && !outside && 'bg-accent',
           chosen && 'bg-primary',
           disabled && !outside && 'opacity-50',

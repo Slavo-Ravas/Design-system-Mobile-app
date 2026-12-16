@@ -38,13 +38,13 @@ export function Pagination({
   const start = Math.max(1, Math.min(page - 1, pageCount - 2));
   const pages = [start, start + 1, start + 2].filter((number) => number <= pageCount);
   const dots = (
-    <View aria-hidden className="h-9 w-6 items-center justify-center">
+    <View aria-hidden className="size-9 items-center justify-center">
       <Icon as={Ellipsis} className="size-4" />
     </View>
   );
   return (
     <View role="navigation" className={cn('flex-row items-center justify-center gap-1', className)}>
-      <Step label={previousLabel} disabled={disabled || page <= 1} onPress={() => onPageChange(page - 1)}>
+      <Step label={previousLabel} className={showLabels ? 'pr-3.75 pl-2.25' : undefined} disabled={disabled || page <= 1} onPress={() => onPageChange(page - 1)}>
         <Icon as={ChevronLeft} className="size-4" />
         {showLabels && <Label>{previousLabel}</Label>}
       </Step>
@@ -61,7 +61,7 @@ export function Pagination({
         </Step>
       ))}
       {start + 2 < pageCount && dots}
-      <Step label={nextLabel} disabled={disabled || page >= pageCount} onPress={() => onPageChange(page + 1)}>
+      <Step label={nextLabel} className={showLabels ? 'pr-2.25 pl-3.75' : undefined} disabled={disabled || page >= pageCount} onPress={() => onPageChange(page + 1)}>
         {showLabels && <Label>{nextLabel}</Label>}
         <Icon as={ChevronRight} className="size-4" />
       </Step>
@@ -75,9 +75,9 @@ const Label = ({ children }: { children: ReactNode }) => (
   </Text>
 );
 
-type StepProps = { label: string; selected?: boolean; disabled: boolean; onPress: () => void; children: ReactNode };
+type StepProps = { label: string; selected?: boolean; disabled: boolean; onPress: () => void; className?: string; children: ReactNode };
 
-function Step({ label, selected, disabled, onPress, children }: StepProps) {
+function Step({ label, selected, disabled, onPress, className, children }: StepProps) {
   const [focused, focusProps] = useFocus({});
   return (
     <Pressable
@@ -95,6 +95,7 @@ function Step({ label, selected, disabled, onPress, children }: StepProps) {
         selected && 'border-input bg-field shadow-xs',
         disabled && 'opacity-50',
         focused && 'ring-3 ring-focus-ring',
+        className,
       )}
     >
       {children}

@@ -40,7 +40,11 @@ export function Tabs({ items, value, onValueChange, variant = 'default', classNa
   }
   return (
     <View role="tablist" className={cn('border-b border-border', className)}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="px-4">
+      <ScrollView
+        horizontal
+        // The line of the current tab covers the line under the whole row.
+        className="-mb-px overflow-visible"
+        showsHorizontalScrollIndicator={false} contentContainerClassName="px-4">
         {tabs}
       </ScrollView>
     </View>
@@ -58,14 +62,14 @@ function Tab({ label, icon, badge, disabled = false, variant, active, onPress }:
       accessibilityLabel={badge === undefined ? label : `${label}, ${badge}`}
       accessibilityState={{ selected: active, disabled }}
       disabled={disabled}
-      hitSlop={variant === 'default' ? { top: 10, bottom: 10 } : undefined}
+      hitSlop={variant === 'default' ? { top: 10, bottom: 10 } : { top: 6, bottom: 6 }}
       needsOffscreenAlphaCompositing
       onPress={onPress}
       className={cn(
         'flex-row items-center justify-center gap-2 px-2 active:opacity-60',
         variant === 'default' && 'min-h-7 flex-1 rounded-md py-1',
         variant === 'default' && active && 'bg-field shadow-sm',
-        variant === 'underlined' && 'min-h-control border-b-2 border-transparent py-2',
+        variant === 'underlined' && 'min-h-9 border-b-2 border-transparent pt-2 pb-1.5',
         variant === 'underlined' && active && 'border-primary',
         disabled && 'opacity-50',
         focused && 'rounded-md ring-3 ring-focus-ring',

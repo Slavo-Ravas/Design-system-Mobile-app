@@ -120,7 +120,7 @@ export function BottomSheet({
   const renderFooter = useCallback(
     (props: SheetFooterProps) => (
       <SheetFooter {...props}>
-        <View className="bg-background px-5" style={{ paddingBottom: Math.max(insets.bottom, 20) }}>
+        <View className="bg-background px-5" style={{ paddingBottom: insets.bottom + 20 }}>
           {footer}
         </View>
       </SheetFooter>

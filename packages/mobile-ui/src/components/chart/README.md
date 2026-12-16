@@ -28,4 +28,6 @@
 
 Tapping a bar, line or area chart shows exact values. Colors come from the tokens `chart-1` to `chart-5`. Do not rely on color alone: keep the legend or the labels.
 
+A filled `RadarChart` draws the second series solid, as in Figma. If it could cover the first one, use `filled={false}`.
+
 Text inside the drawings stops growing at 150 %, or it would overlap. At most six labels fit under a chart on a phone.

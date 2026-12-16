@@ -31,7 +31,7 @@ const text = (value: ReactNode) => typeof value === 'string' || typeof value ===
 export function Table<Row>({ columns, rows, getRowKey, caption, className }: TableProps<Row>) {
   const hasFooter = columns.some((column) => column.footer !== undefined);
   const cells = (get: (column: TableColumn<Row>) => ReactNode, style: string) =>
-    columns.map((column) => {
+    columns.map((column, index) => {
       const value = get(column);
       return (
         <View
@@ -39,7 +39,7 @@ export function Table<Row>({ columns, rows, getRowKey, caption, className }: Tab
           style={{ width: column.width ?? 120, flexGrow: column.width ?? 120 }}
           className={cn('justify-center p-2', column.align === 'right' && 'items-end')}
         >
-          {text(value) ? <Text className={cn('text-sm', column.align === 'right' && 'text-right', style)}>{value}</Text> : value}
+          {text(value) ? <Text className={cn('text-sm', column.align === 'right' && 'text-right', index === 0 && 'font-sans-medium', style)}>{value}</Text> : value}
         </View>
       );
     });

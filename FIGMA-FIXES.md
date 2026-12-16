@@ -70,35 +70,40 @@ Pribúdajú pri každom komponente.
 | Select | Položky menu 36 vysoké, sheet bez nadpisu, šípky na posúvanie | 48, nadpis so zatváracím tlačidlom, bez šípok | Dotyk, čítačky obrazovky, na mobile sa posúva prstom |
 | Select | Error chýba | Doplnený | Zhodne s Inputom |
 | Checkbox, RadioButton, Switch | `Checkbox` / `Control` / `Toggle` = Left, Right | `controlPosition` | Jeden názov pre to isté |
-| Checkbox, RadioButton, Switch, Card | Výška riadka 14 a 16 | 20 a 24, medzery upravené, aby rozmery sedeli na bod | Dĺžne a texty na dva riadky |
+| Krátke texty v komponentoch | Výška riadka 14 a 16 | 20 a 24, poloha textu je rovnaká na bod | Dĺžne a texty na dva riadky |
 | RadioButton, Switch | Disabled a Pressed chýbajú | Doplnené podľa Checkboxu | Potrebné v každom formulári |
 | Badge | Názvy variantov s farbou | `success`, `pending`, `error`, `info` | Názov podľa významu |
-| Badge | Verified má čistú bielu | `info-foreground` | Rozdiel nevidno, netreba ďalší token |
 | Bottom Sheet | Expandable má pevné polohy z makety | Otvorí sa na polovicu, dá sa vytiahnuť na celú výšku | Platí pre každú veľkosť telefónu |
 | Top Bar | Dva komponenty, Top Bar a Nav Bar, so stavovým riadkom | Jeden `TopBar`, stavový riadok kreslí systém | Menej skladania |
 | Top Bar, Bottom Navigation | – | Text rastie so systémom najviac na 150 % | Inak by z popisku ostalo „L…“ |
 | Text | H1 je ExtraBold | Bold | ExtraBold nie je medzi štyrmi váhami |
 | Spinner | `Icon` sa dá vymeniť | Vždy LoaderCircle | Jeden vzhľad čakania v celej appke |
 | Accordion | Až 8 pevných položiek ako prepínače | `items`, ľubovoľný počet | Obsah prichádza z dát |
-| Action Item | 44 vysoký | 48 | Dotyková plocha |
 | Avatar | – | Iniciály nerastú so systémovým písmom | Kruh má pevnú veľkosť |
 | Blockquote | Kurzíva | Bez kurzívy | Geist v appke kurzívu nemá |
 | Button Group, Floating Button s textom, Input OTP, Search Input, Date Picker, Time Picker, Time Presets | 36 vysoké | 48 | Dotyková plocha |
-| Calendar | Deň 32, mesiace vedľa seba | Deň 40, mesiace pod sebou, mesiac má vždy 6 riadkov | Dotyk, šírka telefónu, výška neskáče |
+| Calendar | Dotyk 32, mesiace vedľa seba aj pod sebou | Krúžok 32, dotyk 40, mesiace vždy pod sebou, mesiac má vždy 6 riadkov | Dotyk, šírka telefónu, výška neskáče |
 | Calendar | `Persian` | Nepostavený | Vyžiadal by si ďalšiu knižnicu |
 | Carousel | `Breakpoint` lg, md, sm, šípky po stranách | `itemsPerView`, šípky pod obrázkami | Breakpoint je webový pojem, šípky by ukrojili zo šírky |
 | Combobox | Menu pod poľom, typ `With Group Label` | Sheet na celú výšku s hľadaním, popisok dáva Field | Pri otvorenej klávesnici by na menu nebolo miesto |
-| Code | Tmavý blok v oboch témach | `muted` podľa témy, systémové písmo s pevnou šírkou | Tokeny namiesto pevnej farby |
+| Code | – | Dlhé riadky sa posúvajú do strany | Šírka telefónu |
 | Grafy | Popisy a čísla v grafe | Rastú najviac na 150 % | Inak sa prekryjú |
 | Grafy | Pevné dáta v makete | Vykreslené z dát, dotyk ukáže presné hodnoty | |
-| Chart / Radial | Rôzny začiatok kruhu | Začína hore v smere hodín, s popismi má 270° | Rovnako ako koláčový graf |
+| Grafy | Krivka prechádza aj mierne nad najvyšší bod | Nikdy nejde nad ani pod hodnoty | Inak by graf ukazoval číslo, ktoré neexistuje |
+| Grafy | Koláč, prstenec a Radial bez legendy | Legenda je zapnutá, dá sa vypnúť | Bez nej nie je jasné, čo farba znamená |
+| Chart / Radial | Čiary mriežky `#cccccc` | `border` | Pevná farba, vo Figme chýba token |
+| Chart / Bar, Mixed | Legenda Item 1 až 5 | Bez legendy | Názvy sú už pri stĺpcoch |
 | Chip | Pressed a Disabled chýbajú | Doplnené | Filter sa musí dať vypnúť |
 | Pagination | Previous a Next slovom, viac čísel | Predvolene len šípky, najviac tri čísla | Šírka telefónu |
 | Scroll Area | Vlastný posúvač | Posúvač systému | Natívne správanie |
 | Sonner | Viac správ naraz | `toast()`, jedna správa hore, dá sa odsunúť prstom | Dole by ju zakryla klávesnica a lišta |
 | Table | Pevné stĺpce | Posúva sa do strany, keď sa nezmestí | Šírka telefónu |
-| Tabs | `Style`, Underlined 36 | `variant`, 48 | Zhodne s ostatnými, dotyk |
+| Tabs | `Style` | `variant` | Zhodne s ostatnými. Dotyková plocha je 48 |
 | Time Picker | Vlastné okno so sekundami | Výber systému bez sekúnd | Natívne správanie |
+| Combobox | Text prázdneho poľa čierny | `muted-foreground` | Aby bolo vidno, že nie je vybraté nič |
+| Blockquote, List | Vonkajší okraj 24 | Bez okraja | Medzery určuje obrazovka |
+| Slider | Posúvač siaha po okraj | Na koncoch ostáva celý v koľajnici | Inak by presahoval obsah |
+| Input Button Group | Pole má na strane tlačidla bez okraja | Má celý okraj | Krúžok Focused musí byť celý |
 | Toggle | `State=Pressed` | Prop `pressed` | Je to hodnota, nie dotyk |
 | Social Media Icon | Čierne logá sú čierne aj v dark | V dark sú biele | Inak ich nevidno |
 | Ikony | Preklepy v názvoch | Opravené v kóde | Pozri P2 |

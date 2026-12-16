@@ -112,7 +112,7 @@ export function TextField({
         {left && <View>{left}</View>}
         {!stacked && innerLabel === undefined && input}
         {innerLabel !== undefined && (
-          <View className="flex-1 justify-center self-stretch py-0.75">
+          <View className={cn('flex-1 justify-center self-stretch', raised ? 'pt-0.5 pb-1' : 'py-0.75')}>
             <Text
               // The input already carries this name.
               accessibilityElementsHidden

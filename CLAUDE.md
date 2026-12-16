@@ -63,6 +63,8 @@ Web patterns kept because they are in Figma: `Table`, `Pagination`, vertical `Sc
 
 `apps/mobile/src/app/compare/` has screens that show components the way their Figma pages do (`button`, `form`, `controls`, `display`, `navigation`, `sheet`, `content`, `actions`, `inputs`, `calendar`, `charts`, `icons`), for checking by eye. Open one with `?theme=light` or `?theme=dark`, scroll with `&y=800`.
 
+`compare/measure` draws 147 specimens at their Figma size and sends real positions, sizes, colors and fonts to `apps/mobile/scripts/figma-compare`. After changing a component run `node apps/mobile/scripts/figma-compare/recv.mjs` in the background, then `bash apps/mobile/scripts/figma-compare/run.sh ios light` (also `android`, `dark`). Remaining differences must be listed in `FIGMA-FIXES.md`. Looking at screenshots is not enough.
+
 ## Building a screen
 1. Look for a component in the library first. Do not restyle one to imitate another.
 2. Import from `@vacuumlabs/mobile-ui`, not from deep paths. Only the large icon sets have their own: `/flags`, `/payment-icons`, `/crypto-icons`, `/brand-icons`, `/store-badges`.
@@ -84,6 +86,9 @@ Web patterns kept because they are in Figma: `Table`, `Pagination`, vertical `Sc
 - Text in bars, tabs, pagination, calendar days and charts stops growing at 150 % (`BAR_TEXT_LIMIT`). Initials in `Avatar` do not grow. Nowhere else limits it.
 - On Android a view that gets its background later can lose its rounding. If it does, give it a new `key` with the change, as the day in `Calendar` does.
 - Never call `dismiss` on a sheet that was not open. It then refuses to open.
+- A border takes space here but not in Figma, so padding next to a border is 1 less.
+- Where Figma has line height 14 or 16 on one-line text, keep 20 and take the difference back with negative margins.
+- Margins on `Icon` do nothing. Put it in a `View`.
 - Geist has one font file per weight. Pick the weight through the library's `Text`, not through `fontWeight`.
 - iOS and Android look the same. System behavior differs: back gesture, keyboard, dialogs, date pickers, haptics.
 

@@ -57,7 +57,7 @@ function Row({ label, content, open, onPress }: AccordionItem & { open: boolean;
         accessibilityState={{ expanded: open }}
         needsOffscreenAlphaCompositing
         onPress={onPress}
-        className={cn('flex-row items-center gap-4 rounded-md py-4 active:opacity-60', focused && 'ring-3 ring-focus-ring')}
+        className={cn('flex-row items-center gap-4 rounded-md pt-4 pb-3.75 active:opacity-60', focused && 'ring-3 ring-focus-ring')}
       >
         <Text variant="small" className="flex-1">
           {label}

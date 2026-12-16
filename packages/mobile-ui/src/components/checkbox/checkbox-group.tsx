@@ -13,7 +13,7 @@ export type CheckboxGroupProps = {
 /** Keeps the right space between Checkboxes that belong together. */
 export function CheckboxGroup({ accessibilityLabel, children, className }: CheckboxGroupProps) {
   return (
-    <View role="group" aria-label={accessibilityLabel} className={cn('gap-4', className)}>
+    <View role="group" aria-label={accessibilityLabel} className={cn('gap-3', className)}>
       {children}
     </View>
   );

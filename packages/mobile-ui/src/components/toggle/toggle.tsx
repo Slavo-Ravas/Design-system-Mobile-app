@@ -6,7 +6,9 @@ import { useFocus } from '../../lib/use-focus';
 import { Icon } from '../icon/icon';
 import { Text } from '../text/text';
 
-const SIZES = { sm: 'min-h-8 min-w-8 px-1.5', default: 'min-h-9 min-w-9 px-2', lg: 'min-h-10 min-w-10 px-2.5' } as const;
+const SIZES = { sm: 'min-h-8 px-1.5', default: 'min-h-9 px-2', lg: 'min-h-10 px-2.5' } as const;
+// One point less on each side, because in Figma the border is inside the size.
+const OUTLINE = { sm: 'px-1.25', default: 'px-1.75', lg: 'px-2.25' } as const;
 const HIT_SLOP = { sm: 8, default: 6, lg: 4 } as const;
 
 type Named = { toggleText: string; accessibilityLabel?: string } | { toggleText?: undefined; accessibilityLabel: string };
@@ -47,7 +49,7 @@ export function Toggle({
       className={cn(
         'flex-row items-center justify-center gap-2 self-start rounded-md py-1 active:opacity-60',
         SIZES[size],
-        variant === 'outline' && 'border border-input bg-background shadow-xs',
+        variant === 'outline' && cn('border border-input bg-background shadow-xs', OUTLINE[size]),
         pressed && 'bg-accent',
         disabled && 'opacity-50',
         focused && 'ring-3 ring-focus-ring',

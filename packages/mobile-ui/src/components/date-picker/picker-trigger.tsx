@@ -29,10 +29,10 @@ export function PickerTrigger({
   onPress,
   className,
   ...props
-}: PickerTriggerProps & { icon: LucideIcon; text?: string; open: boolean; onPress: () => void }) {
+}: PickerTriggerProps & { icon?: LucideIcon; text?: string; open: boolean; onPress: () => void }) {
   const { error, disabled, ...a11y } = useField(props);
   const [focused, focusProps] = useFocus({});
-  const picture = <Icon as={icon} className="size-4" />;
+  const picture = icon && <Icon as={icon} className={iconPosition === 'left' ? 'size-4' : 'size-3.5'} />;
   return (
     <Pressable
       {...focusProps}
@@ -49,7 +49,7 @@ export function PickerTrigger({
       className={cn(fieldBox({ active: open || focused, error, disabled }), 'min-h-control items-center py-1.75', className)}
     >
       {iconPosition === 'left' && picture}
-      <Text className={cn('flex-1 text-sm', iconPosition === 'left' && 'font-sans-medium', !text && 'text-muted-foreground')}>{text ?? placeholder}</Text>
+      <Text className={cn('flex-1', icon ? 'text-sm' : 'text-base', icon && iconPosition === 'left' && 'font-sans-medium')}>{text ?? placeholder}</Text>
       {iconPosition === 'right' && picture}
     </Pressable>
   );

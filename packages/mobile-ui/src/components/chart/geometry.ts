@@ -59,6 +59,15 @@ export function polar(center: number, radius: number, angle: number): Point {
   return { x: n(center + radius * Math.cos(radians)), y: n(center + radius * Math.sin(radians)) };
 }
 
+/** Angles of a share of a whole. Pies and rings go against the clock, by default from the right, as in Figma. */
+export const sector = (from: number, to: number, first = 90) => ({ start: first - to * 360, end: first - from * 360 });
+
+/** A line along a circle from one angle to a smaller one, against the clock. */
+export function arcPath(center: number, radius: number, from: number, to: number) {
+  const [a, b] = [polar(center, radius, from), polar(center, radius, to)];
+  return `M${a.x} ${a.y}A${radius} ${radius} 0 ${from - to > 180 ? 1 : 0} 0 ${b.x} ${b.y}`;
+}
+
 /** A slice of a ring. With `inner` 0 it is a slice of a pie. */
 export function ringPath(center: number, outer: number, inner: number, start: number, end: number) {
   // A full circle has no start and end to draw an arc between.

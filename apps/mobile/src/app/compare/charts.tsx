@@ -37,13 +37,16 @@ export default function CompareCharts() {
       <AreaChart {...base} data={two} series={series} stacked="expanded" curve="linear" formatValue={(v) => `${v}`} />
       <PieChart {...base} data={parts} labels="inside" />
       <PieChart {...base} data={parts} variant="donut" centerText="925" centerDescription="Visitors" activeIndex={active} onActiveIndexChange={setActive} />
-      <PieChart {...base} data={parts} labels="outside" variant="donut" innerData={parts} />
+      <PieChart {...base} data={parts} variant="donut" innerData={parts} />
+      <PieChart {...base} data={parts} labels="outside" />
+      <PieChart {...base} data={parts} variant="donut" centerText="925" centerDescription="Visitors" activeIndex={0} />
       <RadarChart {...base} data={two} series={series} showDots showValues />
       <RadarChart {...base} data={two} series={series} filled={false} grid="circle" gridFilled />
       <RadialChart {...base} data={parts} />
-      <RadialChart {...base} data={parts} showLabels showLegend={false} />
+      <RadialChart {...base} data={parts} showLabels />
       <RadialChart {...base} data={parts} showGrid />
-      <RadialChart {...base} data={parts.slice(0, 1)} max={400} thickness={16} centerText="200" centerDescription="Visitors" />
+      <RadialChart {...base} data={parts.slice(0, 1)} max={400} thickness={24} centerText="200" centerDescription="Visitors" />
+      <RadialChart {...base} data={parts.slice(0, 1)} max={400} centerText="200" centerDescription="Visitors" />
       <RadialChart {...base} data={parts.slice(0, 2)} stacked centerText="200" centerDescription="Visitors" />
     </CompareScreen>
   );

@@ -110,7 +110,7 @@ export const Radial: Story = {
   render: () => (
     <View className="gap-8">
       <RadialChart {...name} data={parts} />
-      <RadialChart {...name} data={parts} showLabels showLegend={false} />
+      <RadialChart {...name} data={parts} showLabels />
       <RadialChart {...name} data={parts} showGrid />
       <RadialChart {...name} data={parts.slice(0, 1)} max={400} centerText="275" centerDescription="Visitors" />
       <RadialChart {...name} data={parts.slice(0, 2)} stacked centerText="475" />

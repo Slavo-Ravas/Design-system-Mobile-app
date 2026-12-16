@@ -34,7 +34,7 @@ export function Empty({ title, description, icon, media, children, className }: 
                 {title}
               </Text>
             )}
-            {description && <Text className="text-center text-sm text-muted-foreground">{description}</Text>}
+            {description && <Text className="text-center text-sm leading-relaxed text-muted-foreground">{description}</Text>}
           </View>
         )}
       </View>

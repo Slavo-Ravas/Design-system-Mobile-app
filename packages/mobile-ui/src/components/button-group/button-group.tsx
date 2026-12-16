@@ -36,7 +36,7 @@ export function ButtonGroup({ buttons, variant = 'outline', orientation = 'horiz
         const first = index === 0;
         const last = index === buttons.length - 1;
         return (
-          <Fragment key={button.buttonText ?? button.accessibilityLabel}>
+          <Fragment key={index}>
             {variant !== 'outline' && !first && <View className={cn(LOOK[variant].line, row ? 'w-px' : 'h-px')} />}
             <Segment
               {...button}
@@ -44,7 +44,7 @@ export function ButtonGroup({ buttons, variant = 'outline', orientation = 'horiz
               className={cn(
                 first && (row ? 'rounded-l-md' : 'rounded-t-md'),
                 last && (row ? 'rounded-r-md' : 'rounded-b-md'),
-                !first && (row ? 'border-l-0' : 'border-t-0'),
+                !first && (row ? (variant === 'outline' ? 'border-l-0 pl-4' : 'border-l-0') : 'border-t-0'),
               )}
             />
           </Fragment>
@@ -68,7 +68,7 @@ function Segment({ buttonText, icon, onPress, disabled = false, accessibilityLab
         onPress={onPress}
         className={cn(
           'min-h-control min-w-control shrink flex-row items-center justify-center gap-2 py-1.75 active:opacity-60',
-          buttonText && 'px-4',
+          buttonText && (variant === 'outline' ? 'px-3.75' : 'px-4'),
           LOOK[variant].box,
           disabled && 'opacity-50',
           focused && 'z-10 ring-3 ring-focus-ring',
@@ -88,9 +88,9 @@ export type InputButtonGroupProps = Omit<InputProps, 'className'> & { startButto
 export function InputButtonGroup({ startButton, endButton, className, ...input }: InputButtonGroupProps) {
   return (
     <View className={cn('flex-row', className)}>
-      {startButton && <Segment {...startButton} variant="outline" className="rounded-l-md border-r-0" />}
+      {startButton && <Segment {...startButton} variant="outline" className="rounded-l-md border-r-0 pr-4" />}
       <Input {...input} className={cn('flex-1', startButton && 'rounded-l-none', endButton && 'rounded-r-none')} />
-      {endButton && <Segment {...endButton} variant="outline" className="rounded-r-md border-l-0" />}
+      {endButton && <Segment {...endButton} variant="outline" className="rounded-r-md border-l-0 pl-4" />}
     </View>
   );
 }

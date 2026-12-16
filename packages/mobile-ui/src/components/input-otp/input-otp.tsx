@@ -47,18 +47,20 @@ export function InputOTP({ value, onValueChange, onComplete, length = 6, variant
       >
         {groups.map((slots, group) => (
           <Fragment key={group}>
-            {group > 0 && variant !== 'withSpacing' && <Icon as={Minus} className="size-4" />}
+            {group > 0 && variant !== 'withSpacing' && <Icon as={Minus} className="size-6" />}
             <View className="shrink flex-row" style={{ flexGrow: slots.length, flexBasis: 0, maxWidth: slots.length * 48 }}>
               {slots.map((index, position) => (
                 <View
                   key={index}
                   className={cn(
-                    'min-h-control flex-1 items-center justify-center border border-input bg-field shadow-xs',
-                    position > 0 && 'border-l-0',
+                    'min-h-control flex-1 items-center justify-center border border-input bg-field',
+                    variant === 'digitsOnly' && 'shadow-xs',
+                    // The padding stands in for the missing border, so all slots are equally wide.
+                    position > 0 && 'border-l-0 pl-px',
                     position === 0 && 'rounded-l-md',
                     position === slots.length - 1 && 'rounded-r-md',
                     error && 'border-destructive',
-                    focused && index === current && 'border border-primary',
+                    focused && index === current && 'border border-primary pl-0',
                   )}
                 >
                   <Text className="text-sm">{value[index]}</Text>

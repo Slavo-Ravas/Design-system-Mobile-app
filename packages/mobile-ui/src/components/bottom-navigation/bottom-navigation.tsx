@@ -24,7 +24,7 @@ export function BottomNavigation({ items, value, onValueChange, showLabel = true
   const { bottom } = useSafeAreaInsets();
   return (
     <View style={{ paddingBottom: bottom }} className={cn('border-t border-border bg-background', className)}>
-      <View role="tablist" className="flex-row p-1">
+      <View role="tablist" className="flex-row px-1 pt-0.75 pb-1">
         {items.map((item) => (
           <Item key={item.value} {...item} active={item.value === value} showLabel={showLabel} onPress={() => onValueChange(item.value)} />
         ))}

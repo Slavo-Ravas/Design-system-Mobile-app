@@ -46,7 +46,11 @@ export function Alert({ variant = 'default', title, description, icon, buttonTex
   return (
     <View role="alert" accessibilityLiveRegion="polite" className={cn(container({ variant }), className)}>
       <View className="flex-1 flex-row gap-2">
-        {shownIcon && <Icon as={shownIcon} className={cn('mt-0.5 size-4', color)} />}
+        {shownIcon && (
+          <View className="mt-0.5">
+            <Icon as={shownIcon} className={cn('size-4', color)} />
+          </View>
+        )}
         <View className="flex-1 gap-1">
           {title && (
             <Text variant="small" className={color}>

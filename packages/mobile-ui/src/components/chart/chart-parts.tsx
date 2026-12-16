@@ -19,7 +19,7 @@ export type ChartLegendProps = { items: { label: string; color?: ChartColor; ico
 /** Which color means what. */
 export function ChartLegend({ items, className }: ChartLegendProps) {
   return (
-    <View className={cn('flex-row flex-wrap justify-center gap-x-4 gap-y-1', className)}>
+    <View className={cn('flex-row flex-wrap justify-center gap-4', className)}>
       {items.map((item, index) => (
         <View key={item.label} className="flex-row items-center gap-1.5">
           {item.icon ? <Icon as={item.icon} className="size-3 text-muted-foreground" /> : <View className={cn('size-2 rounded-xs', FILL[colorAt(index, item.color)])} />}
@@ -41,10 +41,10 @@ export type ChartTooltipProps = {
 /** Exact values of one place in a chart. */
 export function ChartTooltip({ header, items, total, className }: ChartTooltipProps) {
   return (
-    <View className={cn('min-w-32 gap-1.5 rounded-md border border-border/50 bg-popover px-2.5 py-1.5 shadow-lg', className)}>
+    <View className={cn('min-w-32 gap-1.5 rounded-md border border-border/50 bg-popover px-2.25 py-1.25 shadow-lg', className)}>
       {header && <ChartText className="font-sans-medium text-popover-foreground">{header}</ChartText>}
       {items.map((item, index) => (
-        <View key={item.label} className="flex-row items-center gap-2">
+        <View key={item.label} className="-my-0.5 flex-row items-center gap-2">
           <View className={cn('size-2 rounded-xs', FILL[colorAt(index, item.color)])} />
           <ChartText className="flex-1 text-muted-foreground">{item.label}</ChartText>
           <ChartText className="font-sans-medium text-popover-foreground">{item.value}</ChartText>
@@ -53,7 +53,7 @@ export function ChartTooltip({ header, items, total, className }: ChartTooltipPr
       {total && (
         <>
           <Divider />
-          <View className="flex-row items-center gap-2">
+          <View className="-my-0.5 flex-row items-center gap-2">
             <ChartText className="flex-1 font-sans-medium text-popover-foreground">{total.label}</ChartText>
             <ChartText className="font-sans-medium text-popover-foreground">{total.value}</ChartText>
           </View>
@@ -87,16 +87,16 @@ export function ChartCard({ title, description, footerText, footerIcon = Trendin
       </View>
       {children}
       {(footerText || footerDescription) && (
-        <View className="gap-1">
+        <View className="gap-2">
           {footerText && (
-            <View className="flex-row items-center gap-2">
+            <View className="-my-0.5 flex-row items-center gap-2">
               <Text variant="small" className="shrink">
                 {footerText}
               </Text>
               <Icon as={footerIcon} className="size-4" />
             </View>
           )}
-          {footerDescription && <Text className="text-sm text-muted-foreground">{footerDescription}</Text>}
+          {footerDescription && <Text className="-my-0.75 text-sm text-muted-foreground">{footerDescription}</Text>}
         </View>
       )}
     </View>

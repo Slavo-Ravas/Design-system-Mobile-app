@@ -18,3 +18,4 @@ apps/mobile/android/
 *.keystore
 .claude/settings.local.json
 apps/mobile/.rnstorybook/storybook.requires.ts
+apps/mobile/scripts/figma-compare/out/

@@ -10,4 +10,4 @@
 <Code text={source} />
 ```
 
-Long lines scroll sideways. The text can be selected and copied. It uses the monospace font of the system.
+Long lines scroll sideways. The text can be selected and copied. It uses Geist Mono.

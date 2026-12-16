@@ -18,12 +18,12 @@ export function Checkbox({ checked, onCheckedChange, ...props }: CheckboxProps) 
       onPress={() => onCheckedChange(!checked)}
       control={checked && <Icon as={Check} className="size-3.5 text-primary-foreground" />}
       controlClassName={cn(
-        'mt-0.5 size-4 items-center justify-center rounded border border-input bg-field shadow-xs',
+        'size-4 items-center justify-center rounded border border-input bg-field shadow-xs',
         checked && 'border-primary bg-primary',
       )}
       rowClassName="gap-2"
       boxClassName="rounded-md"
-      textClassName=""
+      textClassName={props.description ? '-mt-0.5 gap-0.25' : '-my-0.5'}
     />
   );
 }

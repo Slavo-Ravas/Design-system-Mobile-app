@@ -6,9 +6,9 @@ import figma from 'figma';
 const layer = figma.selectedInstance;
 const type = layer.getEnum('Type', {
   Grid: 'showGrid',
-  Label: 'showLabels showLegend={false}',
+  Label: 'showLabels',
   Text: 'max={400} centerText="200" centerDescription="Visitors"',
-  Shape: 'max={400} thickness={16} centerText="200"',
+  Shape: 'max={400} thickness={24} centerText="200"',
   Stacked: 'stacked centerText="475"',
 });
 const props = [type].filter(Boolean);

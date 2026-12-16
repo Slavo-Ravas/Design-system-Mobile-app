@@ -39,10 +39,10 @@ export function RadioButton({ value, disabled, ...props }: RadioButtonProps) {
       disabled={disabled ?? group.disabled}
       onPress={() => group.onValueChange(value)}
       control={checked && <View className="size-2 rounded-full bg-primary" />}
-      controlClassName="mt-0.5 size-4 items-center justify-center rounded-full border border-border bg-field shadow-xs"
+      controlClassName="size-4 items-center justify-center rounded-full border border-border bg-field shadow-xs"
       rowClassName="gap-3"
       boxClassName="rounded-lg"
-      textClassName="gap-0.25"
+      textClassName={props.description ? '-mt-0.5 gap-0.75' : '-my-0.5'}
     />
   );
 }

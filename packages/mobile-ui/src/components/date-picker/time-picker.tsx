@@ -1,5 +1,4 @@
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
-import { Clock } from 'lucide-react-native';
 import { useState } from 'react';
 import { Platform, View } from 'react-native';
 import { useUniwind } from 'uniwind';
@@ -63,7 +62,7 @@ export function TimePicker({
 
   return (
     <>
-      <PickerTrigger icon={Clock} text={shown} open={open} onPress={show} placeholder={placeholder} accessibilityLabel={field.accessibilityLabel} {...trigger} />
+      <PickerTrigger text={shown} open={open} onPress={show} placeholder={placeholder} accessibilityLabel={field.accessibilityLabel} {...trigger} />
       {Platform.OS !== 'android' && (
         <BottomSheet
           open={open}

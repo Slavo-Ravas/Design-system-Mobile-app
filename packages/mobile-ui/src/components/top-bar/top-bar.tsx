@@ -55,7 +55,8 @@ export function TopBar({
       style={{ paddingTop: top }}
       className={cn('border-b border-transparent', scroll && 'border-border bg-background', className)}
     >
-      <View className="min-h-13 flex-row items-center gap-2 px-4">
+      {/* The border is drawn over the last point of the bar, as in Figma. */}
+      <View className="-mb-px min-h-13 flex-row items-center gap-2 px-4">
         <View className="flex-1 flex-row" style={{ minWidth }}>
           <View className="flex-row" onLayout={measure('left')}>
           {left ??

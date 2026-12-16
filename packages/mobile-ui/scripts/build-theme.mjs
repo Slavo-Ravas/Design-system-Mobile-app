@@ -24,6 +24,11 @@ const RENAMED = {
 // Approved differences from Figma. See tokens/MAPPING.md and FIGMA-FIXES.md.
 const IN_CODE_ONLY = {
   'destructive-foreground': { light: '#ffffff', dark: '#ffffff' },
+  // Text Code has the same dark block in both themes.
+  code: { light: '#18181b', dark: '#18181b' },
+  'code-foreground': { light: '#ffffff', dark: '#ffffff' },
+  // Text on the blue Verified badge is pure white, unlike the other badges.
+  'verified-foreground': { light: '#ffffff', dark: '#ffffff' },
   // Black at 60 %, as behind the Bottom Sheet in Figma, where it is not a variable.
   overlay: { light: '#00000099', dark: '#00000099' },
 };
@@ -57,14 +62,19 @@ writeFileSync(
   --font-sans-medium: 'Geist_500Medium';
   --font-sans-semibold: 'Geist_600SemiBold';
   --font-sans-bold: 'Geist_700Bold';
+  --font-mono: 'GeistMono_400Regular';
 
 ${pick(/^text\/(\w+)\/font-size$/, (n, v) => `--text-${n}: ${v}px;`)}
-${pick(/^text\/(\w+)\/line-height$/, (n, v) => `--text-${n}--line-height: ${v}px;`)}
+  /* A hundredth less than in Figma: with a whole number iOS adds a third of a point to every text. */
+${pick(/^text\/(\w+)\/line-height$/, (n, v) => `--text-${n}--line-height: ${v - 0.01}px;`)}
 
 ${pick(/^radius\/(\w+)$/, (n, v) => `--radius-${n}: ${v}px;`)}
 
   /* Smallest height of inputs, selects and medium buttons. Figma still says 36. */
   --spacing-control: 48px;
+
+  /* Sonner in Figma has a shadow of its own, outside the shadow styles. */
+  --shadow-toast: 0 4px 12px -1px #0000001a;
 }
 
 @layer theme {

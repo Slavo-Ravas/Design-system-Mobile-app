@@ -29,7 +29,7 @@ export function BadgeNumber({ badgeText = 0, variant = 'default', accessibilityL
       className={cn(container({ variant }), shape({ outline: variant === 'outline' }), className)}
     >
       {variant === 'verified' ? (
-        <Icon as={BadgeCheck} className="size-3 text-info-foreground" />
+        <Icon as={BadgeCheck} className="size-3 text-verified-foreground" />
       ) : (
         <Text className={content({ variant })}>{badgeText > 99 ? '99+' : badgeText}</Text>
       )}

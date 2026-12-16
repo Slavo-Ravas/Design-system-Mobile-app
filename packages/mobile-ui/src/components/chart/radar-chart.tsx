@@ -16,9 +16,11 @@ export type RadarChartProps = {
   grid?: 'polygon' | 'circle' | 'none';
   /** Tints the grid with the first color. */
   gridFilled?: boolean;
+  /** Numbers of the grid between the first two qualities. */
+  showScale?: boolean;
   /** Lines from the middle to each quality. */
   showAxes?: boolean;
-  /** Without a fill only the outline is drawn. Better for more series. */
+  /** Without a fill only the outline is drawn. Use it whenever one series could cover another. */
   filled?: boolean;
   showDots?: boolean;
   /** Writes the values next to the names. */
@@ -36,6 +38,7 @@ export function RadarChart({
   accessibilityLabel,
   grid = 'polygon',
   gridFilled = false,
+  showScale = true,
   showAxes = true,
   filled = true,
   showDots = false,
@@ -48,7 +51,7 @@ export function RadarChart({
   const colors = useChartColors();
   const scale = useChartTextScale();
   const center = size / 2;
-  const radius = center - 36;
+  const radius = center - 38;
   const { max, ticks } = niceScale(data.flatMap((d) => d.values));
   const angle = (index: number) => (index / data.length) * 360;
   const at = (value: number, index: number) => polar(center, (value / max) * radius, angle(index));
@@ -68,7 +71,7 @@ export function RadarChart({
         <Svg width={size} height={size}>
           {grid !== 'none' &&
             ticks.slice(1).map((tick) => {
-              const look = { stroke: colors.border, fill: gridFilled ? colors.chart[1] : 'none', fillOpacity: 0.1 };
+              const look = gridFilled ? { fill: colors.chart[1], fillOpacity: 0.2 } : { stroke: colors.border, fill: 'none' };
               return grid === 'circle' ? (
                 <Circle key={tick} cx={center} cy={center} r={(tick / max) * radius} {...look} />
               ) : (
@@ -76,6 +79,7 @@ export function RadarChart({
               );
             })}
           {showAxes &&
+            !gridFilled &&
             grid !== 'none' &&
             data.map((d, index) => {
               const end = at(max, index);
@@ -88,9 +92,9 @@ export function RadarChart({
                 <Polygon
                   points={polygon((i) => data[i]?.values[index] ?? 0)}
                   fill={filled ? color : 'none'}
-                  fillOpacity={0.6}
-                  stroke={color}
-                  strokeWidth={filled ? 1 : 2}
+                  fillOpacity={index === 0 ? 0.6 : 1}
+                  stroke={filled ? 'none' : color}
+                  strokeWidth={2}
                   strokeLinejoin="round"
                 />
                 {showDots &&
@@ -102,12 +106,36 @@ export function RadarChart({
             );
           })}
         </Svg>
+        {showScale &&
+          grid !== 'none' &&
+          ticks.map((tick) => {
+            const tilt = 180 / data.length;
+            const point = polar(center, (tick / max) * radius + 3, tilt);
+            return (
+              <View key={tick} style={{ position: 'absolute', width: 48, left: point.x - 24, top: point.y - 8, transform: [{ rotate: `${tilt}deg` }] }}>
+                <ChartText className="text-center">{formatValue(tick)}</ChartText>
+              </View>
+            );
+          })}
         {data.map((d, index) => {
-          const point = polar(center, radius + 20, angle(index));
+          const point = polar(center, radius, angle(index));
+          const height = -Math.cos((angle(index) * Math.PI) / 180);
+          const side = Math.abs(point.x - center) < 1 ? 'middle' : point.x > center ? 'right' : 'left';
+          const width = 72 * scale;
+          // Names stand outside the grid: above, below, or next to their corner.
+          const top = point.y + (side === 'middle' ? 15.5 * height : 8.5 + 23 * height);
+          const left = side === 'middle' ? point.x - width / 2 : side === 'right' ? point.x + 4 : point.x - 4 - width;
           return (
-            <View key={d.label} style={{ position: 'absolute', width: 72 * scale, height: 36, left: point.x - 36 * scale, top: point.y - 18 }} className="items-center justify-center">
-              {showValues && <ChartText>{d.values.map(formatValue).join(' / ')}</ChartText>}
-              <ChartText className="text-muted-foreground">{d.label}</ChartText>
+            <View
+              key={d.label}
+              style={{ position: 'absolute', width, height: 40, left, top: top - 20 }}
+              className={cn('justify-center', side === 'middle' ? 'items-center' : side === 'left' && 'items-end')}
+            >
+              {/* Centered on each other, the whole block touches the corner. */}
+              <View className="items-center">
+                {showValues && <ChartText>{d.values.map(formatValue).join('/')}</ChartText>}
+                <ChartText className={cn('text-muted-foreground', showValues && '-mt-0.5')}>{d.label}</ChartText>
+              </View>
             </View>
           );
         })}

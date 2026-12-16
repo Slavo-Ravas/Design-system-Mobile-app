@@ -110,6 +110,7 @@ Komponent je hotový, keď:
 | 4. Button | Porovnaný s Figmou v light a dark na iOS aj Androide. Schválený 16. 12. 2026 |
 | 5. Zvyšok prvej vlny | Hotové 16. 12. 2026: Input, Field, Textarea, Select, Checkbox, RadioButton, Switch, Card, Badge, Alert, Divider, Bottom Sheet, Top Bar, Bottom Navigation. Porovnané s Figmou v light a dark na iOS aj Androide, vyskúšané s najväčším písmom. VoiceOver, TalkBack a obmedzený pohyb treba skúsiť na telefóne |
 | 5b. Zvyšné komponenty | Hotové 16. 12. 2026: všetko ostatné z Figmy okrem Persian kalendára, Cursor, Emoji a Native Components. Porovnané v light a dark na iOS aj Androide, vyskúšané s veľkým písmom. VoiceOver, TalkBack a obmedzený pohyb treba skúsiť na telefóne |
+| 5c. Presné meranie | Hotové 16. 12. 2026: 147 ukážok zmeraných na bod oproti Figme v light a dark na iOS aj Androide, grafy, sheet, toast a karusel porovnané obrázkom. Opravené odchýlky sú v histórii, vedomé rozdiely vo `FIGMA-FIXES.md` |
 | 6. Appka | Ďalší krok. Zatiaľ len zoznam porovnávacích obrazoviek |
 
 `react-native-web` slúži iba na rýchly náhľad v prehliadači počas vývoja. Web nie je cieľová platforma.

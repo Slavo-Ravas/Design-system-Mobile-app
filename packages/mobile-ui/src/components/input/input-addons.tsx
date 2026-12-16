@@ -33,7 +33,7 @@ export function InputAddonButton({ buttonText, leftIcon, accessibilityLabel, var
           'min-h-6 min-w-6 flex-row items-center justify-center gap-2 rounded-sm active:opacity-60',
           buttonText && 'px-2 py-1',
           variant === 'secondary' && 'bg-secondary',
-          variant === 'outline' && 'border border-input bg-field',
+          variant === 'outline' && 'border border-input bg-field shadow-xs',
           variant === 'outline' && buttonText && 'px-1.75 py-0.75',
           disabled && 'opacity-50',
           focused && 'ring-3 ring-focus-ring',

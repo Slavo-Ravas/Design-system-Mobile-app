@@ -40,7 +40,7 @@ export function ToggleGroup({ options, width = 'hug', accessibilityLabel, classN
           className={cn(
             'rounded-none',
             width === 'fill' && 'flex-1',
-            index === 0 ? 'rounded-l-md' : 'border-l-0',
+            index === 0 ? 'rounded-l-md' : 'border-l-0 pl-2',
             index === options.length - 1 && 'rounded-r-md',
           )}
         />

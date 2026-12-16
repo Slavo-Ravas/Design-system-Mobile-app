@@ -61,7 +61,7 @@ function Message({ id, title, description, type = 'default', action, duration }:
           <View
             accessibilityLiveRegion="polite"
             onAccessibilityEscape={() => toast.dismiss(id)}
-            className="flex-row items-center gap-2 rounded-md border border-border bg-popover p-3.75 shadow-lg"
+            className="flex-row items-center gap-2 rounded-md border border-border bg-popover p-3.75 shadow-toast"
           >
             {type === 'loading' && <Spinner size={5} className="text-muted-foreground" />}
             {type !== 'default' && type !== 'loading' && <Icon as={ICONS[type]} className="size-5 text-popover-foreground" />}

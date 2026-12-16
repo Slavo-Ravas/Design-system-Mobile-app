@@ -34,7 +34,7 @@ export function Plot({
   data,
   series,
   accessibilityLabel,
-  height = 180,
+  height = 194,
   showGrid = true,
   showLegend = true,
   showYAxis = false,
@@ -43,12 +43,15 @@ export function Plot({
   className,
   domain,
   bands = false,
+  showXAxis = true,
   children,
 }: PlotProps & {
   /** Values the axis has to cover. */
   domain: number[];
   /** Bars stand in bands. Lines go from edge to edge. */
   bands?: boolean;
+  /** Names under the chart. */
+  showXAxis?: boolean;
   children: (area: PlotArea) => ReactNode;
 }) {
   const [full, setFull] = useState(0);
@@ -65,7 +68,7 @@ export function Plot({
   const summary = data.map((d) => `${d.label}: ${d.values.map((v, i) => (series.length > 1 ? `${series[i]?.label} ${formatValue(v)}` : formatValue(v))).join(', ')}`);
 
   return (
-    <View className={cn('gap-4', className)}>
+    <View className={cn('gap-2.5', className)}>
       <View
         accessible
         role="img"
@@ -75,7 +78,7 @@ export function Plot({
         {full > 0 && (
           <>
             <View style={{ height, marginLeft: left }}>
-              {showGrid && ticks.map((tick) => <View key={tick} style={{ top: y(tick) }} className="absolute inset-x-0 h-px bg-border/80" />)}
+              {showGrid && ticks.map((tick) => <View key={tick} style={{ top: y(tick), left: bands ? 0 : edge, right: bands ? 0 : edge }} className="absolute h-px bg-border/80" />)}
               {showYAxis &&
                 ticks.map((tick) => (
                   <View key={tick} style={{ top: y(tick) - 10, left: -left, width: left - 8 }} className="absolute h-5 justify-center">
@@ -101,8 +104,8 @@ export function Plot({
                 </View>
               )}
             </View>
-            <View style={{ marginLeft: left }} className="mt-2 h-5">
-              {data.map((d, index) => (
+            <View style={{ marginLeft: left }} className="mt-2.5 h-4">
+              {showXAxis && data.map((d, index) => (
                 <View key={d.label} style={{ position: 'absolute', width: Math.max(band, 24), left: x(index) - Math.max(band, 24) / 2 }}>
                   <ChartText className="text-center text-muted-foreground">{d.label}</ChartText>
                 </View>
