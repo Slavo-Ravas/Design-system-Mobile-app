@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import type { LucideIcon } from 'lucide-react-native';
+import { useState } from 'react';
 import { Pressable, type PressableProps } from 'react-native';
 
 import { cn } from '../../lib/cn';
@@ -8,14 +9,14 @@ import { Spinner } from '../spinner/spinner';
 import { Text, TextClassContext } from '../text/text';
 
 const container = cva(
-  'flex-row items-center justify-center gap-2 rounded-md focus:ring-3 focus:ring-focus-ring',
+  'flex-row items-center justify-center gap-2 rounded-md',
   {
     variants: {
       variant: {
         // In Figma only the background of Default fades. The other variants fade as a whole.
         default: 'bg-primary active:bg-primary/70',
         secondary: 'bg-secondary active:opacity-60',
-        destructive: 'bg-destructive-fill active:opacity-60 focus:ring-focus-ring-destructive',
+        destructive: 'bg-destructive-fill active:opacity-60',
         outline: 'border border-input bg-field shadow-xs active:opacity-60',
         ghost: 'active:opacity-60',
         link: 'active:opacity-60',
@@ -23,6 +24,7 @@ const container = cva(
       version: { text: 'py-2', icon: '' },
       size: { large: '', medium: '', small: '' },
       inactive: { true: '', false: '' },
+      focused: { true: 'ring-3 ring-focus-ring', false: '' },
     },
     compoundVariants: [
       { version: 'text', size: 'large', className: 'min-h-14 px-6' },
@@ -36,6 +38,7 @@ const container = cva(
       { version: 'text', variant: 'outline', size: 'large', className: 'px-5.75' },
       { version: 'text', variant: 'outline', size: 'medium', className: 'px-3.75' },
       { version: 'text', variant: 'outline', size: 'small', className: 'px-2.75' },
+      { variant: 'destructive', focused: true, className: 'ring-focus-ring-destructive' },
       { variant: 'default', inactive: true, className: 'bg-primary/50' },
       {
         variant: ['secondary', 'destructive', 'outline', 'ghost', 'link'],
@@ -109,15 +112,27 @@ export function Button({
   ...props
 }: ButtonProps) {
   const inactive = disabled || loading;
+  // Keyboard focus. The `focus:` class works only in a browser, so it is tracked here.
+  const [focused, setFocused] = useState(false);
   return (
     <TextClassContext.Provider value={content({ variant, size })}>
       <Pressable
         hitSlop={HIT_SLOP[version][size]}
+        // Android would otherwise fade the background and the text separately, which tints the text.
+        needsOffscreenAlphaCompositing
         {...props}
+        onFocus={(event) => {
+          setFocused(true);
+          props.onFocus?.(event);
+        }}
+        onBlur={(event) => {
+          setFocused(false);
+          props.onBlur?.(event);
+        }}
         role="button"
         disabled={inactive}
         accessibilityState={{ ...props.accessibilityState, disabled: inactive, busy: loading }}
-        className={cn(container({ variant, version, size, inactive }), className)}
+        className={cn(container({ variant, version, size, inactive, focused: focused && !inactive }), className)}
       >
         {loading ? <Spinner size={4} /> : leftIcon && <Icon as={leftIcon} className="size-4" />}
         {version === 'text' && <Text>{buttonText}</Text>}

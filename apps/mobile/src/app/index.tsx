@@ -21,7 +21,7 @@ export default function StackCheck() {
         <Button variant="secondary" buttonText="Compare Button" onPress={() => router.push('/compare/button')} />
         <FlashList data={rows} renderItem={({ item }) => <Text className="py-3">{item}</Text>} />
       </SafeAreaView>
-      <BottomSheetModal ref={sheet} snapPoints={['40%']} keyboardBehavior="interactive">
+      <BottomSheetModal ref={sheet} snapPoints={['40%']} enableDynamicSizing={false} keyboardBehavior="interactive" keyboardBlurBehavior="restore">
         <BottomSheetView style={{ padding: 16 }}>
           <BottomSheetTextInput placeholder="Type here" accessibilityLabel="Test input" />
         </BottomSheetView>

@@ -19,6 +19,7 @@
     },
     "plugins": [
       "expo-router",
+      "./plugins/with-own-focus-ring",
       ["expo-splash-screen", { "backgroundColor": "#208AEF", "image": "./assets/images/splash-icon.png", "imageWidth": 76 }],
       ["expo-build-properties", { "ios": { "deploymentTarget": "16.4" }, "android": { "minSdkVersion": 29 } }]
     ],

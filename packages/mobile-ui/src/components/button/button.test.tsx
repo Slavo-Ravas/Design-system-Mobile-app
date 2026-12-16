@@ -52,3 +52,10 @@ test.each([
   const { hitSlop } = screen.getByRole('button').props as { hitSlop: number };
   expect(height + 2 * hitSlop).toBeGreaterThanOrEqual(48);
 });
+
+test('reports focus to its owner', async () => {
+  const onFocus = jest.fn();
+  await render(<Button buttonText="Save" onFocus={onFocus} />);
+  await fireEvent(screen.getByRole('button'), 'focus');
+  expect(onFocus).toHaveBeenCalledTimes(1);
+});

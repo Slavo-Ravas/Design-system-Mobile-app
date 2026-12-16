@@ -49,6 +49,8 @@ Each has a `README.md` with when to use it and when not.
 - Use minimum heights, never fixed ones, so large system text is not cut off. Never turn off font scaling.
 - Every interactive element has a role, a name and its state for VoiceOver and TalkBack. Icon-only buttons require a label.
 - Respect reduced motion.
+- The `focus:` class does nothing on a `Pressable` in the app. Track focus with `onFocus` and `onBlur`, as Button does, and draw the ring from `focus-ring`.
+- Anything that fades as a whole with `opacity-*` needs `needsOffscreenAlphaCompositing`. Without it Android fades the background and the text separately.
 - Geist has one font file per weight. Pick the weight through the library's `Text`, not through `fontWeight`.
 - iOS and Android look the same. System behavior differs: back gesture, keyboard, dialogs, date pickers, haptics.
 
