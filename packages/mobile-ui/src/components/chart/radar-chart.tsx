@@ -4,7 +4,7 @@ import Svg, { Circle, Line, Polygon } from 'react-native-svg';
 
 import { cn } from '../../lib/cn';
 import { ChartLegend, ChartText } from './chart-parts';
-import { type ChartPoint, type ChartSeries, colorAt, useChartColors } from './chart-theme';
+import { type ChartPoint, type ChartSeries, colorAt, useChartColors, useChartTextScale } from './chart-theme';
 import { niceScale, polar } from './geometry';
 
 export type RadarChartProps = {
@@ -46,6 +46,7 @@ export function RadarChart({
   className,
 }: RadarChartProps) {
   const colors = useChartColors();
+  const scale = useChartTextScale();
   const center = size / 2;
   const radius = center - 36;
   const { max, ticks } = niceScale(data.flatMap((d) => d.values));
@@ -104,7 +105,7 @@ export function RadarChart({
         {data.map((d, index) => {
           const point = polar(center, radius + 20, angle(index));
           return (
-            <View key={d.label} style={{ position: 'absolute', width: 72, height: 36, left: point.x - 36, top: point.y - 18 }} className="items-center justify-center">
+            <View key={d.label} style={{ position: 'absolute', width: 72 * scale, height: 36, left: point.x - 36 * scale, top: point.y - 18 }} className="items-center justify-center">
               {showValues && <ChartText>{d.values.map(formatValue).join(' / ')}</ChartText>}
               <ChartText className="text-muted-foreground">{d.label}</ChartText>
             </View>

@@ -27,8 +27,8 @@ export default function CompareActions() {
     <CompareScreen>
       <View className="flex-row flex-wrap gap-2">
         {(['primary', 'secondary'] as const).map((variant) =>
-          [false, true].map((selected) => (
-            <Chip key={`${variant}${selected}`} variant={variant} selected={selected} icon={Circle} label="Text" onSelectedChange={noop} />
+          [on, !on].map((selected, index) => (
+            <Chip key={`${variant}${index}`} variant={variant} selected={selected} icon={Circle} label="Text" onSelectedChange={() => setOn(!on)} />
           )),
         )}
       </View>

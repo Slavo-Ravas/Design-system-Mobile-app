@@ -1,9 +1,15 @@
+import { useWindowDimensions } from 'react-native';
 import { useCSSVariable } from 'uniwind';
+
+import { BAR_TEXT_LIMIT } from '../../lib/bar-text';
 
 /** One of the five chart colors of the theme. */
 export type ChartColor = 1 | 2 | 3 | 4 | 5;
 
 export const FILL = { 1: 'bg-chart-1', 2: 'bg-chart-2', 3: 'bg-chart-3', 4: 'bg-chart-4', 5: 'bg-chart-5' } as const;
+
+/** How much larger the text in charts is. Places reserved for numbers grow with it. */
+export const useChartTextScale = () => Math.min(BAR_TEXT_LIMIT, Math.max(1, useWindowDimensions().fontScale));
 
 /** The color of the n-th series, unless it has its own. */
 export const colorAt = (index: number, own?: ChartColor) => own ?? (((index % 5) + 1) as ChartColor);

@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { ChartLegend, ChartText, ChartTooltip } from './chart-parts';
-import type { ChartPoint, ChartSeries } from './chart-theme';
+import { type ChartPoint, type ChartSeries, useChartTextScale } from './chart-theme';
 import { niceScale } from './geometry';
 
 export type PlotProps = {
@@ -53,7 +53,8 @@ export function Plot({
 }) {
   const [full, setFull] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
-  const left = showYAxis ? Y_AXIS : 0;
+  const scale = useChartTextScale();
+  const left = showYAxis ? Y_AXIS * scale : 0;
   const width = Math.max(0, full - left);
   const { min, max, ticks } = niceScale(domain);
   const y = (value: number) => height - ((value - min) / (max - min)) * height;

@@ -86,9 +86,10 @@ export function InputOTP({ value, onValueChange, onComplete, length = 6, variant
         textContentType="oneTimeCode"
         autoComplete="one-time-code"
         caretHidden
-        // Android ignores a transparent text color, and iOS ignores touches on a view that is fully transparent.
-        style={{ opacity: 0.02 }}
-        className="absolute inset-0 p-0"
+        // Android ignores the transparent text color, so the whole field is nearly invisible as well.
+        // Below 0.01 iOS would ignore touches, and at 0 TalkBack would skip the field.
+        style={{ opacity: 0.011 }}
+        className="absolute inset-0 p-0 text-transparent"
       />
     </View>
   );

@@ -2,7 +2,7 @@ import { View } from 'react-native';
 
 import { cn } from '../../lib/cn';
 import { ChartLegend, ChartText } from './chart-parts';
-import { colorAt, FILL } from './chart-theme';
+import { colorAt, FILL, useChartTextScale } from './chart-theme';
 import { niceScale } from './geometry';
 import { Plot, type PlotProps } from './plot';
 
@@ -38,6 +38,7 @@ function barColor({ series, colorByItem, value, item, index }: Pick<BarChartProp
 
 function VerticalBars({ stacked = false, colorByItem, showValues = false, activeIndex, orientation: _o, labelsInside: _l, ...plot }: BarChartProps) {
   const { data, series, formatValue = String } = plot;
+  const scale = useChartTextScale();
   const domain = data.flatMap((d) => (stacked ? [sum(d.values)] : d.values));
   return (
     // A little room above, so the number over the tallest bar fits.
@@ -64,7 +65,7 @@ function VerticalBars({ stacked = false, colorByItem, showValues = false, active
                   )}
                 />
                 {showValues && !stacked && (
-                  <View style={{ position: 'absolute', width: 48, left: x(item) - group / 2 + (index + 0.5) * width - 24, top: value < 0 ? top + height + 2 : top - 18 }}>
+                  <View style={{ position: 'absolute', width: 48, left: x(item) - group / 2 + (index + 0.5) * width - 24, top: value < 0 ? top + height + 2 : top - 18 * scale }}>
                     <ChartText className="text-center">{formatValue(value)}</ChartText>
                   </View>
                 )}

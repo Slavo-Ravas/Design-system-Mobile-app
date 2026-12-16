@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import Svg, { Circle, Defs, Line, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { ChartText } from './chart-parts';
-import { colorAt, useChartColors } from './chart-theme';
+import { colorAt, useChartColors, useChartTextScale } from './chart-theme';
 import { areaPath, type Curve, linePath } from './geometry';
 import { Plot, type PlotProps } from './plot';
 
@@ -20,6 +20,7 @@ export type LineChartProps = PlotProps & {
 export function LineChart({ curve = 'smooth', showDots = false, colorByItem = false, showValues = false, ...plot }: LineChartProps) {
   const { data, series, formatValue = String } = plot;
   const colors = useChartColors();
+  const scale = useChartTextScale();
   return (
     <Plot {...plot} domain={data.flatMap((d) => d.values)}>
       {({ width, height, x, y, selected }) => (
@@ -45,7 +46,7 @@ export function LineChart({ curve = 'smooth', showDots = false, colorByItem = fa
           {showValues &&
             data.map((d, i) =>
               d.values.map((value, index) => (
-                <View key={`${d.label}-${index}`} pointerEvents="none" style={{ position: 'absolute', width: 48, left: x(i) - 24, top: y(value) - 24 }}>
+                <View key={`${d.label}-${index}`} pointerEvents="none" style={{ position: 'absolute', width: 48, left: x(i) - 24, top: y(value) - 8 - 16 * scale }}>
                   <ChartText className="text-center">{formatValue(value)}</ChartText>
                 </View>
               )),

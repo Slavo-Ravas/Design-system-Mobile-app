@@ -248,6 +248,8 @@ function Day({ date, label, extra, tall, outside, today, selected, band, disable
         />
       )}
       <View
+        // A new view when the day is chosen: Android forgets the rounding when a background appears later.
+        key={chosen ? 'chosen' : 'plain'}
         className={cn(
           'items-center justify-center',
           tall ? 'h-12 w-full rounded-md' : 'size-10 rounded-full',

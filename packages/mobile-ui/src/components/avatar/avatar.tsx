@@ -32,8 +32,8 @@ export function Avatar({ source, fallbackText, size = 12, accessibilityLabel, cl
       {showImage ? (
         <Image source={source} onError={() => setFailed(source)} className="size-full" />
       ) : (
-        // The circle does not grow, so large system text shrinks to fit.
-        <Text numberOfLines={1} adjustsFontSizeToFit className={cn('w-full text-center', size === 5 ? '-mx-1 text-xs' : 'text-sm')}>
+        // The initials are a picture: the circle does not grow, so neither does the text.
+        <Text numberOfLines={1} maxFontSizeMultiplier={1} className={cn('w-full text-center', size === 5 ? '-mx-1 text-xs' : 'text-sm')}>
           {fallbackText}
         </Text>
       )}

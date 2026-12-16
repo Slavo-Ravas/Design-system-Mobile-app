@@ -56,7 +56,8 @@ export function RadialChart({
   const outerOf = (index: number) => center - 1 - index * (thickness + GAP);
   const total = data.reduce((sum, d) => sum + d.value, 0) || 1;
   const half = stacked ? size / 2 + 8 : size;
-  let angle = -90;
+  /** Where the part of a half circle starts and, for the next index, where it ends. */
+  const angleOf = (index: number) => -90 + (data.slice(0, index).reduce((sum, d) => sum + d.value, 0) / total) * 180;
 
   return (
     <View className={cn('items-center gap-4', className)}>
@@ -76,9 +77,8 @@ export function RadialChart({
           {data.map((item, index) => {
             const fill = colors.chart[colorAt(index, item.color)];
             if (stacked) {
-              const start = angle;
-              angle += (item.value / total) * 180;
-              return <Path key={item.label} d={ringPath(center, center - 1, center - 1 - thickness * 2, start, angle)} fill={fill} stroke={colors.background} strokeWidth={2} />;
+              const ring = ringPath(center, center - 1, center - 1 - thickness * 2, angleOf(index), angleOf(index + 1));
+              return <Path key={item.label} d={ring} fill={fill} stroke={colors.background} strokeWidth={2} />;
             }
             const outer = outerOf(index);
             return [
