@@ -1,20 +1,15 @@
 import { Button } from '@vacuumlabs/mobile-ui';
-import { useLocalSearchParams } from 'expo-router';
 import { ArrowRight, Circle, Send } from 'lucide-react-native';
-import { useEffect } from 'react';
-import { ScrollView, View } from 'react-native';
-import { Uniwind } from 'uniwind';
+import { View } from 'react-native';
+
+import { CompareScreen } from '../../lib/compare-screen';
 
 const variants = ['default', 'secondary', 'destructive', 'outline', 'ghost', 'link'] as const;
 
-/** Laid out like the Button page in Figma, so both can be compared side by side. `?theme=dark` switches the theme. */
+/** Laid out like the Button page in Figma, so both can be compared side by side. */
 export default function CompareButton() {
-  const { theme } = useLocalSearchParams<{ theme?: string }>();
-  useEffect(() => {
-    if (theme === 'dark' || theme === 'light') Uniwind.setTheme(theme);
-  }, [theme]);
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="gap-3 px-4 py-16">
+    <CompareScreen>
       {variants.map((variant) => (
         <View key={variant} className="gap-2">
           <Button variant={variant} buttonText="Button" />
@@ -36,6 +31,6 @@ export default function CompareButton() {
         <Button size="medium" variant="outline" buttonText="Send" leftIcon={Send} />
         <Button size="medium" variant="outline" buttonText="Wait" rightIcon={ArrowRight} loading />
       </View>
-    </ScrollView>
+    </CompareScreen>
   );
 }

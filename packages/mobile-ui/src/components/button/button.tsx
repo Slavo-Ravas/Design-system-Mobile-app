@@ -1,9 +1,9 @@
 import { cva } from 'class-variance-authority';
 import type { LucideIcon } from 'lucide-react-native';
-import { useState } from 'react';
 import { Pressable, type PressableProps } from 'react-native';
 
 import { cn } from '../../lib/cn';
+import { useFocus } from '../../lib/use-focus';
 import { Icon } from '../icon/icon';
 import { Spinner } from '../spinner/spinner';
 import { Text, TextClassContext } from '../text/text';
@@ -112,8 +112,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const inactive = disabled || loading;
-  // Keyboard focus. The `focus:` class works only in a browser, so it is tracked here.
-  const [focused, setFocused] = useState(false);
+  const [focused, focusProps] = useFocus(props);
   return (
     <TextClassContext.Provider value={content({ variant, size })}>
       <Pressable
@@ -121,14 +120,7 @@ export function Button({
         // Android would otherwise fade the background and the text separately, which tints the text.
         needsOffscreenAlphaCompositing
         {...props}
-        onFocus={(event) => {
-          setFocused(true);
-          props.onFocus?.(event);
-        }}
-        onBlur={(event) => {
-          setFocused(false);
-          props.onBlur?.(event);
-        }}
+        {...focusProps}
         role="button"
         disabled={inactive}
         accessibilityState={{ ...props.accessibilityState, disabled: inactive, busy: loading }}

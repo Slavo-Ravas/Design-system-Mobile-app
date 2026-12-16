@@ -85,7 +85,9 @@
       --color-switch-track: #e5e5e5;
       --color-focus-ring: #a3a3a380;
       --color-focus-ring-destructive: #dc262633;
+      --color-destructive-surface: #fef2f2;
       --color-destructive-foreground: #ffffff;
+      --color-overlay: #00000099;
     }
 
     @variant dark {
@@ -124,7 +126,9 @@
       --color-switch-track: #ffffff1f;
       --color-focus-ring: #73737380;
       --color-focus-ring-destructive: #f8717166;
+      --color-destructive-surface: #fef2f2;
       --color-destructive-foreground: #ffffff;
+      --color-overlay: #00000099;
     }
   }
 }

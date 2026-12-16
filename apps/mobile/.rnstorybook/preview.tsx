@@ -1,7 +1,7 @@
 import '../src/global.css';
 
 import type { Preview } from '@storybook/react-native';
-import { fonts } from '@vacuumlabs/mobile-ui';
+import { fonts, MobileUIProvider } from '@vacuumlabs/mobile-ui';
 import { useFonts } from 'expo-font';
 import type { ReactNode } from 'react';
 
@@ -14,7 +14,9 @@ const preview: Preview = {
   decorators: [
     (Story) => (
       <WithFonts>
-        <Story />
+        <MobileUIProvider>
+          <Story />
+        </MobileUIProvider>
       </WithFonts>
     ),
   ],

@@ -19,10 +19,13 @@ const RENAMED = {
   'switch-track': 'custom/input dark:input\\80',
   'focus-ring': 'custom/outline',
   'focus-ring-destructive': 'custom/destructive\\20 dark:destructive\\40',
+  'destructive-surface': 'base/destructive-foreground',
 };
 // Approved differences from Figma. See tokens/MAPPING.md and FIGMA-FIXES.md.
 const IN_CODE_ONLY = {
   'destructive-foreground': { light: '#ffffff', dark: '#ffffff' },
+  // Black at 60 %, as behind the Bottom Sheet in Figma, where it is not a variable.
+  overlay: { light: '#00000099', dark: '#00000099' },
 };
 
 const read = (name) => {
