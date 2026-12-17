@@ -40,7 +40,9 @@ Read first: `CLAUDE.md` (The sample app, Building a screen), `docs/screen-recipe
    elements the library replaces; lint stops them.
 
 ## 4. Check
-1. `npm run check` (lint, types, specs, tests). Add a flow test to `apps/mobile/src/app.test.tsx` for the main path.
+1. `npm run check` (lint, types, specs, tests). Add a flow test to `apps/mobile/src/app.test.tsx` for the main path,
+   and the screen to `apps/mobile/src/a11y.test.tsx`: it checks that every control has a role, a name and its state
+   for VoiceOver and TalkBack, fields have labels and images descriptions (design rule A-01).
 2. Run the app on the iOS Simulator and an Android emulator (`npm run ios`, `npm run android`; the simulator panel
    with `attach` first). Open each screen and state, in light and dark, and take screenshots. Try large text in
    the system settings once: nothing may be cut off.

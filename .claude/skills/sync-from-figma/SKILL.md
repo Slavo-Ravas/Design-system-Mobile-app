@@ -76,7 +76,10 @@ descriptions now differ: with the owner's yes, save a Figma version (`save_file_
 `node scripts/figma-docs.mjs script` with `use_figma` (over 50 KB: in parts), read them back and log the change in
 `docs/figma-changes.md`. Commit locally in small commits (tokens, then each component). Never push.
 
-## 7. Hand over
+## 7. Review with the designer
+Run **review-sync**: one page with the theme changes and each changed component, which the designer approves.
+
+## 8. Hand over
 Tell the designer briefly: what changed in the tokens, which components were updated (and which not, and why), the
 screenshots, what is left in `FIGMA-FIXES.md`. Then what only a person does, only what applies:
 - push the branch and open a pull request: GitHub Desktop → **Push origin**, **Create Pull Request**;

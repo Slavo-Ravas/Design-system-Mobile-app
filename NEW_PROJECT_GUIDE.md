@@ -12,7 +12,7 @@ Start a project ─▶ Restyle in Figma ─▶ Bring it into code ─▶ Templat
 |---|---|---|
 | [1. Start a project](#1-start-a-project) | *"Set up a new project"* + Figma link + repo URL | `new-project` |
 | [2. Restyle in Figma](#2-restyle-in-figma) | *"Check my Figma changes"* | `check-figma` |
-| [3. Bring changes into code](#3-bring-changes-into-code) | *"Sync from Figma"* | `sync-from-figma` |
+| [3. Bring changes into code](#3-bring-changes-into-code) | *"Sync from Figma"*, then *"Review the sync"* | `sync-from-figma`, `review-sync` |
 | [4. Templates and design rules](#4-screen-templates-and-design-rules) | *"Build these template screens"*, then *"Define the project's design rules"* | `figma-to-screen`, `design-rules` |
 | [5. Assignment to prototype](#5-from-an-assignment-to-a-prototype) | *"New assignment"* + Jira link or brief | `ui-design-flow` |
 | [6. Prototype to Figma](#6-prototype-back-to-figma) | *"Draw these screens in Figma"* | `screen-to-figma` |
@@ -90,7 +90,9 @@ break the link to code, with links to the layers. Fix them and check again.
 
 Say *"Sync from Figma"*. Claude Code lists the changed components and asks, then updates the theme and each component,
 measures them against Figma on the iOS Simulator and the Android emulator in light and dark, runs the checks and
-commits locally. Differences it keeps on purpose go to `FIGMA-FIXES.md`.
+commits locally. Differences it keeps on purpose go to `FIGMA-FIXES.md`. At the end you get one page with the
+theme before and after and every changed component next to its measurements: mark each **Approved** or **Needs
+changes**, click **Copy feedback** and paste it back (*"Review the sync"* opens it again).
 
 ### After every sync
 

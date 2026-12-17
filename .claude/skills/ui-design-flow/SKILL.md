@@ -79,7 +79,7 @@ status.
 3. `states.tsx` lists every state: title, one line on what it shows, how it comes up in real use. A link opens the
    state directly (`?state=`, or `?demo=` for states that normally need a tap, such as an open sheet).
    Open every link on the simulator and check it.
-4. Checks: `npm run check`, a flow test in `app.test.tsx`, iOS and Android, light and dark, large text, the worst
+4. Checks: `npm run check`, a flow test in `app.test.tsx`, every screen in `a11y.test.tsx` (screen readers), iOS and Android, light and dark, large text, the worst
    case data (long names, zero, many). A problem inside a library component goes to `README.md` under "For the
    library", not fixed in the screen.
 5. Check against the rules (design-rules skill) and list exceptions in `README.md`.
