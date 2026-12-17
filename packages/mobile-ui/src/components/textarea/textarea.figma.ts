@@ -5,7 +5,7 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const placeholder = layer.getString('Placeholder Text');
-const state = layer.getEnum('State', { Disabled: ' disabled', Error: ' error' }) ?? '';
+const state = layer.getEnum('State', { disabled: ' disabled', error: ' error' }) ?? '';
 
 export default {
   id: 'textarea',

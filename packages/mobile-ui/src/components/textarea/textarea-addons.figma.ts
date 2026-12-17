@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const state = layer.getEnum('State', { Disabled: ' disabled', Error: ' error' }) ?? '';
+const state = layer.getEnum('State', { disabled: ' disabled', error: ' error' }) ?? '';
 const top = layer.getBoolean('Addon (block-start)') ? '\n  topAddon={<Text variant="muted">Note</Text>}' : '';
 const bottom = layer.getBoolean('Addon (block-end)') ? '\n  bottomAddon={<Text variant="muted">0/280</Text>}' : '';
 

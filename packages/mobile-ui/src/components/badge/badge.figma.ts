@@ -9,14 +9,14 @@ const iconName = (property: string) => {
   return icon && icon.type === 'INSTANCE' ? icon.name.replace(/^Icon \/ ?/, '') : undefined;
 };
 const variant = layer.getEnum('Variant', {
-  Default: 'default',
-  Secondary: 'secondary',
-  Outline: 'outline',
-  Verified: 'verified',
-  'Green (Success)': 'success',
-  'Orange (Pending)': 'pending',
-  'Red (Error)': 'error',
-  'Blue (Info)': 'info',
+  default: 'default',
+  secondary: 'secondary',
+  outline: 'outline',
+  verified: 'verified',
+  'green-success': 'success',
+  'orange-pending': 'pending',
+  'red-error': 'error',
+  'blue-info': 'info',
 });
 const left = variant !== 'verified' && layer.getBoolean('Show Left Icon') ? iconName('Left Icon') : undefined;
 const right = layer.getBoolean('Show Right Icon') ? iconName('Right Icon') : undefined;

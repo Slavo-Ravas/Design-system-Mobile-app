@@ -4,8 +4,8 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const disabled = layer.getEnum('State', { Disabled: ' disabled' }) ?? '';
-const right = layer.getEnum('Type', { 'Icon Right': ' iconPosition="right"' }) ?? '';
+const disabled = layer.getEnum('State', { disabled: ' disabled' }) ?? '';
+const right = layer.getEnum('Type', { 'icon-right': ' iconPosition="right"' }) ?? '';
 
 export default {
   id: 'date-picker',

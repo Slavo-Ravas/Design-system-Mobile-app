@@ -2,9 +2,9 @@
 name: Text
 import: "import { Text } from '@vacuumlabs/mobile-ui'"
 group: Content
-figma-node: none
+figma-node: "26:239"
 aliases: heading, title, paragraph, label, typography, caption
-spec-version: 1
+spec-version: 2
 ---
 
 # Text
@@ -27,7 +27,7 @@ Variants: h1, h2, h3, h4, p, lead, large, small, muted.
 
 | Prop | Type | Default | Figma | Notes |
 |---|---|---|---|---|
-| `variant` | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'p' \| 'lead' \| 'large' \| 'small' \| 'muted'` | `'p'` | Text styles | |
+| `variant` | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'p' \| 'lead' \| 'large' \| 'small' \| 'muted'` | `'p'` | Typography / H1 … Muted | One Figma component per variant |
 
 It also takes the props of `Text` from React Native, such as `children` and `numberOfLines`. Color, alignment and weight go to `className`.
 
@@ -41,6 +41,10 @@ Allowed values of variant: h1, h2, h3, h4, p, lead, large, small, muted.
 - `large` — 18 points, semibold. A value or a name that stands out, not a heading.
 - `small` — 14 points, medium. Labels and rows.
 - `muted` — 14 points, medium, gray. Less important information.
+
+Allowed values of Figma Breakpoint: desktop, mobile.
+- `desktop` — not used in the app.
+- `mobile` — `variant="h1"`.
 
 Do NOT use: `size`, `weight`, `color`, `as`, `"body"`, `"caption"`, `"title"` — they don't exist.
 

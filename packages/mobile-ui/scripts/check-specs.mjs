@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import ts from 'typescript';
 
 import { indexIsCurrent } from './build-components-index.mjs';
+import { buildDescriptions, descriptionsAreCurrent } from './figma-docs.mjs';
 import { notInSystem, partsOf, PKG, readSpecs } from './specs.mjs';
 
 const SECTIONS = [
@@ -203,13 +204,48 @@ for (const spec of specs) {
   }
 }
 for (const { path } of pending) problems.push(`${path}: has no frontmatter, so it is not a spec`);
+
+// Code Connect reads Figma properties by name and value. A renamed one in Figma silently shows nothing.
+for (const dir of ['src/components', 'src/icon-sets']) {
+  const files = readdirSync(`${PKG}${dir}`, { recursive: true }).filter((file) => String(file).endsWith('.figma.ts'));
+  for (const file of files) {
+    const path = `${dir}/${file}`;
+    const text = readFileSync(`${PKG}${path}`, 'utf8');
+    const id = text.match(/node-id=([\d-]+)/)?.[1].replace('-', ':');
+    const node = figma[id];
+    if (!node) {
+      problems.push(`${path}: Figma node ${id} is not in docs/figma-components.json`);
+      continue;
+    }
+    const source = ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true);
+    const visit = (call) => {
+      const method = ts.isCallExpression(call) && ts.isPropertyAccessExpression(call.expression) ? call.expression.name.text : '';
+      const [property, map] = method ? call.arguments : [];
+      if (property && ts.isStringLiteral(property)) {
+        const name = property.text;
+        const reads = ['getEnum', 'getPropertyValue', 'getBoolean', 'getString', 'getInstanceSwap'].includes(method);
+        if (reads && !(name in node.variants) && !node.props.includes(name)) problems.push(`${path}: ${node.name} has no property "${name}" in Figma`);
+        const values = node.variants[name] ?? [];
+        if (method === 'getEnum' && map && ts.isObjectLiteralExpression(map) && !values[0]?.endsWith('options)')) {
+          for (const entry of map.properties) {
+            if (entry.name && !values.includes(entry.name.text)) problems.push(`${path}: "${name}" of ${node.name} has no value "${entry.name.text}" in Figma`);
+          }
+        }
+      }
+      ts.forEachChild(call, visit);
+    };
+    visit(source);
+  }
+}
 // Every component belongs to one spec.
 const covered = new Set(specs.flatMap(partsOf));
 for (const [name, symbol] of exported) {
   const source = (symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol).declarations?.[0];
   if (source && ts.isFunctionDeclaration(source) && source.getSourceFile().fileName.includes('/src/components/') && !covered.has(name)) problems.push(`${name} has no spec`);
 }
+problems.push(...buildDescriptions().problems);
 if (!problems.length && !indexIsCurrent()) problems.push('docs/components.md is out of date. Run `npm run build:docs`.');
+if (!problems.length && !descriptionsAreCurrent()) problems.push('docs/figma-descriptions.json is out of date. Run `npm run build:docs`.');
 
 if (problems.length) {
   console.error(problems.join('\n'));

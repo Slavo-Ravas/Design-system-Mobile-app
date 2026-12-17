@@ -39,8 +39,8 @@ Sizes: large, medium, small.
 | `version` | `'text' \| 'icon'` | `'text'` | Version | |
 | `leftIcon` | `LucideIcon` | none | Show Left Icon + Left Icon | Pass the component, not an element. Required for `version="icon"` |
 | `rightIcon` | `LucideIcon` | none | Show Right Icon + Right Icon | Text button only |
-| `loading` | `boolean` | `false` | State=Loading | The spinner replaces `leftIcon`, presses are ignored |
-| `disabled` | `boolean` | `false` | State=Disabled | |
+| `loading` | `boolean` | `false` | State=loading | The spinner replaces `leftIcon`, presses are ignored |
+| `disabled` | `boolean` | `false` | State=disabled | |
 | `accessibilityLabel` | `string` | the text | none | Required for `version="icon"` |
 | `maxFontSizeMultiplier` | `number` | no limit | none | Only for bars with a fixed width |
 | `className` | `string` | none | none | Position in the layout only |
@@ -64,15 +64,15 @@ Allowed values of version: text, icon.
 - `text` — a button with visible text.
 - `icon` — a square button with only an icon.
 
-Allowed values of Figma Version: Text button, Ico button.
-- `Text button` — `version="text"`, the default.
-- `Ico button` — `version="icon"`.
+Allowed values of Figma Version: text-button, ico-button.
+- `text-button` — `version="text"`, the default.
+- `ico-button` — `version="icon"`.
 
-Allowed values of Figma State: Default, Pressed, Disabled, Loading.
-- `Default` — no prop.
-- `Pressed` — no prop, the code handles it.
-- `Disabled` — the `disabled` prop.
-- `Loading` — the `loading` prop.
+Allowed values of Figma State: default, pressed, disabled, loading.
+- `default` — no prop.
+- `pressed` — no prop, the code handles it.
+- `disabled` — the `disabled` prop.
+- `loading` — the `loading` prop.
 
 Do NOT use: `children`, `title`, `icon`, `asChild`, `"primary"`, `"danger"`, `"sm"`, `"lg"` — they don't exist.
 

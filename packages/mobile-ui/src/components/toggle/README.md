@@ -31,13 +31,13 @@ Sizes: sm, default, lg.
 
 | Prop | Type | Default | Figma | Notes |
 |---|---|---|---|---|
-| `pressed` | `boolean` | required | none | Whether it is on. Figma calls this State=Pressed. |
+| `pressed` | `boolean` | required | none | Whether it is on. Figma calls this State=pressed. |
 | `onPressedChange` | `(pressed: boolean) => void` | required | none | Gets the new state |
 | `toggleText` | `string` | none | Show Text + Toggle Text | Leave out for an icon alone |
 | `icon` | `LucideIcon` | none | Show Icon + Icon | |
 | `variant` | `'default' \| 'outline'` | `'default'` | Variant | |
 | `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Size | |
-| `disabled` | `boolean` | `false` | State=Disabled | |
+| `disabled` | `boolean` | `false` | State=disabled | |
 | `accessibilityLabel` | `string` | none | none | Required without `toggleText` |
 | `className` | `string` | none | none | Position in the layout only |
 
@@ -50,10 +50,10 @@ Allowed values of size: sm, default, lg.
 - `default` — 36 high, the usual size.
 - `lg` — 40 high, for a toggle that stands alone.
 
-Allowed values of Figma State: Default, Pressed, Disabled.
-- `Default` — no prop.
-- `Pressed` — the `pressed` prop.
-- `Disabled` — the `disabled` prop.
+Allowed values of Figma State: default, pressed, disabled.
+- `default` — no prop.
+- `pressed` — the `pressed` prop.
+- `disabled` — the `disabled` prop.
 
 Do NOT use: `value`, `checked`, `selected`, `children`, `"medium"` — they don't exist.
 

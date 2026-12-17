@@ -4,10 +4,10 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const type = layer.getEnum('Type', { Linear: 'curve="linear"', Step: 'curve="step"', Stacked: 'stacked', 'Stacked Expanded': 'stacked="expanded"' });
+const type = layer.getEnum('Type', { linear: 'curve="linear"', step: 'curve="step"', stacked: 'stacked', 'stacked-expanded': 'stacked="expanded"' });
 const props = [
   type,
-  layer.getEnum('Gradient', { Yes: 'gradient' }),
+  layer.getEnum('Gradient', { true: 'gradient' }),
   layer.getBoolean('Show Grid') ? false : 'showGrid={false}',
   layer.getBoolean('Show Legend') ? false : 'showLegend={false}',
 ].filter(Boolean);

@@ -44,17 +44,17 @@ Allowed values of controlPosition: left, right.
 - `left` — before the label. The usual place.
 - `right` — after the label, when the texts should line up.
 
-Allowed values of Figma Active: Off, On.
-- `Off` — its `value` is not the `value` of the group.
-- `On` — its `value` is the `value` of the group.
+Allowed values of Figma Active: false, true.
+- `false` — its `value` is not the `value` of the group.
+- `true` — its `value` is the `value` of the group.
 
-Allowed values of Figma Box: False, True.
-- `False` — no prop.
-- `True` — the `box` prop.
+Allowed values of Figma Box: false, true.
+- `false` — no prop.
+- `true` — the `box` prop.
 
-Allowed values of Figma Control: Left, Right.
-- `Left` — `controlPosition="left"`.
-- `Right` — `controlPosition="right"`.
+Allowed values of Figma Control: left, right.
+- `left` — `controlPosition="left"`.
+- `right` — `controlPosition="right"`.
 
 Do NOT use: `checked`, `onPress`, `name`, `selected` — they don't exist.
 

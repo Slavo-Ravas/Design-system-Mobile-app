@@ -6,7 +6,7 @@ Do Figmy sa nič nezapisuje bez výslovného súhlasu. Stav: ☐ otvorené, ☑ 
 ## P0: najdôležitejšie
 | Stav | Čo | Návrh | Pomáha |
 |---|---|---|---|
-| ☐ | Z komponentov má popis iba Aspect Ratio | Claude pripraví text ku každému komponentu: čo to je, kedy použiť, kedy nie | agentom |
+| ☑ | Z komponentov má popis iba Aspect Ratio | Hotové 17. 12. 2026: 87 popisov vygenerovaných zo špecifikácií v kóde, s odkazom na špecifikáciu (`docs/figma-changes.md`) | agentom |
 | ☐ | Input a Select majú výšku 36, stredný textový Button 36 | Zvýšiť na 48 (`button-height-default`, `input-height-default`) | kódu |
 | ☐ | Alert má dvakrát `Title` a `Description`, Chip dvakrát `Label` a `Icon` (raz text alebo ikona, raz prepínač) | Prepínače premenovať na `Show Title`, `Show Description`, `Show Label`, `Show Icon` | obom |
 | ☐ | Alert Success, Warning, Error a Info majú v dark rovnaké svetlé pozadie ako v light, na tmavej obrazovke svietia. Červený text na ňom má v dark kontrast asi 2,5 (treba 4,5) | Pridať tmavé pozadia pre dark. Kód zatiaľ kopíruje Figmu | obom |
@@ -18,10 +18,10 @@ Do Figmy sa nič nezapisuje bez výslovného súhlasu. Stav: ☐ otvorené, ☑ 
 ## P1: dôležité pre kód
 | Stav | Čo | Návrh |
 |---|---|---|
-| ☐ | Prepínače sú raz `Off/On`, inokedy `No/Yes` alebo `False/True` | Všade `False/True` |
+| ☑ | Prepínače sú raz `Off/On`, inokedy `No/Yes` alebo `False/True` | Hotové 17. 12. 2026: všade `false/true`, všetky hodnoty variantov malými písmenami (`docs/figma-changes.md`) |
 | ☐ | Názvy vlastností končia dvojbodkou (`Label:`) | Odstrániť dvojbodku |
-| ☐ | BottomSheetFooter: `Property 2=Horizonatal` | `Orientation=Horizontal` |
-| ☐ | Button a Floating Button: `Version=Ico button`, `Variant=with label/icon` | `Version=Text/Icon` v oboch |
+| ☐ | BottomSheetFooter: `Property 2=Horizonatal` | `Orientation=horizontal` |
+| ☐ | Button a Floating Button: `Version=ico-button`, `Variant=with-label/icon` | `Version=text/icon` v oboch |
 | ☐ | Stav je v `State`, inde vo `Variant` (Input - Complex) | Vždy `State` |
 | ☐ | Button nemá stav Focused | Doplniť podľa kódu |
 | ⊘ | Pressed 60 %, Disabled 50 %, Loading ako Disabled | Rozhodnuté: nechať podľa Figmy |
@@ -31,9 +31,9 @@ Do Figmy sa nič nezapisuje bez výslovného súhlasu. Stav: ☐ otvorené, ☑ 
 | ☐ | Chip nemá Pressed ani Disabled | Doplniť |
 | ☐ | Select nemá stav Error | Doplniť podľa Inputu. Kód ho má |
 | ☐ | RadioButton a Switch nemajú Disabled ani Pressed | Doplniť podľa Checkboxu. Kód ich má |
-| ☐ | Field s `Data Invalid=True` má vnútri Input so šedým okrajom | Vnútri použiť Input v stave Error |
+| ☐ | Field s `Data Invalid=true` má vnútri Input so šedým okrajom | Vnútri použiť Input v stave `error` |
 | ☐ | Strana ovládača sa volá raz `Checkbox`, inokedy `Control` a `Toggle`. Rámček je raz `Box`, inokedy `Type` | Všade `Control Position` a `Box` |
-| ☐ | Badge: `Green (Success)`, `Orange (Pending)`, `Red (Error)`, `Blue (Info)` | `Success`, `Pending`, `Error`, `Info` |
+| ☐ | Badge: `green-success`, `orange-pending`, `red-error`, `blue-info` | `success`, `pending`, `error`, `info` |
 | ☐ | Input: `Addon 1` až `Addon 4` | `Left Addon` a `Right Addon` |
 | ☐ | Popisky Checkboxu, Radia, Switchu a nadpis Card majú výšku riadka 14 a 16, na dvoch riadkoch sa zrazia a orežú dĺžne | `leading-normal`. Kód to už má |
 | ☐ | Dragger v Bottom Sheet (`muted`) je na bielom takmer neviditeľný | Tmavší odtieň, napríklad `border` alebo `muted-foreground` |
@@ -106,19 +106,19 @@ Pribúdajú pri každom komponente.
 | Blockquote, List | Vonkajší okraj 24 | Bez okraja | Medzery určuje obrazovka |
 | Slider | Posúvač siaha po okraj | Na koncoch ostáva celý v koľajnici | Inak by presahoval obsah |
 | Input Button Group | Pole má na strane tlačidla bez okraja | Má celý okraj | Krúžok Focused musí byť celý |
-| Toggle | `State=Pressed` | Prop `pressed` | Je to hodnota, nie dotyk |
+| Toggle | `State=pressed` | Prop `pressed` | Je to hodnota, nie dotyk |
 | Social Media Icon | Čierne logá sú čierne aj v dark | V dark sú biele | Inak ich nevidno |
 | Ikony | Preklepy v názvoch | Opravené v kóde | Pozri P2 |
 | Cursor, Emoji, Persian kalendár, hover stavy, obrázky vo výplniach | Vo Figme sú | Nepostavené | Na telefóne nemajú využitie |
 
 ## Pripravené texty a zmeny pre Figmu
-Zapíšu sa až po súhlase.
+Zapíšu sa až po súhlase. Popisy komponentov nižšie nahradili 17. 12. 2026 anglické popisy vygenerované zo špecifikácií (`packages/mobile-ui/docs/figma-descriptions.json`). Ostávajú tu ako podklad pre zmeny komponentov.
 
 **Button, popis:** „Spúšťa akciu. Default je hlavná akcia, jedna na obrazovku. Secondary a Outline sú vedľajšie akcie, Ghost tiché akcie v lištách, Link akcia v texte, Destructive mazanie. Nepoužívať na prepínanie nastavení (Switch) ani na pohyb medzi hlavnými sekciami (Bottom Navigation).“
 
-**Spinner, popis:** „Ukazuje, že sa niečo deje a nevieme, ako dlho to potrvá. V tlačidle použiť State=Loading, nie samostatný Spinner.“
+**Spinner, popis:** „Ukazuje, že sa niečo deje a nevieme, ako dlho to potrvá. V tlačidle použiť State=loading, nie samostatný Spinner.“
 
-**Button, zmeny:** Medium textový na 48, text Large Secondary na 16/24, doplniť State=Focused a ikonový Destructive Large a Small, `Version` premenovať na Text/Icon.
+**Button, zmeny:** Medium textový na 48, text Large Secondary na 16/24, doplniť State=focused a ikonový Destructive Large a Small, `Version` premenovať na text/icon.
 
 **Field, popis:** „Popisok, pomoc a chyba okolo jedného Inputu, Textarey alebo Selectu. Používať pri každom poli formulára. Nie pre Checkbox, RadioButton a Switch, tie majú vlastný popisok.“
 
@@ -144,7 +144,7 @@ Zapíšu sa až po súhlase.
 
 **Bottom Sheet, popis:** „Krátka úloha alebo voľba k aktuálnej obrazovke: filter, malý formulár, detail. Nie na dlhý postup s viacerými krokmi.“
 
-**Top Bar, popis:** „Názov obrazovky, cesta späť a jedna až dve akcie. Scroll=True použiť, keď sa obsah pod lištou posunul.“
+**Top Bar, popis:** „Názov obrazovky, cesta späť a jedna až dve akcie. Scroll=true použiť, keď sa obsah pod lištou posunul.“
 
 **Bottom Navigation, popis:** „Prepína tri až päť hlavných sekcií appky. Nie na akcie ani kroky postupu.“
 

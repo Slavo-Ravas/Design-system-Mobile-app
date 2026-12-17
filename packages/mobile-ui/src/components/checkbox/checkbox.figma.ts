@@ -8,9 +8,9 @@ const props = [
   
   layer.getBoolean('Show Label') ? `label="${layer.getString('Label:')}"` : 'accessibilityLabel="Say what it turns on"',
   layer.getBoolean('Show Description') && `description="${layer.getString('Description:')}"`,
-  layer.getEnum('Box', { True: 'box' }),
-  layer.getEnum('Checkbox', { Right: 'controlPosition="right"' }),
-  layer.getEnum('State', { Disabled: 'disabled' }),
+  layer.getEnum('Box', { true: 'box' }),
+  layer.getEnum('Checkbox', { right: 'controlPosition="right"' }),
+  layer.getEnum('State', { disabled: 'disabled' }),
   'checked={checked}',
   'onCheckedChange={setChecked}',
 ].filter(Boolean);

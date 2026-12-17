@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const variant = layer.getEnum('Variant', { Default: 'default', Success: 'success', Warning: 'warning', Error: 'error', Info: 'info' });
+const variant = layer.getEnum('Variant', { default: 'default', success: 'success', warning: 'warning', error: 'error', info: 'info' });
 const props = [
   variant !== 'default' && `variant="${variant}"`,
   layer.getBoolean('Title') && `title="${layer.getString('Title:')}"`,

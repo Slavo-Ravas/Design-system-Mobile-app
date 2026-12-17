@@ -34,7 +34,7 @@ Variants: none.
 | `disabled` | `boolean` | none | none | |
 | `ref` | `Ref<InputRef>` | none | none | |
 | `loading` | `boolean` | `false` | none | Results are on their way. The spinner replaces the magnifier |
-| `onBackPress` | `() => void` | none | Variant=Back button | Shows the back arrow before the input. |
+| `onBackPress` | `() => void` | none | Variant=back-button | Shows the back arrow before the input. |
 | `actionText` | `string` | none | Action link | Text action after the input, such as "Cancel". |
 | `onActionPress` | `() => void` | none | none | |
 | `clearLabel` | `string` | `'Clear'` | none | Read by screen readers on the cross. Translate it |
@@ -43,9 +43,9 @@ Variants: none.
 
 It also takes the props of `TextInput`, such as `placeholder` and `onSubmitEditing`.
 
-Allowed values of Figma Variant: Action link, Back button.
-- `Action link` — `actionText`, such as "Cancel".
-- `Back button` — `onBackPress`.
+Allowed values of Figma Variant: action-link, back-button.
+- `action-link` — `actionText`, such as "Cancel".
+- `back-button` — `onBackPress`.
 
 Do NOT use: `onSearch`, `onClear`, `results`, `debounce` — they don't exist.
 
@@ -55,17 +55,17 @@ Do NOT use: `onSearch`, `onClear`, `results`, `debounce` — they don't exist.
 |---|---|---|---|---|
 | `value` | `string` | required | Value | |
 | `onChangeText` | `(text: string) => void` | required | none | |
-| `disabled` | `boolean` | none | State=Disabled | |
+| `disabled` | `boolean` | none | State=disabled | |
 | `ref` | `Ref<InputRef>` | none | none | |
 | `loading` | `boolean` | `false` | none | Results are on their way. The spinner replaces the magnifier |
 | `clearLabel` | `string` | `'Clear'` | none | Read by screen readers on the cross. Translate it |
 | `className` | `string` | none | none | Position in the layout only |
 
-Allowed values of Figma State: Default, Active, Filled, Disabled.
-- `Default` — an empty `value`.
-- `Active` — no prop, the code handles it while typing.
-- `Filled` — a `value`. The cross appears.
-- `Disabled` — the `disabled` prop.
+Allowed values of Figma State: default, active, filled, disabled.
+- `default` — an empty `value`.
+- `active` — no prop, the code handles it while typing.
+- `filled` — a `value`. The cross appears.
+- `disabled` — the `disabled` prop.
 
 `SearchTopBar`
 
@@ -84,9 +84,9 @@ Allowed values of Figma State: Default, Active, Filled, Disabled.
 | `backLabel` | `string` | `'Back'` | none | Read by screen readers on the back arrow. Translate it. |
 | `className` | `string` | none | none | Position in the layout only |
 
-Allowed values of Figma Scroll: False, True.
-- `False` — no prop.
-- `True` — the `scroll` prop.
+Allowed values of Figma Scroll: false, true.
+- `false` — no prop.
+- `true` — the `scroll` prop.
 
 ## Invalid combinations
 - `TopBar` with `SearchTopBar` — MUST NOT be used together: both add the space under the status bar.

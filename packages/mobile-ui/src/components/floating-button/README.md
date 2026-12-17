@@ -30,21 +30,21 @@ Variants: none.
 | Prop | Type | Default | Figma | Notes |
 |---|---|---|---|---|
 | `onPress` | `() => void` | required | none | |
-| `disabled` | `boolean` | `false` | State=Disabled | |
+| `disabled` | `boolean` | `false` | State=disabled | |
 | `buttonText` | `string` | none | Button Text | Leave out for an icon alone |
 | `leftIcon` | `LucideIcon` | none | Show Left Icon + Left Icon | Pass the component, not an element. Required without `buttonText` |
 | `rightIcon` | `LucideIcon` | none | Show Right Icon + Right Icon | Only with `buttonText` |
 | `accessibilityLabel` | `string` | none | none | Required without `buttonText` |
 | `className` | `string` | none | none | Position in the layout only |
 
-Allowed values of Figma Variant: with label, icon.
-- `with label` — `buttonText`.
+Allowed values of Figma Variant: with-label, icon.
+- `with-label` — `buttonText`.
 - `icon` — `leftIcon` and `accessibilityLabel`, no `buttonText`.
 
-Allowed values of Figma State: Default, Pressed, Disabled.
-- `Default` — no prop.
-- `Pressed` — no prop, the code handles it.
-- `Disabled` — the `disabled` prop.
+Allowed values of Figma State: default, pressed, disabled.
+- `default` — no prop.
+- `pressed` — no prop, the code handles it.
+- `disabled` — the `disabled` prop.
 
 Do NOT use: `icon`, `position`, `loading`, `size`, `variant` — they don't exist.
 

@@ -7,8 +7,8 @@ const layer = figma.selectedInstance;
 const place = layer.getPropertyValue('ButtonGroup Placement');
 const props = [
   'accessibilityLabel="Website"',
-  place !== 'End' && 'startButton={{ buttonText: "https://", onPress: () => {} }}',
-  place !== 'Start' && 'endButton={{ icon: Plus, accessibilityLabel: "Add", onPress: () => {} }}',
+  place !== 'end' && 'startButton={{ buttonText: "https://", onPress: () => {} }}',
+  place !== 'start' && 'endButton={{ icon: Plus, accessibilityLabel: "Add", onPress: () => {} }}',
 ].filter(Boolean);
 
 export default {

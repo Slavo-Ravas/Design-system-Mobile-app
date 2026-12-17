@@ -40,9 +40,9 @@ Allowed values of variant: default, underlined.
 - `default` — joined in a gray box that shares the width. For two to four short labels.
 - `underlined` — a line under the current tab. Scrolls sideways when the labels do not fit.
 
-Allowed values of Figma Style: Default, Underlined.
-- `Default` — `variant="default"`.
-- `Underlined` — `variant="underlined"`.
+Allowed values of Figma Style: default, underlined.
+- `default` — `variant="default"`.
+- `underlined` — `variant="underlined"`.
 
 Do NOT use: `children`, `defaultValue`, `content`, `"pills"` — they don't exist.
 

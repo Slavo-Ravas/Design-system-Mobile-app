@@ -5,7 +5,7 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const variant =
-  layer.getEnum('Variant', { 'With Separator': ' variant="withSeparator"', Simple: ' variant="simple"', 'With Spacing': ' variant="withSpacing"' }) ?? '';
+  layer.getEnum('Variant', { 'with-separator': ' variant="withSeparator"', simple: ' variant="simple"', 'with-spacing': ' variant="withSpacing"' }) ?? '';
 
 export default {
   id: 'input-otp',

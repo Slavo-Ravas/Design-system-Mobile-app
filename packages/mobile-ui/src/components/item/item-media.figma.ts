@@ -5,11 +5,11 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const media = layer.getEnum('Variant', {
-  Icon: '<ItemMedia icon={BadgeCheck} boxed />',
-  Image: '<ItemMedia image={photo} />',
-  'Icon (Simple)': '<ItemMedia icon={BadgeCheck} />',
-  Avatar: '<Avatar fallbackText="JN" />',
-  AvatarGroup: '<AvatarGroup avatars={people} />',
+  icon: '<ItemMedia icon={BadgeCheck} boxed />',
+  image: '<ItemMedia image={photo} />',
+  'icon-simple': '<ItemMedia icon={BadgeCheck} />',
+  avatar: '<Avatar fallbackText="JN" />',
+  avatargroup: '<AvatarGroup avatars={people} />',
 });
 
 export default {

@@ -5,12 +5,12 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const type = layer.getEnum('Type', {
-  Dots: 'showDots',
-  'Lines Only': 'filled={false}',
-  'Grid Filled': 'gridFilled',
-  'Grid Circle': 'grid="circle" showDots',
-  'No lines': 'grid="circle" showAxes={false} showDots',
-  'Grid Circle Filled': 'grid="circle" gridFilled',
+  dots: 'showDots',
+  'lines-only': 'filled={false}',
+  'grid-filled': 'gridFilled',
+  'grid-circle': 'grid="circle" showDots',
+  'no-lines': 'grid="circle" showAxes={false} showDots',
+  'grid-circle-filled': 'grid="circle" gridFilled',
 });
 const props = [
   type,

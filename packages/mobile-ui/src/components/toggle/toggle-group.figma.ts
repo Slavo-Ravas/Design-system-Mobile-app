@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const width = layer.getEnum('Width', { Fill: ' width="fill"' }) ?? '';
+const width = layer.getEnum('Width', { fill: ' width="fill"' }) ?? '';
 
 export default {
   id: 'toggle-group',

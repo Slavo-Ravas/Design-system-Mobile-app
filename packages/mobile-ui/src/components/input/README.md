@@ -30,8 +30,8 @@ Variants: none.
 
 | Prop | Type | Default | Figma | Notes |
 |---|---|---|---|---|
-| `disabled` | `boolean` | none | State=Disabled | Inside a `Field` it is set by the field |
-| `error` | `boolean` | none | State=Error | Only the look. Inside a `Field` it is set by `errorText` |
+| `disabled` | `boolean` | none | State=disabled | Inside a `Field` it is set by the field |
+| `error` | `boolean` | none | State=error | Only the look. Inside a `Field` it is set by `errorText` |
 | `ref` | `Ref<InputRef>` | none | none | |
 | `leftAddon` | `ReactNode` | none | Addon 1, Addon 2 | An icon or a short text |
 | `rightAddon` | `ReactNode` | none | Addon 3, Addon 4 | An icon, a short text or an `InputAddonButton` |
@@ -39,12 +39,12 @@ Variants: none.
 
 It also takes the props of `TextInput`, such as `value`, `onChangeText`, `placeholder`, `keyboardType` and `secureTextEntry`. Not `editable`, `multiline` and `placeholderTextColor`.
 
-Allowed values of Figma State: Default, Active, Filled, Disabled, Error.
-- `Default` — no prop.
-- `Active` — no prop, the code handles it while typing.
-- `Filled` — a `value`.
-- `Disabled` — the `disabled` prop.
-- `Error` — `errorText` of the `Field` around it.
+Allowed values of Figma State: default, active, filled, disabled, error.
+- `default` — no prop.
+- `active` — no prop, the code handles it while typing.
+- `filled` — a `value`.
+- `disabled` — the `disabled` prop.
+- `error` — `errorText` of the `Field` around it.
 
 Do NOT use: `type`, `label`, `onValueChange`, `size`, `icon` — they don't exist.
 
@@ -54,7 +54,7 @@ Do NOT use: `type`, `label`, `onValueChange`, `size`, `icon` — they don't exis
 |---|---|---|---|---|
 | `onPress` | `() => void` | required | none | |
 | `variant` | `'secondary' \| 'outline' \| 'ghost'` | `'secondary'` | Variant | |
-| `disabled` | `boolean` | `false` | State=Disabled | |
+| `disabled` | `boolean` | `false` | State=disabled | |
 | `buttonText` | `string` | none | Button Text | Leave out for an icon alone |
 | `leftIcon` | `LucideIcon` | none | Show Left Icon + Left Icon | Pass the component, not an element |
 | `accessibilityLabel` | `string` | none | none | Required without `buttonText` |
@@ -64,10 +64,10 @@ Allowed values of variant: secondary, outline, ghost.
 - `outline` — with a border.
 - `ghost` — without a background, best for an icon.
 
-Allowed values of Figma State: Default, Pressed, Disabled.
-- `Default` — no prop.
-- `Pressed` — no prop, the code handles it.
-- `Disabled` — the `disabled` prop.
+Allowed values of Figma State: default, pressed, disabled.
+- `default` — no prop.
+- `pressed` — no prop, the code handles it.
+- `disabled` — the `disabled` prop.
 
 `InputCheck`
 

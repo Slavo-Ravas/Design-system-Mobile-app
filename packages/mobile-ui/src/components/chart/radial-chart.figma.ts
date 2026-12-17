@@ -5,11 +5,11 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const type = layer.getEnum('Type', {
-  Grid: 'showGrid',
-  Label: 'showLabels',
-  Text: 'max={400} centerText="200" centerDescription="Visitors"',
-  Shape: 'max={400} thickness={24} centerText="200"',
-  Stacked: 'stacked centerText="475"',
+  grid: 'showGrid',
+  label: 'showLabels',
+  text: 'max={400} centerText="200" centerDescription="Visitors"',
+  shape: 'max={400} thickness={24} centerText="200"',
+  stacked: 'stacked centerText="475"',
 });
 const props = [type].filter(Boolean);
 

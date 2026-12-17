@@ -5,12 +5,12 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const type = layer.getEnum('Type', {
-  Label: 'showValues',
-  Stacked: 'stacked',
-  Active: 'activeIndex={1}',
-  Horizontal: 'orientation="horizontal"',
-  'Custom Label': 'orientation="horizontal" showValues labelsInside',
-  Mixed: 'orientation="horizontal" colorByItem',
+  label: 'showValues',
+  stacked: 'stacked',
+  active: 'activeIndex={1}',
+  horizontal: 'orientation="horizontal"',
+  'custom-label': 'orientation="horizontal" showValues labelsInside',
+  mixed: 'orientation="horizontal" colorByItem',
 });
 const props = [type, layer.getBoolean('Show Grid') ? false : 'showGrid={false}', layer.getBoolean('Show Legend') ? false : 'showLegend={false}'].filter(
   Boolean

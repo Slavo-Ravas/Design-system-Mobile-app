@@ -26,8 +26,8 @@ Variants: none.
 
 | Prop | Type | Default | Figma | Notes |
 |---|---|---|---|---|
-| `disabled` | `boolean` | none | State=Disabled | |
-| `error` | `boolean` | none | State=Error | Only the look. Inside a `Field` it is set by `errorText` |
+| `disabled` | `boolean` | none | State=disabled | |
+| `error` | `boolean` | none | State=error | Only the look. Inside a `Field` it is set by `errorText` |
 | `ref` | `Ref<InputRef>` | none | none | |
 | `topAddon` | `ReactNode` | none | Addon (block-start) | A row above the text |
 | `bottomAddon` | `ReactNode` | none | Addon (block-end) | A row under the text, for example a counter or Send |
@@ -35,15 +35,15 @@ Variants: none.
 
 It also takes the props of `TextInput`, such as `value`, `onChangeText` and `maxLength`.
 
-Allowed values of Figma State: Default, Filled, Active, Disabled, Error.
-- `Default` — no prop.
-- `Filled` — a `value`.
-- `Active` — no prop, the code handles it while typing.
-- `Disabled` — the `disabled` prop.
-- `Error` — `errorText` of the `Field` around it.
+Allowed values of Figma State: default, filled, active, disabled, error.
+- `default` — no prop.
+- `filled` — a `value`.
+- `active` — no prop, the code handles it while typing.
+- `disabled` — the `disabled` prop.
+- `error` — `errorText` of the `Field` around it.
 
-Allowed values of Figma Type: Textarea.
-- `Textarea` — the version with addons: `topAddon`, `bottomAddon`.
+Allowed values of Figma Type: textarea.
+- `textarea` — the version with addons: `topAddon`, `bottomAddon`.
 
 Do NOT use: `resize`, `autoResize`, `leftAddon`, `rightAddon` — they don't exist.
 

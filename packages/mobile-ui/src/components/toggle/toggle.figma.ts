@@ -13,9 +13,9 @@ const icons = icon ? [icon] : [];
 const props = [
   layer.getBoolean('Show Text') ? `toggleText="${layer.getString('Toggle Text')}"` : 'accessibilityLabel="Describe the setting"',
   icon && `icon={${icon}}`,
-  layer.getEnum('Variant', { Outline: 'variant="outline"' }),
+  layer.getEnum('Variant', { outline: 'variant="outline"' }),
   layer.getEnum('Size', { sm: 'size="sm"', lg: 'size="lg"' }),
-  layer.getEnum('State', { Disabled: 'disabled' }),
+  layer.getEnum('State', { disabled: 'disabled' }),
   'pressed={pressed} onPressedChange={setPressed}',
 ].filter(Boolean);
 

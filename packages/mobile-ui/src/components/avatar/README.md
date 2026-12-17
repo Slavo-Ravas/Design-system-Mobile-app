@@ -28,8 +28,8 @@ Sizes: 5, 6, 8, 10, 12.
 
 | Prop | Type | Default | Figma | Notes |
 |---|---|---|---|---|
-| `fallbackText` | `string` | required | Type=Fallback + Fallback Text | One or two letters, shown without a picture or when it does not load. |
-| `source` | `ImageSourcePropType` | none | Type=Image | |
+| `fallbackText` | `string` | required | Type=fallback + Fallback Text | One or two letters, shown without a picture or when it does not load. |
+| `source` | `ImageSourcePropType` | none | Type=image | |
 | `size` | `5 \| 6 \| 8 \| 10 \| 12` | `12` | Size | Figma size step. 12 is 48 points, 5 is 20 points. |
 | `accessibilityLabel` | `string` | none | none | Name of the person. Leave out when the name is written next to the avatar. |
 | `className` | `string` | none | none | Position in the layout only |
@@ -41,9 +41,9 @@ Allowed values of size: 5, 6, 8, 10, 12.
 - `10` — 40 points, in rows.
 - `12` — 48 points, the usual size.
 
-Allowed values of Figma Type: Image, Fallback.
-- `Image` — `source`.
-- `Fallback` — no `source`, or one that does not load.
+Allowed values of Figma Type: image, fallback.
+- `image` — `source`.
+- `fallback` — no `source`, or one that does not load.
 
 Do NOT use: `name`, `src`, `shape`, `status`, `onPress`, `"large"` — they don't exist.
 

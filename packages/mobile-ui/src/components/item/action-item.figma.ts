@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const disabled = layer.getEnum('State', { Disabled: ' disabled' }) ?? '';
+const disabled = layer.getEnum('State', { disabled: ' disabled' }) ?? '';
 
 export default {
   id: 'action-item',

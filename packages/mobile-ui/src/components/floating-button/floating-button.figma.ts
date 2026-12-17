@@ -8,7 +8,7 @@ const iconName = (property: string) => {
   const icon = layer.getInstanceSwap(property);
   return icon && icon.type === 'INSTANCE' ? icon.name.replace(/^Icon \/ ?/, '') : undefined;
 };
-const iconOnly = layer.getEnum('Variant', { 'with label': false, icon: true });
+const iconOnly = layer.getEnum('Variant', { 'with-label': false, icon: true });
 const left = iconOnly || layer.getBoolean('Show Left Icon') ? iconName('Left Icon') ?? 'Plus' : undefined;
 const right = !iconOnly && layer.getBoolean('Show Right Icon') ? iconName('Right Icon') : undefined;
 const icons = [...new Set([left, right].filter(Boolean))].sort();
@@ -16,7 +16,7 @@ const props = [
   iconOnly ? 'accessibilityLabel="Describe the action"' : `buttonText="${layer.getString('Button Text')}"`,
   left && `leftIcon={${left}}`,
   right && `rightIcon={${right}}`,
-  layer.getEnum('State', { Disabled: 'disabled' }),
+  layer.getEnum('State', { disabled: 'disabled' }),
   'onPress={() => {}}',
 ].filter(Boolean);
 

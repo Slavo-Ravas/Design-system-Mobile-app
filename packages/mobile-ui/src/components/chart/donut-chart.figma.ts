@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const type = layer.getEnum('Type', { Stacked: 'variant="donut" innerData={innerData}', Active: 'variant="donut" activeIndex={0}', Basic: 'variant="donut"' });
+const type = layer.getEnum('Type', { stacked: 'variant="donut" innerData={innerData}', active: 'variant="donut" activeIndex={0}', basic: 'variant="donut"' });
 const props = [
   type,
   layer.getBoolean('Show Text') && `centerText="${layer.getString('Donut Text')}" centerDescription="${layer.getString('Description Text')}"`,

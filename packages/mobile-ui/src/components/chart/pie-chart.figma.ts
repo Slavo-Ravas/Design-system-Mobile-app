@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const type = layer.getEnum('Type', { Label: 'labels="outside"' });
+const type = layer.getEnum('Type', { label: 'labels="outside"' });
 const props = [type, layer.getBoolean('Show Legend') ? false : 'showLegend={false}'].filter(Boolean);
 
 export default {

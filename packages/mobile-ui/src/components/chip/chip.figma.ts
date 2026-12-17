@@ -13,7 +13,7 @@ const icons = icon ? [icon] : [];
 const props = [
   layer.getBoolean('Label') ? `label="${layer.getString('Label:')}"` : 'accessibilityLabel="Describe the filter"',
   icon && `icon={${icon}}`,
-  layer.getEnum('Variant', { Secondary: 'variant="secondary"' }),
+  layer.getEnum('Variant', { secondary: 'variant="secondary"' }),
   'selected={selected} onSelectedChange={setSelected}',
 ].filter(Boolean);
 

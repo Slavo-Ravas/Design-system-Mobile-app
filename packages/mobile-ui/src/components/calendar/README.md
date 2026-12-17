@@ -32,12 +32,12 @@ Variants: none.
 | `mode` | `'single' \| 'range'` | `'single'` | Type | |
 | `value` | `Date \| DateRange` | none | none | A `Date`, or `{ from, to }` with `mode="range"` |
 | `defaultMonth` | `Date` | none | none | Month shown first. By default the one with the value, or the current one. |
-| `numberOfMonths` | `1 \| 2 \| 3` | `1` | Type=Range Calendar - 3 columns | Months under each other. |
+| `numberOfMonths` | `1 \| 2 \| 3` | `1` | Type=range-calendar-3-columns | Months under each other. |
 | `min` | `Date` | none | none | The first day that can be chosen |
 | `max` | `Date` | none | none | The last day that can be chosen |
 | `isUnavailable` | `(date: Date) => boolean` | none | none | Days that cannot be chosen, such as booked ones. They are crossed out. |
 | `extraText` | `(date: Date) => string \| undefined` | none | none | A short second line in a day, such as a price. |
-| `monthAndYearSelector` | `boolean` | `false` | Type=Month and Year Selector | Choose the month and the year from a list. Good for distant dates such as a birthday. |
+| `monthAndYearSelector` | `boolean` | `false` | Type=month-and-year-selector | Choose the month and the year from a list. Good for distant dates such as a birthday. |
 | `showWeekNumbers` | `boolean` | `false` | none | |
 | `weekStartsOn` | `0 \| 1 \| 6` | `0` | none | 0 is Sunday, 1 Monday, 6 Saturday. |
 | `locale` | `string` | `'en'` | none | Language of month and day names, for example `sk`. |
@@ -61,16 +61,16 @@ Allowed values of weekStartsOn: 0, 1, 6.
 - `1` — Monday.
 - `6` — Saturday.
 
-Allowed values of Figma Type: Month and Year Selector, Basic, Range Calendar, Range Calendar - 3 columns, Persian.
-- `Month and Year Selector` — `monthAndYearSelector`.
-- `Basic` — no prop.
-- `Range Calendar` — `mode="range"`.
-- `Range Calendar - 3 columns` — `mode="range"` with `numberOfMonths={3}`, under each other.
-- `Persian` — not built.
+Allowed values of Figma Type: month-and-year-selector, basic, range-calendar, range-calendar-3-columns, persian.
+- `month-and-year-selector` — `monthAndYearSelector`.
+- `basic` — no prop.
+- `range-calendar` — `mode="range"`.
+- `range-calendar-3-columns` — `mode="range"` with `numberOfMonths={3}`, under each other.
+- `persian` — not built.
 
-Allowed values of Figma Mobile: No, Yes.
-- `No` — the wide version for browsers, not built.
-- `Yes` — how it looks in the app.
+Allowed values of Figma Mobile: false, true.
+- `false` — the wide version for browsers, not built.
+- `true` — how it looks in the app.
 
 Do NOT use: `selected`, `onSelect`, `month`, `disabled`, `minDate`, `"multiple"` — they don't exist.
 
@@ -85,10 +85,10 @@ Do NOT use: `selected`, `onSelect`, `month`, `disabled`, `minDate`, `"multiple"`
 | `value` | `string` | none | none | The chosen time |
 | `className` | `string` | none | none | Position in the layout only |
 
-Allowed values of Figma State: Default, Hover, Selected.
-- `Default` — no prop.
-- `Hover` — does not exist on a phone.
-- `Selected` — the time in `value`.
+Allowed values of Figma State: default, hover, selected.
+- `default` — no prop.
+- `hover` — does not exist on a phone.
+- `selected` — the time in `value`.
 
 ## Invalid combinations
 - A `Date` in `value` with `mode="range"` — MUST NOT be used together: a range is `{ from, to }`.

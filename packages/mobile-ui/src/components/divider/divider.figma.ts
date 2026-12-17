@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const orientation = layer.getEnum('Orientation', { Vertical: ' orientation="vertical"' }) ?? '';
+const orientation = layer.getEnum('Orientation', { vertical: ' orientation="vertical"' }) ?? '';
 
 export default {
   id: 'divider',

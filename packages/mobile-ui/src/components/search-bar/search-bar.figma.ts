@@ -5,8 +5,8 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const action = layer.getEnum('Variant', {
-  'Action link': layer.getBoolean('Action link') && ` actionText="${layer.getString('Action link:')}"`,
-  'Back button': ' onBackPress={goBack}',
+  'action-link': layer.getBoolean('Action link') && ` actionText="${layer.getString('Action link:')}"`,
+  'back-button': ' onBackPress={goBack}',
 });
 
 export default {

@@ -4,10 +4,10 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const variant = layer.getEnum('Variant', { Outline: 'outline', Default: 'default', Secondary: 'secondary' });
+const variant = layer.getEnum('Variant', { outline: 'outline', default: 'default', secondary: 'secondary' });
 const props = [
   variant !== 'outline' && `variant="${variant}"`,
-  layer.getEnum('Orientation', { Vertical: 'orientation="vertical"' }),
+  layer.getEnum('Orientation', { vertical: 'orientation="vertical"' }),
   'buttons={[\n    { buttonText: "Reply", onPress: reply },\n    { icon: Plus, accessibilityLabel: "More", onPress: more },\n  ]}',
 ].filter(Boolean);
 

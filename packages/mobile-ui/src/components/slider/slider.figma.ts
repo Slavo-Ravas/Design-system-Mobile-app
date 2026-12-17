@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const range = layer.getEnum('Range', { Yes: true, No: false });
+const range = layer.getEnum('Range', { true: true, false: false });
 const example = range ? `accessibilityLabel={['Lowest price', 'Highest price']} value={[25, 75]}` : 'accessibilityLabel="Volume" value={volume}';
 
 export default {
