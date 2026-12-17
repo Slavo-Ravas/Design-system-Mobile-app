@@ -19,6 +19,16 @@
 | A date or time | Date Picker, Time Picker | Input |
 | A one-time code | Input OTP | Input |
 
+## Status of a record [K-01]
+A `Badge` with a word, by meaning: done or approved `success`, waiting for someone `pending`, in progress `info`,
+draft, inactive or cancelled `outline`, error, rejected or overdue `error`. Never colour alone.
+
+## Actions on a record [K-02, K-03]
+- Records are rows (`Item`) divided by `Divider`, edge to edge. A short overview shows at most 3 rows with "See all".
+- Tapping a row opens the detail; the actions are there. The main one is the Button at the bottom.
+- More than one secondary action: a "…" icon button in the Top Bar opens a Bottom Sheet listing them, the
+  destructive one last. No swipe or long-press actions.
+
 ## Messages
 | Situation | Use |
 | --- | --- |
@@ -53,8 +63,23 @@ Draw these frames next to the default one, in the same layout:
 - **Error**: Alert error with "Try again" at the top of the content.
 - **Worst case**: long names (two lines), large amounts, many rows, an empty optional value.
 
-## Copy
+## Formatting [F-01…F-04]
+- Amounts, numbers and dates in the project's language and currency. Default English and EUR: "€1,234.56", "87%",
+  "Oct 28, 2026", a month in a chart "Oct". Relative time only as an addition: "3 days overdue · Oct 28, 2026".
+- In a row the amount sits on the right, above the status Badge. On a detail the main amount is the big value.
+- An empty optional value is "—" in the muted colour; the row stays.
+
+## Charts [G-01, G-02]
+- Comparing things or a few periods: Bar Chart. Many periods: Line Chart. Parts of a whole (at most five): Pie Chart
+  donut. One value out of a maximum: Radial Chart. One or two numbers: text, not a chart.
+- Every chart sits in a Chart Card whose description says the period and what is counted. One series has no legend.
+
+## Copy [W-01…W-05]
 - Sentence case. Buttons name the action: "Send for approval", "Withdraw", "Sign in". Never "OK", "Submit", "Yes".
 - Top Bar titles: one to three words, the same as the row or button that led there.
-- Errors say what happened and what to do: "Check your connection and try again."
+- Direct and friendly, short sentences, no jargon, no exclamation marks.
+- Errors say what happened and what to do: "Expenses did not load. Check your connection and try again." A field
+  error says what to enter: "Enter an amount, for example 12.50."
+- Empty states: a title that says what is missing ("No expenses yet"), one sentence, the action.
+- Success toasts name what happened ("Expense sent for approval"). The same thing has the same name on every screen.
 - Text a screen reader hears but nobody sees (Back, Close) is in English; the app translates it.

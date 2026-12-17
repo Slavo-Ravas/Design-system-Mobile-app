@@ -50,10 +50,11 @@ export default function ExpenseDetail() {
             <Item title="Category" description={data.category} media={<ItemMedia icon={categoryIcon[data.category]} boxed />} />
             <Item title="Date" description={formatDate(data.date)} media={<ItemMedia icon={CalendarDays} boxed />} />
           </ItemGroup>
-          {data.note && data.status !== 'rejected' && (
+          {data.status !== 'rejected' && (
             <View className="gap-1">
               <Text variant="small">Note</Text>
-              <Text className="text-muted-foreground">{data.note}</Text>
+              {/* An empty optional value stays visible as a dash [F-04]. */}
+              <Text className="text-muted-foreground">{data.note || '—'}</Text>
             </View>
           )}
         </>

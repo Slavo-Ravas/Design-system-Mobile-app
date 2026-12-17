@@ -80,7 +80,8 @@ descriptions now differ: with the owner's yes, save a Figma version (`save_file_
 Tell the designer briefly: what changed in the tokens, which components were updated (and which not, and why), the
 screenshots, what is left in `FIGMA-FIXES.md`. Then what only a person does, only what applies:
 - push the branch and open a pull request: GitHub Desktop → **Push origin**, **Create Pull Request**;
-- publish Code Connect: only when a `*.figma.ts` changed (the owner runs it with their token);
+- publish Code Connect: only when a `*.figma.ts` changed. On the owner's request start
+  `bash packages/mobile-ui/scripts/figma-publish.sh` in the Terminal panel; it asks for the token in a macOS window;
 - upload the guidelines in Figma: only when `docs/figma-guidelines/` changed (`docs/figma-guidelines/README.md`).
 
 End with one line **Next step: …**.
