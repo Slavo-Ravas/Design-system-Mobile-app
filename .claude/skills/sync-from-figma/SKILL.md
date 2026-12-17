@@ -118,7 +118,8 @@ npm run check
 ```
 Fix failures in the code, never by switching a rule off or editing a generated file. If a spec changed, the Figma
 descriptions now differ: with the owner's yes, save a Figma version (`save_file_version`), run
-`node scripts/figma-docs.mjs script` with `use_figma` (over 50 KB: in parts), read them back and log the change in
+`node scripts/figma-docs.mjs script` with `use_figma` (it returns the changed ones as `textDiffers`), then
+`node scripts/figma-docs.mjs script <those ids>` (in parts if it says so), read them back and log the change in
 `docs/figma-changes.md`. Commit locally in small commits (tokens, then each component). Never push.
 
 ## 7. Review with the designer

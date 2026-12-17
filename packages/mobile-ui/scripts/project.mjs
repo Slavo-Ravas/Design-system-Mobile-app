@@ -5,7 +5,8 @@
 // figma.config.json maps the base file to the project's through `documentUrlSubstitutions`. That way pulling updates
 // from the base does not conflict.
 //
-//   node scripts/project.mjs          updates figma.config.json and apps/mobile/app.json from project.config.json
+//   node scripts/project.mjs          updates figma.config.json and apps/mobile/app.json from project.config.json, and
+//                                     trims a pasted Figma link in project.config.json (?node-id=…, ?m=auto&t=…)
 //   node scripts/project.mjs --check  fails when project.config.json is invalid or those files are out of date
 //
 // nodeOverrides (optional): { "<base node ID>": "<project node ID>" } for a component the project's Figma file got
@@ -87,6 +88,13 @@ export function figmaConfig(project = loadProject()) {
   return `${JSON.stringify({ ...config, codeConnect }, null, 2)}\n`;
 }
 
+/** project.config.json with the Figma link trimmed to the file (no query, no trailing slash). The rest stays as written. */
+export function configJson(project = loadProject()) {
+  const text = readFileSync(CONFIG, 'utf8');
+  const raw = JSON.parse(text).figmaFile;
+  return raw === project.figmaFile ? text : text.replace(`"figmaFile": ${JSON.stringify(raw)}`, `"figmaFile": ${JSON.stringify(project.figmaFile)}`);
+}
+
 /** apps/mobile/app.json with the project's app name and IDs. Only these values change, the layout stays. */
 export function appJson(project = loadProject()) {
   const { name, slug, scheme, bundleId } = project.app;
@@ -117,12 +125,17 @@ export function overrideClashes(project = loadProject()) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const project = loadProject();
   const files = [
+    [CONFIG, configJson(project), 'project.config.json'],
     [FIGMA_CONFIG, figmaConfig(project), 'packages/mobile-ui/figma.config.json'],
     [APP_JSON, appJson(project), 'apps/mobile/app.json'],
   ];
   if (process.argv.includes('--check')) {
     const problems = overrideClashes(project);
-    for (const [path, text, name] of files) if (readFileSync(path, 'utf8') !== text) problems.push(`${name} does not match project.config.json. Run: node packages/mobile-ui/scripts/project.mjs`);
+    for (const [path, text, name] of files) {
+      if (readFileSync(path, 'utf8') === text) continue;
+      const what = path === CONFIG ? 'project.config.json: figmaFile has a query or a slash at the end' : `${name} does not match project.config.json`;
+      problems.push(`${what}. Run: node packages/mobile-ui/scripts/project.mjs`);
+    }
     if (problems.length) {
       console.error(problems.join('\n'));
       process.exit(1);

@@ -56,7 +56,9 @@ the repo URL. It:
 - asks for the app's name on the phone and its store ID (`com.acme.bank`; it can't change after the first release).
   Everything about the project goes into one file, `project.config.json`;
 - checks that every component survived the Figma copy;
-- writes the component descriptions into your Figma file (with your yes) and builds the app once.
+- writes the component descriptions into your Figma file (with your yes) and builds the app once. The first build
+  takes several minutes; the app installs next to the base one under the new name. If iOS asks *Open in "<app
+  name>"?*, tap **Open**.
 
 **You, at the end:**
 1. GitHub Desktop → File → **Add Local Repository** → the new folder → **Publish branch**. (If it offers only

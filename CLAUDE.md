@@ -280,7 +280,9 @@ The `README.md` of a component is its spec: what agents and Figma are told about
 
 **Writing to Figma**, only after an explicit yes from the owner, and inside `packages/mobile-ui`:
 1. Save a named version with the Figma tool `save_file_version` first.
-2. Descriptions: `node scripts/figma-docs.mjs script` prints the code for `use_figma`. Over 50 KB, send it in parts.
+2. Descriptions: `node scripts/figma-docs.mjs script` prints small code for `use_figma` that sets the documentation
+   links and returns the nodes whose text differs (`textDiffers`); `node scripts/figma-docs.mjs script <ids>` writes
+   those texts, in parts under 50 KB (`--part 2`, …; the first line says how many).
 3. A renamed variant or property: change the Code Connect template and the spec in the same step, then run
    `node scripts/figma-components.mjs script`, run the printed code with `use_figma` (it only reads), save the result
    outside the repository and run `node scripts/figma-components.mjs save <file>`.

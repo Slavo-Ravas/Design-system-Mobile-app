@@ -1,7 +1,13 @@
 // Builds the Figma component descriptions from the specs. The spec is the source of truth: Figma gets a short
 // summary and a documentation link to the spec on GitHub.
 //   node scripts/figma-docs.mjs          writes docs/figma-descriptions.json (also part of `npm run build:docs`)
-//   node scripts/figma-docs.mjs script   prints code for the Figma tool `use_figma` that writes them into Figma
+//   node scripts/figma-docs.mjs script             prints code for the Figma tool `use_figma` that sets every
+//                                                  documentation link and compares every description with the specs by
+//                                                  hash. It returns the nodes whose text differs (`textDiffers`). Small.
+//   node scripts/figma-docs.mjs script <ids…>      prints code that writes the full text and link of those nodes, in
+//   node scripts/figma-docs.mjs script <ids…> --part 2   parts under the 50 KB limit of use_figma (the first line says
+//                                                  which part of how many)
+// In a fresh duplicate of the base file only the links differ, so the first call is all it takes.
 // Writing into Figma needs a yes from the owner. Log every write in docs/figma-changes.md.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +20,17 @@ const project = loadProject();
 const REPO = project.repoFileUrl('packages/mobile-ui/');
 /** Longer text does not fit the Figma panel well. Not a Figma limit. */
 const MAX = 750;
+/** use_figma takes at most 50 KB of code; the texts of one part stay well below it. */
+const LIMIT = 45_000;
+/** Hash of a description, the same one the Figma code computes. */
+const hash = (s) => {
+  let x = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    x ^= s.charCodeAt(i);
+    x = Math.imul(x, 16777619);
+  }
+  return (x >>> 0).toString(36);
+};
 /** Figma stores these as HTML entities when they are set through the plugin API. */
 const UNSAFE = /[<>"'&]/;
 
@@ -130,8 +147,47 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(1);
   }
   if (process.argv[2] === 'script') {
-    const data = entries.map(({ node, description, documentationLink }) => [project.projectNode(node), description, documentationLink]);
-    console.log(`const entries = ${JSON.stringify(data)};
+    const args = process.argv.slice(3);
+    const partAt = args.indexOf('--part');
+    const part = partAt < 0 ? 1 : Number(args[partAt + 1]);
+    // Node IDs as separate arguments or in one, separated by spaces or commas.
+    const ids = args.filter((_, i) => partAt < 0 || (i !== partAt && i !== partAt + 1)).flatMap((arg) => arg.split(/[\s,]+/)).filter((id) => /^\d+:\d+$/.test(id));
+    if (!ids.length) {
+      // Links for every node, and a hash of the text it should have. Texts are not sent.
+      const prefix = REPO;
+      const data = entries.map(({ node, description, documentationLink }) => [project.projectNode(node), hash(description), documentationLink.slice(prefix.length)]);
+      console.log(`const prefix = ${JSON.stringify(prefix)};
+const entries = ${JSON.stringify(data)};
+const h = ${hash.toString()};
+const missing = [], textDiffers = [];
+let links = 0;
+for (const [id, textHash, path] of entries) {
+  const node = await figma.getNodeByIdAsync(id);
+  if (!node) { missing.push(id); continue; }
+  if (h(node.description) !== textHash) textDiffers.push(id);
+  if (!node.documentationLinks[0] || node.documentationLinks[0].uri !== prefix + path) { node.documentationLinks = [{ uri: prefix + path }]; links++; }
+}
+return { links, textDiffers, missing };`);
+    } else {
+      const wanted = entries.filter(({ node }) => ids.includes(project.projectNode(node)) || ids.includes(node));
+      const parts = [[]];
+      let size = 0;
+      for (const { node, description, documentationLink } of wanted) {
+        const item = [project.projectNode(node), description, documentationLink];
+        const length = JSON.stringify(item).length;
+        if (size + length > LIMIT && parts.at(-1).length) {
+          parts.push([]);
+          size = 0;
+        }
+        parts.at(-1).push(item);
+        size += length;
+      }
+      if (!(part >= 1 && part <= parts.length)) {
+        console.error(`There are ${parts.length} parts; --part must be 1 to ${parts.length}.`);
+        process.exit(1);
+      }
+      console.log(`// Part ${part} of ${parts.length}${part < parts.length ? `: then run the next with --part ${part + 1}` : ''}.
+const entries = ${JSON.stringify(parts[part - 1])};
 const missing = [];
 let written = 0;
 for (const [id, description, link] of entries) {
@@ -142,6 +198,7 @@ for (const [id, description, link] of entries) {
   written++;
 }
 return { written, missing };`);
+    }
   } else {
     writeFileSync(OUT, json(entries));
     console.log(`Wrote ${entries.length} Figma descriptions to docs/figma-descriptions.json.`);

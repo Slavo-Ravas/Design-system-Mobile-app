@@ -44,7 +44,8 @@ Ask for the app's details, with these defaults:
 
 Edit `project.config.json` (keep `$comment`), then `node packages/mobile-ui/scripts/project.mjs`. It checks the
 values and updates `packages/mobile-ui/figma.config.json` (Code Connect points at the new file) and
-`apps/mobile/app.json` (name and IDs). A pasted Figma link with `?node-id=…` is fine.
+`apps/mobile/app.json` (name and IDs). A pasted Figma link with `?node-id=…` or `?m=auto&t=…` is fine: it is trimmed
+to the file in `project.config.json` too.
 
 ## 3. Check that the duplicate kept the mapping
 Inside `packages/mobile-ui`:
@@ -57,21 +58,26 @@ a duplicate of the library, or components were deleted: stop and ask. `CHANGED` 
 components: finish this skill, then run **sync-from-figma**.
 
 3. Record the project's file in the snapshot: `node scripts/figma-components.mjs script`, run it with `use_figma` on
-   the project's key, save it and `node scripts/figma-components.mjs save <file>`. `git diff
-   docs/figma-components.json` then shows only the `fileKey` and date (anything else: the designer changed properties,
-   see above).
+   the project's key (it only reads and returns just the components that differ from the snapshot, on a fresh
+   duplicate `{"components":{},"unchanged":87}`), save the result and `node scripts/figma-components.mjs save <file>`.
+   `git diff docs/figma-components.json` then shows only `source` (the file key, and the date on a later day).
+   Anything else means the designer changed properties, see above.
 
 ## 4. Regenerate what depends on the project
 1. `npm run build:docs`: the documentation links now point at the project's repository, the index at its Figma file.
 2. Descriptions in the project's Figma file (they link to the base repository until now). This writes into Figma:
    ask for a yes, then follow `CLAUDE.md` → Writing to Figma (save a version, `node scripts/figma-docs.mjs script`,
-   run it with `use_figma` on the project's key, `missing` must be empty, log it in `docs/figma-changes.md`).
+   run it with `use_figma` on the project's key, log it in `docs/figma-changes.md`). The script is small: it sets the
+   links and compares the texts by hash. On a fresh duplicate it returns `"textDiffers":[]` and `"missing":[]`, and
+   that is all; texts that differ are written with `figma-docs.mjs script <ids>`.
 3. If the designer has already restyled the file, bring the theme now with **sync-from-figma** step 1 (Tokens);
    otherwise later.
 
 ## 5. Check and commit
-`npm run check`. Then build and open the app once (`npm run ios`): it installs as a separate app with the new name, next
-to the base one. Commit locally: "New project: <name>". Don't push. Check once more that
+`npm run check`. Then build and open the app once: it installs as a separate app with the new name, next to the base
+one. The first build takes several minutes. If the base app's Metro is running (port 8081 taken), build on another
+port from `apps/mobile`: `npm run ios -- --port 8082` (from the root the arguments are lost). iOS then asks
+*Open in "<app name>"?*: tap **Open**. Commit locally: "New project: <name>". Don't push. Check once more that
 `git config branch.main.remote` prints `origin`.
 
 ## 6. Tell the designer what is left
