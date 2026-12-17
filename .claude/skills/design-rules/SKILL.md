@@ -1,0 +1,47 @@
+---
+name: design-rules
+description: Use and maintain the mobile design rules in docs/design-rules/default.md — check a screen or a Figma frame against them, add or change a rule with its ID, source and code example, and keep the screen recipes, Figma guidelines and Templates page in step. Use when the designer asks "does this screen follow our rules?", "add a rule", "change the spacing rule", or when the Templates page changed.
+---
+
+# Design rules
+
+New screens stay consistent because they follow rules, not the nearest screen. The rules are in
+`docs/design-rules/default.md`: each has an ID (`L-05`), the rule, who sets it (`template` = seen in a screen of the
+sample app, drawn the same on the Figma page `Templates`; `designer` = a decision of the owner), its source and, when
+there is one, the code that shows it. Talk to the designer in plain words.
+
+`node packages/mobile-ui/scripts/design-rules.mjs` prints every rule (ID, set by, title). `npm run check` fails when a
+rule is malformed, or when `docs/screen-recipes.md` or `docs/figma-guidelines/layout.md` names an ID that doesn't
+exist.
+
+## Checking a screen against the rules
+Used by figma-to-screen, ui-design-flow and on request.
+1. Pick the recipe of `docs/screen-recipes.md` closest to the screen.
+2. A screen in the app: open it on the simulator, screenshot it, read its code. A Figma frame: `get_screenshot`,
+   `get_design_context`, `get_metadata`.
+3. Go group by group: Principles (P), Layout (L), Spacing (S), Typography (T), Colour and shape (C), Touch and sizes
+   (D), Behaviour (B). For each rule that applies say: followed, broken (what and where), or not visible (states that
+   are not drawn, behaviour). Measure, don't guess from one screenshot.
+4. Report breaks first, each with its rule ID and how to fix it. A break the designer wants to keep is listed as an
+   exception with the ID and reason (in the task's notes or the PR).
+5. A decision no rule covers: ask, and offer to add it as a new rule.
+
+## Adding or changing a rule
+1. Agree the wording with the designer. A new rule takes the next free ID in its group; IDs never change meaning,
+   a removed rule keeps its ID retired (screens and documents refer to them).
+2. Write it in the format at the top of `default.md`: `### X-NN Title`, then `- **Rule:**`, `- **Set by:**`,
+   `- **Source:**` (the screen file, or the decision and where it is written), `- **Code:**` (optional, a path in
+   `apps/mobile`).
+3. If it changes how a recipe looks, update `docs/screen-recipes.md` (IDs in brackets) and the screen in the app.
+4. Update `docs/figma-guidelines/layout.md` (or the file it belongs to) so the Figma agent knows it, then
+   `npm run check` (size limit and IDs). A person uploads the changed guideline files in Figma
+   (`docs/figma-guidelines/README.md`).
+5. If the Templates page no longer matches, offer **screen-to-figma** to redraw the affected frames (with a yes).
+6. Commit locally: "Design rules: …".
+
+## When the Templates page or the sample screens changed
+Read the changed frames (`get_metadata`, `get_design_context`) or screens, compare with the rules marked `template`, and list
+what differs: a new value used in two or more frames becomes the rule, a value used once is a question. Ask the
+designer (`AskUserQuestion`, at most 4 questions at once), then change the rules as above.
+
+End with one line **Next step: …**.
