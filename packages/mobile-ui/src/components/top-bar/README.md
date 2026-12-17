@@ -31,7 +31,7 @@ Variants: none.
 | `title` | `string` | none | Title | |
 | `supportedText` | `string` | none | Supported Text | A second, quieter line under the title. |
 | `onBackPress` | `() => void` | none | Left Icon | Shows the back arrow. Use `goBack()` in the sample app |
-| `left` | `ReactNode` | none | Variant=Custom | Replaces the back arrow, for example with an avatar. |
+| `left` | `ReactNode` | none | Variant=custom | Replaces the back arrow, for example with an avatar. |
 | `actionText` | `string` | none | Right Actions + Action link | One text action on the right. |
 | `onActionPress` | `() => void` | none | none | |
 | `actionButtons` | `[Action] \| [Action, Action]` | none | Right Actions + Action buttons | One or two icon actions on the right. |
@@ -41,9 +41,9 @@ Variants: none.
 
 One action button: `{ icon, accessibilityLabel, onPress, disabled? }`.
 
-Allowed values of Figma Variant: Default, Custom.
-- `Default` — `onBackPress`, or nothing on the left.
-- `Custom` — `left`, for example an `Avatar`.
+Allowed values of Figma Variant: default, custom.
+- `default` — `onBackPress`, or nothing on the left.
+- `custom` — `left`, for example an `Avatar`.
 
 Do NOT use: `children`, `rightIcon`, `onBack`, `subtitle`, `transparent` — they don't exist.
 

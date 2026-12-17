@@ -45,11 +45,11 @@ Allowed values of variant: default, fullScreen, expandable.
 - `fullScreen` — full height.
 - `expandable` — opens on half of the screen, can be dragged to full height.
 
-Allowed values of Figma Variant: Default, Full Screen, Expandable Default, Expandable Expanded.
-- `Default` — `variant="default"`.
-- `Full Screen` — `variant="fullScreen"`.
-- `Expandable Default` — `variant="expandable"`, as it opens.
-- `Expandable Expanded` — `variant="expandable"`, after it was dragged up.
+Allowed values of Figma Variant: default, full-screen, expandable-default, expandable-expanded.
+- `default` — `variant="default"`.
+- `full-screen` — `variant="fullScreen"`.
+- `expandable-default` — `variant="expandable"`, as it opens.
+- `expandable-expanded` — `variant="expandable"`, after it was dragged up.
 
 `BottomSheetFooter`
 

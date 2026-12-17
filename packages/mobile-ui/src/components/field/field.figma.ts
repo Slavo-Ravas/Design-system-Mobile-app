@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const invalid = layer.getEnum('Data Invalid', { True: true, False: false });
+const invalid = layer.getEnum('Data Invalid', { true: true, false: false });
 const helper = layer.getBoolean('Description') ? layer.getString('Helper Text:') : undefined;
 const props = [
   layer.getBoolean('Label') && `label="${layer.getString('Label Text')}"`,

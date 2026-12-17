@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const scroll = layer.getEnum('Scroll', { True: ' scroll' }) ?? '';
+const scroll = layer.getEnum('Scroll', { true: ' scroll' }) ?? '';
 
 export default {
   id: 'search-top-bar',

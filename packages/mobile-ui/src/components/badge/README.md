@@ -44,15 +44,15 @@ Allowed values of variant: default, secondary, outline, verified, success, pendi
 - `error` — red: failed, rejected.
 - `info` — blue: new, in progress.
 
-Allowed values of Figma Variant: Default, Secondary, Outline, Verified, Green (Success), Orange (Pending), Red (Error), Blue (Info).
-- `Default` — `variant="default"`.
-- `Secondary` — `variant="secondary"`.
-- `Outline` — `variant="outline"`.
-- `Verified` — `variant="verified"`.
-- `Green (Success)` — `variant="success"`.
-- `Orange (Pending)` — `variant="pending"`.
-- `Red (Error)` — `variant="error"`.
-- `Blue (Info)` — `variant="info"`.
+Allowed values of Figma Variant: default, secondary, outline, verified, green-success, orange-pending, red-error, blue-info.
+- `default` — `variant="default"`.
+- `secondary` — `variant="secondary"`.
+- `outline` — `variant="outline"`.
+- `verified` — `variant="verified"`.
+- `green-success` — `variant="success"`.
+- `orange-pending` — `variant="pending"`.
+- `red-error` — `variant="error"`.
+- `blue-info` — `variant="info"`.
 
 Do NOT use: `children`, `text`, `color`, `size`, `"warning"`, `"destructive"` — they don't exist.
 
@@ -75,15 +75,15 @@ Allowed values of variant: default, secondary, outline, verified, success, pendi
 - `error` — red, for unread messages.
 - `info` — blue.
 
-Allowed values of Figma Variant: Default, Secondary, Outline, Red (Error), Green (Success), Orange (Pending), Verified, Blue (Info).
-- `Default` — `variant="default"`.
-- `Secondary` — `variant="secondary"`.
-- `Outline` — `variant="outline"`.
-- `Red (Error)` — `variant="error"`.
-- `Green (Success)` — `variant="success"`.
-- `Orange (Pending)` — `variant="pending"`.
-- `Verified` — `variant="verified"`.
-- `Blue (Info)` — `variant="info"`.
+Allowed values of Figma Variant: default, secondary, outline, red-error, green-success, orange-pending, verified, blue-info.
+- `default` — `variant="default"`.
+- `secondary` — `variant="secondary"`.
+- `outline` — `variant="outline"`.
+- `red-error` — `variant="error"`.
+- `green-success` — `variant="success"`.
+- `orange-pending` — `variant="pending"`.
+- `verified` — `variant="verified"`.
+- `blue-info` — `variant="info"`.
 
 ## Invalid combinations
 - `BadgeNumber` with `variant="verified"` and `badgeText` — MUST NOT be used together: the icon replaces the number.

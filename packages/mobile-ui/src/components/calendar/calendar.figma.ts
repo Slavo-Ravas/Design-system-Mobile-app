@@ -5,9 +5,9 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const extra = layer.getEnum('Type', {
-  'Month and Year Selector': ' monthAndYearSelector',
-  'Range Calendar': ' mode="range"',
-  'Range Calendar - 3 columns': ' mode="range" numberOfMonths={3}',
+  'month-and-year-selector': ' monthAndYearSelector',
+  'range-calendar': ' mode="range"',
+  'range-calendar-3-columns': ' mode="range" numberOfMonths={3}',
 });
 
 export default {

@@ -5,7 +5,7 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const placeholder = layer.getString('Placeholder');
-const state = layer.getEnum('State', { Disabled: '\n  disabled' }) ?? '';
+const state = layer.getEnum('State', { disabled: '\n  disabled' }) ?? '';
 const swapped = layer.getBoolean('Show Icon') ? layer.getInstanceSwap('Icon') : undefined;
 const iconName = swapped && swapped.type === 'INSTANCE' ? swapped.name.replace(/^Icon \/ ?/, '') : undefined;
 const icon = iconName ? `\n  icon={${iconName}}` : '';

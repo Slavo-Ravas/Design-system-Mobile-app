@@ -47,9 +47,9 @@ Allowed values of type: default, success, info, warning, error, loading.
 - `error` — it failed and people need not do anything about it now.
 - `loading` — a spinner. It stays until it is replaced or dismissed.
 
-Allowed values of Figma State: Default, Focus.
-- `Default` — how it looks.
-- `Focus` — not needed on a phone.
+Allowed values of Figma State: default, focus.
+- `default` — how it looks.
+- `focus` — not needed on a phone.
 
 `toast()` returns an id. `toast.dismiss(id)` hides that message, `toast.dismiss()` any.
 

@@ -17,7 +17,8 @@ The owner wants to use the terminal as little as possible. Run commands yourself
 | `packages/mobile-ui/src` | Tokens and UI components only |
 | `packages/mobile-ui/tokens/figma-variables.json` | Snapshot of the Figma variables. Never edit by hand |
 | `packages/mobile-ui/docs/components.md` | Index of every component, generated from the specs. Find the component here, then read its spec |
-| `packages/mobile-ui/docs/figma-components.json` | Snapshot of component names, variants and properties in Figma. Never edit by hand |
+| `packages/mobile-ui/docs/figma-components.json` | Snapshot of component names, variants and properties in Figma. Never edit by hand, refresh it with `scripts/figma-components.mjs` |
+| `packages/mobile-ui/docs/figma-descriptions.json` | The component descriptions and documentation links that are in Figma, generated from the specs |
 | `packages/mobile-ui/docs/tokens.md` | Every token and what it is for, generated. Pick a color, size, radius or shadow here |
 | `packages/mobile-ui/tokens/tokens.json` | The same tokens for tools, in the W3C format. Generated |
 | `packages/mobile-ui/tokens/token-purposes.json` | What each token is for, written by hand |
@@ -25,6 +26,7 @@ The owner wants to use the terminal as little as possible. Run commands yourself
 | `packages/mobile-ui/tokens/MAPPING.md` | React Native Reusables variables ↔ our tokens |
 | `apps/mobile` | Expo Router app, TanStack Query and Form, Zustand, Storybook config |
 | `FIGMA-FIXES.md` | What to fix in Figma, and every difference between Figma and code |
+| `docs/figma-changes.md` | Every change written into Figma, before and after |
 
 Navigation, data fetching and shared app state belong in the app, never in the library.
 
@@ -35,7 +37,7 @@ Navigation, data fetching and shared app state belong in the app, never in the l
 | `npm run ios` / `npm run android` | Build and open the development app. Expo Go is not used |
 | `npm run storybook` | Component catalog, opened in the same development app |
 | `npm run check` | Lint, types, tokens, specs and tests together. GitHub runs the same. Run it before every commit |
-| `npm run build:docs` | Rebuilds `docs/components.md` after a spec changes |
+| `npm run build:docs` | Rebuilds `docs/components.md` and `docs/figma-descriptions.json` after a spec changes |
 | `npm run build:icons` | Rebuilds the icon sets from `packages/mobile-ui/assets/figma` |
 | `npm run build:theme` | Rebuilds `src/theme.css`, `tokens/tokens.json` and `docs/tokens.md` from the Figma snapshot. Never edit those by hand |
 
@@ -132,7 +134,15 @@ A small tracker of company expenses. Everything is made up and kept in memory, t
 The `README.md` of a component is its spec: what agents and Figma are told about it. All have the same format, copy `button/README.md`. A folder with more components, such as `item`, has one spec with a table for each.
 - Write what the code does, checked in the code. `npm run check:specs` compares props, values, examples and Figma variants and prints what differs.
 - If a spec and the code disagree, the code is right. Fix the spec and say so.
-- After a change raise `spec-version` and run `npm run build:docs`.
+- After a change raise `spec-version` and run `npm run build:docs`. The Figma descriptions then differ from Figma until they are written there (below).
+- Variant values in Figma are lowercase, with `true`/`false` for yes and no. A Code Connect template reads them by exactly these names, and `check:specs` fails when one is missing in the snapshot.
+
+## Writing to Figma
+Only after an explicit yes from the owner, and inside `packages/mobile-ui`:
+1. Save a named version with the Figma tool `save_file_version` first.
+2. Descriptions: `node scripts/figma-docs.mjs script` prints the code for `use_figma`. Over 50 KB, send it in parts.
+3. A renamed variant or property: change the Code Connect template and the spec in the same step, then run `node scripts/figma-components.mjs script`, run the printed code with `use_figma` (it only reads), save the result outside the repository and run `node scripts/figma-components.mjs save <file>`.
+4. Read back what was written and compare it, then log it in `docs/figma-changes.md` with before and after.
 
 ## Adding a component
 1. Read it in Figma: variants, properties, tokens, light and dark.

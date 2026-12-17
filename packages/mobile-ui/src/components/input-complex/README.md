@@ -28,8 +28,8 @@ Variants: none.
 | Prop | Type | Default | Figma | Notes |
 |---|---|---|---|---|
 | `label` | `string` | required | Label | Stays inside the box and moves up when the input is active or filled. |
-| `disabled` | `boolean` | none | Variant=Disabled | |
-| `error` | `boolean` | none | Variant=Error | Only the look. Inside a `Field` it is set by `errorText` |
+| `disabled` | `boolean` | none | Variant=disabled | |
+| `error` | `boolean` | none | Variant=error | Only the look. Inside a `Field` it is set by `errorText` |
 | `ref` | `Ref<InputRef>` | none | none | |
 | `prefix` | `string` | none | Prefix | Short text before the value, such as "+421". |
 | `suffix` | `string` | none | Suffix | Short text after the value, such as "€". |
@@ -39,13 +39,13 @@ Variants: none.
 
 It also takes the props of `TextInput`, such as `value` and `onChangeText`.
 
-Allowed values of Figma Variant: Default, Active, Filled, Disabled, Disabled (Filled), Error.
-- `Default` — no prop.
-- `Active` — no prop, the code handles it while typing.
-- `Filled` — a `value`.
-- `Disabled` — the `disabled` prop.
-- `Disabled (Filled)` — the `disabled` prop with a `value`.
-- `Error` — `errorText` of the `Field` around it.
+Allowed values of Figma Variant: default, active, filled, disabled, disabled-filled, error.
+- `default` — no prop.
+- `active` — no prop, the code handles it while typing.
+- `filled` — a `value`.
+- `disabled` — the `disabled` prop.
+- `disabled-filled` — the `disabled` prop with a `value`.
+- `error` — `errorText` of the `Field` around it.
 
 Do NOT use: `description`, `errorText`, `variant`, `size` — they don't exist.
 

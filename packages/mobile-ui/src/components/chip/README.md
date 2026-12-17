@@ -43,9 +43,9 @@ Allowed values of variant: primary, secondary.
 - `primary` — gray, filled with the primary color when selected. The usual choice.
 - `secondary` — plain, gray when selected. For a second, quieter row of filters.
 
-Allowed values of Figma Selected: False, True.
-- `False` — no prop.
-- `True` — the `selected` prop.
+Allowed values of Figma Selected: false, true.
+- `false` — no prop.
+- `true` — the `selected` prop.
 
 Do NOT use: `active`, `checked`, `onRemove`, `size`, `"outline"`, `"default"` — they don't exist.
 

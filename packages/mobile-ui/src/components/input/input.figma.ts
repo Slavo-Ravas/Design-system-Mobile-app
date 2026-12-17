@@ -5,7 +5,7 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const placeholder = layer.getString('Placeholder:');
-const state = layer.getEnum('State', { Disabled: 'disabled', Error: 'error' });
+const state = layer.getEnum('State', { disabled: 'disabled', error: 'error' });
 const left = layer.getBoolean('Addon 1') || layer.getBoolean('Addon 2');
 const right = layer.getBoolean('Addon 3') || layer.getBoolean('Addon 4');
 const props = [

@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const vertical = layer.getEnum('Orientation', { Vertical: ' orientation="vertical"' }) ?? '';
+const vertical = layer.getEnum('Orientation', { vertical: ' orientation="vertical"' }) ?? '';
 const items = layer.getEnum('Breakpoint', { lg: ' itemsPerView={3}', md: ' itemsPerView={2}' }) ?? '';
 
 export default {

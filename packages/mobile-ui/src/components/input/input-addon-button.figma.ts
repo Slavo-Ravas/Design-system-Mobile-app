@@ -4,8 +4,8 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const variant = layer.getEnum('Variant', { Outline: ' variant="outline"', Ghost: ' variant="ghost"' }) ?? '';
-const disabled = layer.getEnum('State', { Disabled: ' disabled' }) ?? '';
+const variant = layer.getEnum('Variant', { outline: ' variant="outline"', ghost: ' variant="ghost"' }) ?? '';
+const disabled = layer.getEnum('State', { disabled: ' disabled' }) ?? '';
 
 export default {
   id: 'input-addon-button',

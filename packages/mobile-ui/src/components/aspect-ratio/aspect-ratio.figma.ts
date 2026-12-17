@@ -4,7 +4,8 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const ratio = layer.getPropertyValue('Ratio');
+// Figma writes the ratio with a dash (16-9), the code with a colon (16:9).
+const ratio = String(layer.getPropertyValue('Ratio')).replace('-', ':');
 
 export default {
   id: 'aspect-ratio',

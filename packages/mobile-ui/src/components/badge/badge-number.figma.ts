@@ -5,14 +5,14 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const variant = layer.getEnum('Variant', {
-  Default: 'default',
-  Secondary: 'secondary',
-  Outline: 'outline',
-  Verified: 'verified',
-  'Green (Success)': 'success',
-  'Orange (Pending)': 'pending',
-  'Red (Error)': 'error',
-  'Blue (Info)': 'info',
+  default: 'default',
+  secondary: 'secondary',
+  outline: 'outline',
+  verified: 'verified',
+  'green-success': 'success',
+  'orange-pending': 'pending',
+  'red-error': 'error',
+  'blue-info': 'info',
 });
 const props = [variant !== 'verified' && `badgeText={${layer.getString('Badge Text')}}`, variant !== 'default' && `variant="${variant}"`].filter(Boolean);
 

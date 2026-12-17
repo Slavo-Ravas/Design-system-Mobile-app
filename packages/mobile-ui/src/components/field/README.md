@@ -31,15 +31,15 @@ Variants: none.
 | `children` | `ReactNode` | required | Input Type | One control |
 | `label` | `string` | none | Label + Label Text | |
 | `description` | `string` | none | Description + Helper Text | Help under the control. Hidden while there is an error. |
-| `errorText` | `string` | none | Data Invalid=True | What is wrong and how to fix it. Turns the field red. |
+| `errorText` | `string` | none | Data Invalid=true | What is wrong and how to fix it. Turns the field red. |
 | `disabled` | `boolean` | `false` | none | |
 | `linkText` | `string` | none | Link + Link Text | A link on the right of the label, such as "Forgot your password?". |
 | `onLinkPress` | `() => void` | none | none | Give it together with `linkText` |
 | `className` | `string` | none | none | Position in the layout only |
 
-Allowed values of Figma Data Invalid: False, True.
-- `False` — no `errorText`.
-- `True` — `errorText`.
+Allowed values of Figma Data Invalid: false, true.
+- `false` — no `errorText`.
+- `true` — `errorText`.
 
 Do NOT use: `error`, `helperText`, `required`, `hint`, `name` — they don't exist.
 

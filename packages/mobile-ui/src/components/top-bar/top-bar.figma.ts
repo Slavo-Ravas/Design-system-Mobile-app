@@ -8,7 +8,7 @@ const actions = layer.getBoolean('Right Actions');
 const props = [
   layer.getBoolean('Title') && `title="${layer.getString('Title:')}"`,
   layer.getBoolean('Supported Text') && `supportedText="${layer.getString('Supported Text:')}"`,
-  layer.getEnum('Variant', { Default: layer.getBoolean('Left Icon') && 'onBackPress={goBack}', Custom: 'left={<Avatar />}' }),
+  layer.getEnum('Variant', { default: layer.getBoolean('Left Icon') && 'onBackPress={goBack}', custom: 'left={<Avatar />}' }),
   actions && layer.getBoolean('Action link') && `actionText="${layer.getString('Action link:')}"\n  onActionPress={() => {}}`,
   actions &&
     layer.getBoolean('Action buttons') &&

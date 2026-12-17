@@ -37,9 +37,9 @@ Variants: none.
 | `formatValue` | `(value: number) => string` | `String` | none | How screen readers say the value, for example with a unit |
 | `className` | `string` | none | none | Position in the layout only |
 
-Allowed values of Figma Range: No, Yes.
-- `No` — `value` is a number.
-- `Yes` — `value` is a pair of numbers.
+Allowed values of Figma Range: false, true.
+- `false` — `value` is a number.
+- `true` — `value` is a pair of numbers.
 
 Do NOT use: `defaultValue`, `minimumValue`, `maximumValue`, `onSlidingComplete`, `showValue` — they don't exist.
 

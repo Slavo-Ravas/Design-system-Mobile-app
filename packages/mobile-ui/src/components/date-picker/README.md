@@ -43,7 +43,7 @@ Variants: none.
 | `locale` | `string` | `'en'` | none | Language of month and day names, for example `sk`. |
 | `placeholder` | `string` | `'Pick a date'` | none | Translate it |
 | `iconPosition` | `'left' \| 'right'` | `'left'` | Type | |
-| `disabled` | `boolean` | none | State=Disabled | |
+| `disabled` | `boolean` | none | State=disabled | |
 | `error` | `boolean` | none | none | Only the look. Inside a `Field` it is set by `errorText` |
 | `title` | `string` | none | none | Heading of the sheet. In a `Field` its label is used |
 | `formatDate` | `(date: Date) => string` | none | none | How the date is written in the box. By default short, in `locale` |
@@ -77,15 +77,15 @@ Allowed values of weekStartsOn: 0, 1, 6.
 - `1` — Monday.
 - `6` — Saturday.
 
-Allowed values of Figma Type: Icon Left, Icon Right.
-- `Icon Left` — `iconPosition="left"`.
-- `Icon Right` — `iconPosition="right"`.
+Allowed values of Figma Type: icon-left, icon-right.
+- `icon-left` — `iconPosition="left"`.
+- `icon-right` — `iconPosition="right"`.
 
-Allowed values of Figma State: Default, Active, Disabled, Pressed.
-- `Default` — no prop.
-- `Active` — no prop, while its sheet is open.
-- `Disabled` — the `disabled` prop.
-- `Pressed` — no prop, the code handles it.
+Allowed values of Figma State: default, active, disabled, pressed.
+- `default` — no prop.
+- `active` — no prop, while its sheet is open.
+- `disabled` — the `disabled` prop.
+- `pressed` — no prop, the code handles it.
 
 Do NOT use: `date`, `onChange`, `minDate`, `maxDate`, `format` — they don't exist.
 
@@ -95,7 +95,7 @@ Do NOT use: `date`, `onChange`, `minDate`, `maxDate`, `format` — they don't ex
 |---|---|---|---|---|
 | `onValueChange` | `(value: string) => void` | required | none | Gets the same format as `value` |
 | `placeholder` | `string` | `'Pick a time'` | none | Translate it |
-| `disabled` | `boolean` | none | State=Disabled | |
+| `disabled` | `boolean` | none | State=disabled | |
 | `error` | `boolean` | none | none | Only the look. Inside a `Field` it is set by `errorText` |
 | `value` | `string` | none | none | 24 hours, for example `14:30` |
 | `title` | `string` | none | none | Heading of the sheet on iOS. In a `Field` its label is used |
@@ -114,11 +114,11 @@ Allowed values of minuteInterval: 1, 5, 10, 15, 30.
 - `15` — every quarter.
 - `30` — every half hour.
 
-Allowed values of Figma State: Default, Hover, Focus, Disabled.
-- `Default` — no prop.
-- `Hover` — does not exist on a phone.
-- `Focus` — no prop, the code handles it.
-- `Disabled` — the `disabled` prop.
+Allowed values of Figma State: default, hover, focus, disabled.
+- `default` — no prop.
+- `hover` — does not exist on a phone.
+- `focus` — no prop, the code handles it.
+- `disabled` — the `disabled` prop.
 
 ## Invalid combinations
 - A `Date` in `value` with `mode="range"` — MUST NOT be used together: a range is `{ from, to }`.

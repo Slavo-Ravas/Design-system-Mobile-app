@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const variant = layer.getEnum('Style', { Underlined: ' variant="underlined"' }) ?? '';
+const variant = layer.getEnum('Style', { underlined: ' variant="underlined"' }) ?? '';
 
 export default {
   id: 'tabs',

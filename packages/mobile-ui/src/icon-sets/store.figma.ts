@@ -4,8 +4,19 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const store = layer.getPropertyValue('Store');
-const variant = layer.getEnum('Style', { Outline: ' variant="outline"' }) ?? '';
+// Figma values are lowercase, the code uses the store names.
+const store = layer.getEnum('Store', {
+  'amazon-appstore': 'Amazon Appstore',
+  'app-store': 'App Store',
+  appgallery: 'AppGallery',
+  chromebook: 'Chromebook',
+  'f-droid': 'F-Droid',
+  'galaxy-store': 'Galaxy Store',
+  'google-play': 'Google Play',
+  microsoft: 'Microsoft',
+  'one-store': 'One Store',
+});
+const variant = layer.getEnum('Style', { outline: ' variant="outline"' }) ?? '';
 
 export default {
   id: 'store',

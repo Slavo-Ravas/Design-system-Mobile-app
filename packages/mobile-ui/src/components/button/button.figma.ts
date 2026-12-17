@@ -5,17 +5,17 @@ import figma from 'figma';
 
 const button = figma.selectedInstance;
 
-const size = button.getEnum('Size', { Large: 'large', Medium: 'medium', Small: 'small' });
+const size = button.getEnum('Size', { large: 'large', medium: 'medium', small: 'small' });
 const variant = button.getEnum('Variant', {
-  Default: 'default',
-  Secondary: 'secondary',
-  Destructive: 'destructive',
-  Outline: 'outline',
-  Ghost: 'ghost',
-  Link: 'link',
+  default: 'default',
+  secondary: 'secondary',
+  destructive: 'destructive',
+  outline: 'outline',
+  ghost: 'ghost',
+  link: 'link',
 });
-const isIcon = button.getEnum('Version', { 'Text button': false, 'Ico button': true });
-const state = button.getEnum('State', { Disabled: 'disabled', Loading: 'loading' });
+const isIcon = button.getEnum('Version', { 'text-button': false, 'ico-button': true });
+const state = button.getEnum('State', { disabled: 'disabled', loading: 'loading' });
 
 // Figma icons are named "Icon / Send". In code that is the Lucide icon `Send`.
 const iconName = (property: string) => {

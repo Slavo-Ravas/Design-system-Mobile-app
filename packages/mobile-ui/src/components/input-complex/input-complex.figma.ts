@@ -9,8 +9,8 @@ const props = [
   `label="${layer.getString('Label:')}"`,
   layer.getBoolean('Prefix') && 'prefix="+421"',
   layer.getBoolean('Suffix') && 'suffix="€"',
-  (variant === 'Disabled' || variant === 'Disabled (Filled)') && 'disabled',
-  variant === 'Error' && 'error',
+  (variant === 'disabled' || variant === 'disabled-filled') && 'disabled',
+  variant === 'error' && 'error',
   'value={value} onChangeText={setValue}',
 ].filter(Boolean);
 

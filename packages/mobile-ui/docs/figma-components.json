@@ -1,7 +1,7 @@
 {
   "source": {
     "fileKey": "9mpQpAPVTVY6FsxGdLL8Yu",
-    "exported": "2026-12-16",
+    "exported": "2026-12-17",
     "note": "Read-only snapshot of the names in Figma. Do not edit by hand; refresh it from Figma."
   },
   "components": {
@@ -9,8 +9,8 @@
       "name": "Divider",
       "variants": {
         "Orientation": [
-          "Horizontal",
-          "Vertical"
+          "horizontal",
+          "vertical"
         ]
       },
       "props": []
@@ -19,18 +19,18 @@
       "name": "Toggle",
       "variants": {
         "Variant": [
-          "Default",
-          "Outline"
+          "default",
+          "outline"
         ],
         "Size": [
-          "Default",
+          "default",
           "sm",
           "lg"
         ],
         "State": [
-          "Default",
-          "Pressed",
-          "Disabled"
+          "default",
+          "pressed",
+          "disabled"
         ]
       },
       "props": [
@@ -44,14 +44,14 @@
       "name": "Badge Number",
       "variants": {
         "Variant": [
-          "Default",
-          "Secondary",
-          "Outline",
-          "Red (Error)",
-          "Green (Success)",
-          "Orange (Pending)",
-          "Verified",
-          "Blue (Info)"
+          "default",
+          "secondary",
+          "outline",
+          "verified",
+          "blue-info",
+          "green-success",
+          "orange-pending",
+          "red-error"
         ]
       },
       "props": [
@@ -62,8 +62,8 @@
       "name": "Avatar",
       "variants": {
         "Type": [
-          "Image",
-          "Fallback"
+          "image",
+          "fallback"
         ],
         "Size": [
           "12",
@@ -89,15 +89,15 @@
       "name": "Calendar / Basic",
       "variants": {
         "Type": [
-          "Month and Year Selector",
-          "Basic",
-          "Range Calendar",
-          "Range Calendar - 3 columns",
-          "Persian"
+          "month-and-year-selector",
+          "basic",
+          "persian",
+          "range-calendar",
+          "range-calendar-3-columns"
         ],
         "Mobile": [
-          "No",
-          "Yes"
+          "false",
+          "true"
         ]
       },
       "props": [
@@ -122,8 +122,8 @@
       "name": "Slider",
       "variants": {
         "Range": [
-          "No",
-          "Yes"
+          "false",
+          "true"
         ]
       },
       "props": []
@@ -132,9 +132,9 @@
       "name": "With time presets / Item",
       "variants": {
         "State": [
-          "Default",
-          "Hover",
-          "Selected"
+          "default",
+          "selected",
+          "hover"
         ]
       },
       "props": []
@@ -143,11 +143,11 @@
       "name": "Textarea",
       "variants": {
         "State": [
-          "Default",
-          "Filled",
-          "Active",
-          "Disabled",
-          "Error"
+          "default",
+          "error",
+          "active",
+          "filled",
+          "disabled"
         ]
       },
       "props": [
@@ -158,10 +158,10 @@
       "name": "Time Picker",
       "variants": {
         "State": [
-          "Default",
-          "Hover",
-          "Focus",
-          "Disabled"
+          "default",
+          "hover",
+          "focus",
+          "disabled"
         ]
       },
       "props": []
@@ -170,8 +170,8 @@
       "name": "Sonner",
       "variants": {
         "State": [
-          "Default",
-          "Focus"
+          "default",
+          "focus"
         ]
       },
       "props": [
@@ -217,13 +217,13 @@
       "name": "Item",
       "variants": {
         "Variant": [
-          "Default",
-          "Outline",
-          "Muted"
+          "default",
+          "outline",
+          "muted"
         ],
         "Size": [
-          "Default",
-          "Small"
+          "default",
+          "small"
         ]
       },
       "props": [
@@ -246,13 +246,13 @@
       "name": "ButtonGroup",
       "variants": {
         "Orientation": [
-          "Horizontal",
-          "Vertical"
+          "horizontal",
+          "vertical"
         ],
         "Variant": [
-          "Outline",
-          "Default",
-          "Secondary"
+          "outline",
+          "default",
+          "secondary"
         ]
       },
       "props": [
@@ -268,11 +268,11 @@
       "name": "Input",
       "variants": {
         "State": [
-          "Default",
-          "Active",
-          "Filled",
-          "Disabled",
-          "Error"
+          "default",
+          "filled",
+          "error",
+          "active",
+          "disabled"
         ]
       },
       "props": [
@@ -298,11 +298,11 @@
       "name": "Item / Media",
       "variants": {
         "Variant": [
-          "Icon",
-          "Image",
-          "Icon (Simple)",
-          "AvatarGroup",
-          "Avatar"
+          "icon-simple",
+          "icon",
+          "image",
+          "avatar",
+          "avatargroup"
         ]
       },
       "props": [
@@ -313,8 +313,8 @@
       "name": "Field",
       "variants": {
         "Data Invalid": [
-          "False",
-          "True"
+          "false",
+          "true"
         ]
       },
       "props": [
@@ -360,9 +360,9 @@
       "name": "ButtonGroup + Input",
       "variants": {
         "ButtonGroup Placement": [
-          "Both",
-          "Start",
-          "End"
+          "start",
+          "both",
+          "end"
         ]
       },
       "props": []
@@ -371,8 +371,8 @@
       "name": "Toggle Group",
       "variants": {
         "Width": [
-          "Hug",
-          "Fill"
+          "hug",
+          "fill"
         ]
       },
       "props": [
@@ -398,12 +398,12 @@
       "name": "Floating Button",
       "variants": {
         "State": [
-          "Default",
-          "Pressed",
-          "Disabled"
+          "default",
+          "disabled",
+          "pressed"
         ],
         "Variant": [
-          "with label",
+          "with-label",
           "icon"
         ]
       },
@@ -419,8 +419,8 @@
       "name": "Nav Bar",
       "variants": {
         "Variant": [
-          "Default",
-          "Custom"
+          "default",
+          "custom"
         ]
       },
       "props": [
@@ -441,14 +441,14 @@
       "name": "InputGroup - Textarea",
       "variants": {
         "Type": [
-          "Textarea"
+          "textarea"
         ],
         "State": [
-          "Default",
-          "Active",
-          "Filled",
-          "Disabled",
-          "Error"
+          "default",
+          "disabled",
+          "error",
+          "filled",
+          "active"
         ]
       },
       "props": [
@@ -465,10 +465,10 @@
       "name": "SearchInput",
       "variants": {
         "State": [
-          "Default",
-          "Active",
-          "Filled",
-          "Disabled"
+          "default",
+          "filled",
+          "active",
+          "disabled"
         ]
       },
       "props": [
@@ -484,8 +484,8 @@
       "name": "Search Bar",
       "variants": {
         "Variant": [
-          "Action link",
-          "Back button"
+          "action-link",
+          "back-button"
         ]
       },
       "props": [
@@ -498,8 +498,8 @@
       "name": "Search Top Bar",
       "variants": {
         "Scroll": [
-          "False",
-          "True"
+          "false",
+          "true"
         ]
       },
       "props": []
@@ -508,14 +508,14 @@
       "name": "Input / Addon Button",
       "variants": {
         "Variant": [
-          "Secondary",
-          "Outline",
-          "Ghost"
+          "secondary",
+          "ghost",
+          "outline"
         ],
         "State": [
-          "Default",
-          "Pressed",
-          "Disabled"
+          "default",
+          "disabled",
+          "pressed"
         ]
       },
       "props": [
@@ -530,9 +530,9 @@
       "name": "Action item",
       "variants": {
         "State": [
-          "Enabled",
-          "Pressed",
-          "Disabled"
+          "enabled",
+          "pressed",
+          "disabled"
         ]
       },
       "props": []
@@ -546,12 +546,12 @@
       "name": "Input - Complex",
       "variants": {
         "Variant": [
-          "Default",
-          "Active",
-          "Filled",
-          "Disabled",
-          "Disabled (Filled)",
-          "Error"
+          "default",
+          "active",
+          "filled",
+          "disabled",
+          "disabled-filled",
+          "error"
         ]
       },
       "props": [
@@ -567,8 +567,8 @@
       "name": "Tabs",
       "variants": {
         "Style": [
-          "Default",
-          "Underlined"
+          "default",
+          "underlined"
         ]
       },
       "props": [
@@ -584,12 +584,12 @@
       "name": "Chip",
       "variants": {
         "Variant": [
-          "Primary",
-          "Secondary"
+          "primary",
+          "secondary"
         ],
         "Selected": [
-          "False",
-          "True"
+          "false",
+          "true"
         ]
       },
       "props": [
@@ -615,8 +615,8 @@
       "name": "Carousel",
       "variants": {
         "Orientation": [
-          "Horizontal",
-          "Vertical"
+          "horizontal",
+          "vertical"
         ],
         "Breakpoint": [
           "lg",
@@ -630,10 +630,10 @@
       "name": "Bottom sheet",
       "variants": {
         "Variant": [
-          "Default",
-          "Full Screen",
-          "Expandable Default",
-          "Expandable Expanded"
+          "default",
+          "expandable-default",
+          "expandable-expanded",
+          "full-screen"
         ]
       },
       "props": [
@@ -646,11 +646,11 @@
       "name": "Alert",
       "variants": {
         "Variant": [
-          "Default",
-          "Success",
-          "Warning",
-          "Error",
-          "Info"
+          "default",
+          "info",
+          "success",
+          "warning",
+          "error"
         ]
       },
       "props": [
@@ -667,14 +667,14 @@
       "name": "Badge",
       "variants": {
         "Variant": [
-          "Default",
-          "Secondary",
-          "Outline",
-          "Verified",
-          "Green (Success)",
-          "Orange (Pending)",
-          "Red (Error)",
-          "Blue (Info)"
+          "default",
+          "secondary",
+          "outline",
+          "verified",
+          "blue-info",
+          "green-success",
+          "orange-pending",
+          "red-error"
         ]
       },
       "props": [
@@ -703,23 +703,23 @@
       "name": "Aspect Ratio",
       "variants": {
         "Ratio": [
-          "1:1",
-          "4:3",
-          "3:4",
-          "5:4",
-          "4:5",
-          "3:2",
-          "2:3",
-          "16:10",
-          "10:16",
-          "16:9",
-          "9:16",
-          "2:1",
-          "1:2",
-          "1.618:1",
-          "1:1.618",
-          "21:9",
-          "9:21"
+          "1-1",
+          "5-4",
+          "4-5",
+          "4-3",
+          "3-4",
+          "3-2",
+          "2-3",
+          "16-10",
+          "10-16",
+          "1.618-1",
+          "1-1.618",
+          "16-9",
+          "9-16",
+          "2-1",
+          "1-2",
+          "21-9",
+          "9-21"
         ]
       },
       "props": []
@@ -728,9 +728,9 @@
       "name": "Skeleton",
       "variants": {
         "Variant": [
-          "Default",
-          "Card",
-          "Text"
+          "default",
+          "card",
+          "text"
         ]
       },
       "props": []
@@ -768,14 +768,14 @@
       "name": "Date Picker",
       "variants": {
         "State": [
-          "Default",
-          "Active",
-          "Disabled",
-          "Pressed"
+          "default",
+          "active",
+          "disabled",
+          "pressed"
         ],
         "Type": [
-          "Icon Left",
-          "Icon Right"
+          "icon-left",
+          "icon-right"
         ]
       },
       "props": []
@@ -784,11 +784,11 @@
       "name": "Select",
       "variants": {
         "State": [
-          "Default",
-          "Active",
-          "Filled",
-          "Filled (Active)",
-          "Disabled"
+          "default",
+          "filled",
+          "filled-active",
+          "active",
+          "disabled"
         ]
       },
       "props": [
@@ -808,27 +808,27 @@
       "name": "Button",
       "variants": {
         "Size": [
-          "Large",
-          "Medium",
-          "Small"
+          "medium",
+          "small",
+          "large"
         ],
         "Variant": [
-          "Default",
-          "Secondary",
-          "Destructive",
-          "Outline",
-          "Ghost",
-          "Link"
+          "default",
+          "secondary",
+          "ghost",
+          "link",
+          "outline",
+          "destructive"
         ],
         "Version": [
-          "Text button",
-          "Ico button"
+          "text-button",
+          "ico-button"
         ],
         "State": [
-          "Default",
-          "Pressed",
-          "Disabled",
-          "Loading"
+          "default",
+          "disabled",
+          "loading",
+          "pressed"
         ]
       },
       "props": [
@@ -848,15 +848,15 @@
       "name": "Combobox",
       "variants": {
         "Type": [
-          "Default",
-          "With Group Label"
+          "default",
+          "with-group-label"
         ],
         "State": [
-          "Default",
-          "Hover",
-          "Focus",
-          "Disabled",
-          "Pressed"
+          "default",
+          "focus",
+          "hover",
+          "disabled",
+          "pressed"
         ]
       },
       "props": [
@@ -888,19 +888,19 @@
       "name": "Store Badge",
       "variants": {
         "Store": [
-          "Google Play",
-          "App Store",
-          "Galaxy Store",
-          "AppGallery",
-          "F-Droid",
-          "Microsoft",
-          "Amazon Appstore",
-          "One Store",
-          "Chromebook"
+          "google-play",
+          "app-store",
+          "microsoft",
+          "galaxy-store",
+          "amazon-appstore",
+          "appgallery",
+          "chromebook",
+          "one-store",
+          "f-droid"
         ],
         "Style": [
-          "Black",
-          "Outline"
+          "black",
+          "outline"
         ]
       },
       "props": []
@@ -921,8 +921,8 @@
           "(69 options)"
         ],
         "Colors": [
-          "Neutral",
-          "Original"
+          "original",
+          "neutral"
         ]
       },
       "props": []
@@ -941,15 +941,15 @@
       "name": "Chart / Bar Chart",
       "variants": {
         "Type": [
-          "Basic",
-          "Multiple",
-          "Label",
-          "Stacked",
-          "Negative",
-          "Active",
-          "Horizontal",
-          "Custom Label",
-          "Mixed"
+          "basic",
+          "horizontal",
+          "mixed",
+          "custom-label",
+          "active",
+          "stacked",
+          "label",
+          "negative",
+          "multiple"
         ]
       },
       "props": [
@@ -961,21 +961,21 @@
       "name": "Checkbox",
       "variants": {
         "Checked": [
-          "No",
-          "Yes"
+          "true",
+          "false"
         ],
         "State": [
-          "Default",
-          "Disabled",
-          "Pressed"
+          "default",
+          "disabled",
+          "pressed"
         ],
         "Box": [
-          "False",
-          "True"
+          "false",
+          "true"
         ],
         "Checkbox": [
-          "Left",
-          "Right"
+          "left",
+          "right"
         ]
       },
       "props": [
@@ -989,15 +989,15 @@
       "name": "Chart / Area Chart",
       "variants": {
         "Type": [
-          "Basic",
-          "Linear",
-          "Step",
-          "Stacked",
-          "Stacked Expanded"
+          "basic",
+          "linear",
+          "step",
+          "stacked",
+          "stacked-expanded"
         ],
         "Gradient": [
-          "No",
-          "Yes"
+          "false",
+          "true"
         ]
       },
       "props": [
@@ -1009,13 +1009,13 @@
       "name": "Chart / Line Chart",
       "variants": {
         "Type": [
-          "Basic",
-          "Linear",
-          "Step",
-          "Multiple",
-          "Dots",
-          "Dots Colors",
-          "Label"
+          "basic",
+          "dots",
+          "label",
+          "dots-colors",
+          "linear",
+          "step",
+          "multiple"
         ]
       },
       "props": [
@@ -1027,8 +1027,8 @@
       "name": "Chart / Pie Chart / Full",
       "variants": {
         "Type": [
-          "Basic",
-          "Label"
+          "basic",
+          "label"
         ]
       },
       "props": [
@@ -1040,9 +1040,9 @@
       "name": "Chart / Pie Chart / Donut",
       "variants": {
         "Type": [
-          "Stacked",
-          "Active",
-          "Basic"
+          "basic",
+          "active",
+          "stacked"
         ]
       },
       "props": [
@@ -1077,15 +1077,15 @@
       "name": "Chart / Radar Chart",
       "variants": {
         "Type": [
-          "Basic",
-          "Dots",
-          "Multiple",
-          "Lines Only",
-          "Grid Custom",
-          "Grid Filled",
-          "Grid Circle",
-          "No lines",
-          "Grid Circle Filled"
+          "basic",
+          "grid-custom",
+          "grid-filled",
+          "grid-circle",
+          "no-lines",
+          "grid-circle-filled",
+          "dots",
+          "multiple",
+          "lines-only"
         ]
       },
       "props": [
@@ -1099,12 +1099,12 @@
       "name": "Chart / Radial Chart ",
       "variants": {
         "Type": [
-          "Basic",
-          "Grid",
-          "Label",
-          "Text",
-          "Shape",
-          "Stacked"
+          "basic",
+          "label",
+          "grid",
+          "text",
+          "shape",
+          "stacked"
         ]
       },
       "props": []
@@ -1123,16 +1123,16 @@
       "name": "Switch",
       "variants": {
         "Active": [
-          "Off",
-          "On"
+          "false",
+          "true"
         ],
         "Type": [
-          "Default",
-          "Box"
+          "default",
+          "box"
         ],
         "Toggle": [
-          "Left",
-          "Right"
+          "left",
+          "right"
         ]
       },
       "props": [
@@ -1146,16 +1146,16 @@
       "name": "RadioButton",
       "variants": {
         "Active": [
-          "Off",
-          "On"
+          "false",
+          "true"
         ],
         "Box": [
-          "False",
-          "True"
+          "false",
+          "true"
         ],
         "Control": [
-          "Left",
-          "Right"
+          "left",
+          "right"
         ]
       },
       "props": [
@@ -1169,13 +1169,81 @@
       "name": "InputOTP",
       "variants": {
         "Variant": [
-          "Digits Only",
-          "With Separator",
-          "Simple",
-          "With Spacing"
+          "digits-only",
+          "with-spacing",
+          "simple",
+          "with-separator"
         ]
       },
       "props": []
+    },
+    "468:5645": {
+      "name": "Typography / H1",
+      "variants": {
+        "Breakpoint": [
+          "desktop",
+          "mobile"
+        ]
+      },
+      "props": [
+        "Text"
+      ]
+    },
+    "26:216": {
+      "name": "Typography / H2",
+      "variants": {},
+      "props": [
+        "Text"
+      ]
+    },
+    "26:225": {
+      "name": "Typography / H3",
+      "variants": {},
+      "props": [
+        "Text"
+      ]
+    },
+    "26:234": {
+      "name": "Typography / H4",
+      "variants": {},
+      "props": [
+        "Text"
+      ]
+    },
+    "26:239": {
+      "name": "Typography / P",
+      "variants": {},
+      "props": [
+        "Text"
+      ]
+    },
+    "26:314": {
+      "name": "Typography / Lead",
+      "variants": {},
+      "props": [
+        "Text"
+      ]
+    },
+    "26:319": {
+      "name": "Typography / Large",
+      "variants": {},
+      "props": [
+        "Text"
+      ]
+    },
+    "26:324": {
+      "name": "Typography / Small",
+      "variants": {},
+      "props": [
+        "Text"
+      ]
+    },
+    "36:56": {
+      "name": "Typography / Muted",
+      "variants": {},
+      "props": [
+        "Text"
+      ]
     }
   }
 }

@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const variant = layer.getEnum('Variant', { Card: ' variant="card"', Text: ' variant="text"' }) ?? '';
+const variant = layer.getEnum('Variant', { card: ' variant="card"', text: ' variant="text"' }) ?? '';
 
 export default {
   id: 'skeleton',

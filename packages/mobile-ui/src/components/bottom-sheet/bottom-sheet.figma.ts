@@ -6,9 +6,9 @@ import figma from 'figma';
 const layer = figma.selectedInstance;
 const variant =
   layer.getEnum('Variant', {
-    'Full Screen': '\n  variant="fullScreen"',
-    'Expandable Default': '\n  variant="expandable"',
-    'Expandable Expanded': '\n  variant="expandable"',
+    'full-screen': '\n  variant="fullScreen"',
+    'expandable-default': '\n  variant="expandable"',
+    'expandable-expanded': '\n  variant="expandable"',
   }) ?? '';
 const title = layer.getBoolean('Show Header') ? '\n  title="Title"' : '';
 const dragger = layer.getBoolean('Show Dragger') ? '' : '\n  showDragger={false}';

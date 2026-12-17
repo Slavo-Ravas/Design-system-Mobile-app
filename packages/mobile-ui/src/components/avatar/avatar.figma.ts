@@ -5,7 +5,7 @@ import figma from 'figma';
 
 const layer = figma.selectedInstance;
 const size = layer.getPropertyValue('Size');
-const image = layer.getEnum('Type', { Image: true, Fallback: false });
+const image = layer.getEnum('Type', { image: true, fallback: false });
 const props = [image && 'source={photo}', `fallbackText="${image ? 'JN' : layer.getString('Fallback Text')}"`, size !== '10' && `size={${size}}`].filter(
   Boolean
 );

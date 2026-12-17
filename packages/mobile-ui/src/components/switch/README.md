@@ -32,7 +32,7 @@ Variants: none.
 | `onCheckedChange` | `(checked: boolean) => void` | required | none | Gets the new state |
 | `label` | `string` | none | Show Label + Label | Leave out only when the text is elsewhere |
 | `description` | `string` | none | Show Description + Description | |
-| `box` | `boolean` | none | Type=Box | Puts the whole row in a bordered box that is highlighted when on. |
+| `box` | `boolean` | none | Type=box | Puts the whole row in a bordered box that is highlighted when on. |
 | `controlPosition` | `'left' \| 'right'` | none | Toggle | Side of the control. |
 | `disabled` | `boolean` | none | none | |
 | `accessibilityLabel` | `string` | none | none | Required without `label` |
@@ -44,17 +44,17 @@ Allowed values of controlPosition: left, right.
 - `left` — before the label.
 - `right` — after the label, as in the settings of the phone.
 
-Allowed values of Figma Active: Off, On.
-- `Off` — no prop.
-- `On` — the `checked` prop.
+Allowed values of Figma Active: false, true.
+- `false` — no prop.
+- `true` — the `checked` prop.
 
-Allowed values of Figma Type: Default, Box.
-- `Default` — no prop.
-- `Box` — the `box` prop.
+Allowed values of Figma Type: default, box.
+- `default` — no prop.
+- `box` — the `box` prop.
 
-Allowed values of Figma Toggle: Left, Right.
-- `Left` — `controlPosition="left"`.
-- `Right` — `controlPosition="right"`.
+Allowed values of Figma Toggle: left, right.
+- `left` — `controlPosition="left"`.
+- `right` — `controlPosition="right"`.
 
 Do NOT use: `value`, `onValueChange`, `size`, `loading` — they don't exist.
 

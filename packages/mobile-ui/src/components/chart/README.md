@@ -50,28 +50,28 @@ Do NOT use: `x`, `xKey`, `config`, `colors`, `"#ff0000"` — they don't exist.
 | `showYAxis` | `boolean` | none | none | Numbers on the left. |
 | `showTooltip` | `boolean` | `true` | none | Tapping a place shows its exact values |
 | `formatValue` | `(value: number) => string` | none | none | |
-| `orientation` | `'vertical' \| 'horizontal'` | none | Type=Horizontal | `horizontal` suits long names and more than about seven items. |
-| `stacked` | `boolean` | none | Type=Stacked | Puts series on top of each other instead of side by side. |
-| `colorByItem` | `boolean` | none | Type=Mixed | Each bar has its own color. Only for one series. |
-| `showValues` | `boolean` | none | Type=Label | Writes the value at the end of each bar. |
-| `labelsInside` | `boolean` | none | Type=Custom Label | Horizontal only: the name stands inside the bar. |
-| `activeIndex` | `number` | none | Type=Active | Bar to point out. A tapped bar is pointed out too. |
+| `orientation` | `'vertical' \| 'horizontal'` | none | Type=horizontal | `horizontal` suits long names and more than about seven items. |
+| `stacked` | `boolean` | none | Type=stacked | Puts series on top of each other instead of side by side. |
+| `colorByItem` | `boolean` | none | Type=mixed | Each bar has its own color. Only for one series. |
+| `showValues` | `boolean` | none | Type=label | Writes the value at the end of each bar. |
+| `labelsInside` | `boolean` | none | Type=custom-label | Horizontal only: the name stands inside the bar. |
+| `activeIndex` | `number` | none | Type=active | Bar to point out. A tapped bar is pointed out too. |
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of orientation: vertical, horizontal.
 - `vertical` — columns. Up to about seven items.
 - `horizontal` — rows, for long names and more items.
 
-Allowed values of Figma Type: Basic, Multiple, Label, Stacked, Negative, Active, Horizontal, Custom Label, Mixed.
-- `Basic` — one entry in `series`.
-- `Multiple` — more entries in `series`.
-- `Label` — `showValues`.
-- `Stacked` — `stacked`.
-- `Negative` — numbers below zero in `data`.
-- `Active` — `activeIndex`.
-- `Horizontal` — `orientation="horizontal"`.
-- `Custom Label` — `orientation="horizontal"` with `showValues` and `labelsInside`.
-- `Mixed` — `orientation="horizontal"` with `colorByItem`.
+Allowed values of Figma Type: basic, multiple, label, stacked, negative, active, horizontal, custom-label, mixed.
+- `basic` — one entry in `series`.
+- `multiple` — more entries in `series`.
+- `label` — `showValues`.
+- `stacked` — `stacked`.
+- `negative` — numbers below zero in `data`.
+- `active` — `activeIndex`.
+- `horizontal` — `orientation="horizontal"`.
+- `custom-label` — `orientation="horizontal"` with `showValues` and `labelsInside`.
+- `mixed` — `orientation="horizontal"` with `colorByItem`.
 
 `LineChart`
 
@@ -86,10 +86,10 @@ Allowed values of Figma Type: Basic, Multiple, Label, Stacked, Negative, Active,
 | `showYAxis` | `boolean` | none | none | Numbers on the left. |
 | `showTooltip` | `boolean` | `true` | none | Tapping a place shows its exact values. |
 | `formatValue` | `(value: number) => string` | none | none | |
-| `curve` | `'smooth' \| 'linear' \| 'step'` | `'smooth'` | Type=Linear, Step | |
-| `showDots` | `boolean` | `false` | Type=Dots | |
-| `colorByItem` | `boolean` | `false` | Type=Dots Colors | Each dot has its own color. Only for one series, where dots are different things. |
-| `showValues` | `boolean` | `false` | Type=Label | Writes the value above each dot. |
+| `curve` | `'smooth' \| 'linear' \| 'step'` | `'smooth'` | Type=linear, step | |
+| `showDots` | `boolean` | `false` | Type=dots | |
+| `colorByItem` | `boolean` | `false` | Type=dots-colors | Each dot has its own color. Only for one series, where dots are different things. |
+| `showValues` | `boolean` | `false` | Type=label | Writes the value above each dot. |
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of curve: smooth, linear, step.
@@ -97,14 +97,14 @@ Allowed values of curve: smooth, linear, step.
 - `linear` — straight lines between the values.
 - `step` — steps, for values that change at once, such as a price.
 
-Allowed values of Figma Type: Basic, Linear, Step, Multiple, Dots, Dots Colors, Label.
-- `Basic` — one entry in `series`.
-- `Linear` — `curve="linear"`.
-- `Step` — `curve="step"`.
-- `Multiple` — more entries in `series`.
-- `Dots` — `showDots`.
-- `Dots Colors` — `colorByItem`.
-- `Label` — `showValues`.
+Allowed values of Figma Type: basic, linear, step, multiple, dots, dots-colors, label.
+- `basic` — one entry in `series`.
+- `linear` — `curve="linear"`.
+- `step` — `curve="step"`.
+- `multiple` — more entries in `series`.
+- `dots` — `showDots`.
+- `dots-colors` — `colorByItem`.
+- `label` — `showValues`.
 
 `AreaChart`
 
@@ -119,8 +119,8 @@ Allowed values of Figma Type: Basic, Linear, Step, Multiple, Dots, Dots Colors, 
 | `showYAxis` | `boolean` | none | none | Numbers on the left. |
 | `showTooltip` | `boolean` | `true` | none | Tapping a place shows its exact values. |
 | `formatValue` | `(value: number) => string` | none | none | |
-| `curve` | `'smooth' \| 'linear' \| 'step'` | `'smooth'` | Type=Linear, Step | |
-| `stacked` | `boolean \| 'expanded'` | `false` | Type=Stacked | Puts series on top of each other. `expanded` shows shares of 100 %. |
+| `curve` | `'smooth' \| 'linear' \| 'step'` | `'smooth'` | Type=linear, step | |
+| `stacked` | `boolean \| 'expanded'` | `false` | Type=stacked | Puts series on top of each other. `expanded` shows shares of 100 %. |
 | `gradient` | `boolean` | `false` | Gradient | The fill fades out towards the bottom. |
 | `className` | `string` | none | none | Position in the layout only |
 
@@ -132,16 +132,16 @@ Allowed values of curve: smooth, linear, step.
 Allowed values of stacked: expanded.
 - `expanded` — shares of 100 %. `stacked` alone puts the series on top of each other.
 
-Allowed values of Figma Type: Basic, Linear, Step, Stacked, Stacked Expanded.
-- `Basic` — one entry in `series`.
-- `Linear` — `curve="linear"`.
-- `Step` — `curve="step"`.
-- `Stacked` — `stacked`.
-- `Stacked Expanded` — `stacked="expanded"`.
+Allowed values of Figma Type: basic, linear, step, stacked, stacked-expanded.
+- `basic` — one entry in `series`.
+- `linear` — `curve="linear"`.
+- `step` — `curve="step"`.
+- `stacked` — `stacked`.
+- `stacked-expanded` — `stacked="expanded"`.
 
-Allowed values of Figma Gradient: No, Yes.
-- `No` — no prop.
-- `Yes` — the `gradient` prop.
+Allowed values of Figma Gradient: false, true.
+- `false` — no prop.
+- `true` — the `gradient` prop.
 
 `PieChart`
 
@@ -150,11 +150,11 @@ Allowed values of Figma Gradient: No, Yes.
 | `data` | `ChartSlice[]` | required | none | Two to five slices |
 | `accessibilityLabel` | `string` | required | none | What the chart shows. Screen readers read it together with all values. |
 | `variant` | `'pie' \| 'donut'` | `'pie'` | Two components: Full, Donut | |
-| `innerData` | `ChartSlice[]` | none | Type=Stacked | A second pie inside the donut, such as last year. |
-| `labels` | `'none' \| 'inside' \| 'outside'` | `'none'` | Type=Label | `inside` writes names into the slices, `outside` adds values around them. A donut has only the values. |
+| `innerData` | `ChartSlice[]` | none | Type=stacked | A second pie inside the donut, such as last year. |
+| `labels` | `'none' \| 'inside' \| 'outside'` | `'none'` | Type=label | `inside` writes names into the slices, `outside` adds values around them. A donut has only the values. |
 | `centerText` | `string` | none | Show Text + Donut Text | Donut only. |
 | `centerDescription` | `string` | none | Description Text | Donut only |
-| `activeIndex` | `number` | none | Type=Active | Slice to point out. |
+| `activeIndex` | `number` | none | Type=active | Slice to point out. |
 | `onActiveIndexChange` | `(index: number) => void` | none | none | Slices react to a tap. Offer the same choice in another way too, such as with a Select |
 | `showLegend` | `boolean` | `true` | Show Legend | |
 | `size` | `number` | none | none | Width and height in points. By default the size from Figma. |
@@ -170,11 +170,11 @@ Allowed values of labels: none, inside, outside.
 - `inside` — names in the slices.
 - `outside` — names in the slices and values around them. A donut has only the values.
 
-Allowed values of Figma Type: Basic, Label, Stacked, Active.
-- `Basic` — no prop.
-- `Label` — `labels="outside"`.
-- `Stacked` — `variant="donut"` with `innerData`.
-- `Active` — `variant="donut"` with `activeIndex`.
+Allowed values of Figma Type: basic, label, stacked, active.
+- `basic` — no prop.
+- `label` — `labels="outside"`.
+- `stacked` — `variant="donut"` with `innerData`.
+- `active` — `variant="donut"` with `activeIndex`.
 
 `RadarChart`
 
@@ -184,11 +184,11 @@ Allowed values of Figma Type: Basic, Label, Stacked, Active.
 | `series` | `ChartSeries[]` | required | none | |
 | `accessibilityLabel` | `string` | required | none | What the chart shows. Screen readers read it together with all values. |
 | `grid` | `'polygon' \| 'circle' \| 'none'` | `'polygon'` | Show Grid | |
-| `gridFilled` | `boolean` | `false` | Type=Grid Filled | Tints the grid with the first color. |
+| `gridFilled` | `boolean` | `false` | Type=grid-filled | Tints the grid with the first color. |
 | `showScale` | `boolean` | `true` | Show Radius Axis | Numbers of the grid between the first two qualities. |
-| `showAxes` | `boolean` | `true` | Type=No lines | Lines from the middle to each quality. |
-| `filled` | `boolean` | `true` | Type=Lines Only | Without a fill only the outline is drawn. Use it whenever one series could cover another. |
-| `showDots` | `boolean` | `false` | Type=Dots | |
+| `showAxes` | `boolean` | `true` | Type=no-lines | Lines from the middle to each quality. |
+| `filled` | `boolean` | `true` | Type=lines-only | Without a fill only the outline is drawn. Use it whenever one series could cover another. |
+| `showDots` | `boolean` | `false` | Type=dots | |
 | `showValues` | `boolean` | `false` | none | Writes the values next to the names. |
 | `showLegend` | `boolean` | `true` | Show Legend | |
 | `size` | `number` | `260` | none | Width and height in points |
@@ -200,16 +200,16 @@ Allowed values of grid: polygon, circle, none.
 - `circle` — circles.
 - `none` — no grid.
 
-Allowed values of Figma Type: Basic, Dots, Multiple, Lines Only, Grid Custom, Grid Filled, Grid Circle, No lines, Grid Circle Filled.
-- `Basic` — one entry in `series`.
-- `Dots` — `showDots`.
-- `Multiple` — more entries in `series`.
-- `Lines Only` — `filled={false}`.
-- `Grid Custom` — only the outer line of the grid. Not built, the nearest is `showAxes={false}`.
-- `Grid Filled` — `gridFilled`.
-- `Grid Circle` — `grid="circle"` with `showDots`.
-- `No lines` — `grid="circle"` with `showAxes={false}` and `showDots`.
-- `Grid Circle Filled` — `grid="circle"` with `gridFilled`.
+Allowed values of Figma Type: basic, dots, multiple, lines-only, grid-custom, grid-filled, grid-circle, no-lines, grid-circle-filled.
+- `basic` — one entry in `series`.
+- `dots` — `showDots`.
+- `multiple` — more entries in `series`.
+- `lines-only` — `filled={false}`.
+- `grid-custom` — only the outer line of the grid. Not built, the nearest is `showAxes={false}`.
+- `grid-filled` — `gridFilled`.
+- `grid-circle` — `grid="circle"` with `showDots`.
+- `no-lines` — `grid="circle"` with `showAxes={false}` and `showDots`.
+- `grid-circle-filled` — `grid="circle"` with `gridFilled`.
 
 `RadialChart`
 
@@ -218,25 +218,25 @@ Allowed values of Figma Type: Basic, Dots, Multiple, Lines Only, Grid Custom, Gr
 | `data` | `ChartSlice[]` | required | none | One ring for each item from the middle out, up to five. With `stacked` they share one half ring. |
 | `accessibilityLabel` | `string` | required | none | What the chart shows. Screen readers read it together with all values. |
 | `max` | `number` | the highest value | none | Value of a full ring. By default the highest value. |
-| `stacked` | `boolean` | `false` | Type=Stacked | |
+| `stacked` | `boolean` | `false` | Type=stacked | |
 | `showTrack` | `boolean` | `true` | none | The gray rest of each ring. |
-| `showGrid` | `boolean` | `false` | Type=Grid | |
-| `showLabels` | `boolean` | `false` | Type=Label | Writes names into the rings, which then start at the bottom. They do not grow with the system text, so keep the legend. |
-| `centerText` | `string` | none | Type=Text | |
+| `showGrid` | `boolean` | `false` | Type=grid | |
+| `showLabels` | `boolean` | `false` | Type=label | Writes names into the rings, which then start at the bottom. They do not grow with the system text, so keep the legend. |
+| `centerText` | `string` | none | Type=text | |
 | `centerDescription` | `string` | none | none | |
-| `thickness` | `number` | `12`, with `stacked` 20 | Type=Shape | Thickness of the value in points. A single ring thicker than 12 stands out over a thinner gray one. |
+| `thickness` | `number` | `12`, with `stacked` 20 | Type=shape | Thickness of the value in points. A single ring thicker than 12 stands out over a thinner gray one. |
 | `showLegend` | `boolean` | `true` for more items | none | |
 | `size` | `number` | none | none | Width in points. By default the size from Figma |
 | `formatValue` | `(value: number) => string` | `String` | none | How a value is written |
 | `className` | `string` | none | none | Position in the layout only |
 
-Allowed values of Figma Type: Basic, Grid, Label, Text, Shape, Stacked.
-- `Basic` — one ring for each item.
-- `Grid` — `showGrid`.
-- `Label` — `showLabels`.
-- `Text` — one item with `max` and `centerText`.
-- `Shape` — one item with `max`, `thickness={24}` and `centerText`.
-- `Stacked` — `stacked` with `centerText`.
+Allowed values of Figma Type: basic, grid, label, text, shape, stacked.
+- `basic` — one ring for each item.
+- `grid` — `showGrid`.
+- `label` — `showLabels`.
+- `text` — one item with `max` and `centerText`.
+- `shape` — one item with `max`, `thickness={24}` and `centerText`.
+- `stacked` — `stacked` with `centerText`.
 
 `ChartCard`
 

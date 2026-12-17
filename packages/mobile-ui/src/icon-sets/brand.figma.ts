@@ -8,7 +8,7 @@ const figmaName = String(layer.getPropertyValue('Name'));
 /** Spelling mistakes in Figma, corrected in the code. */
 const corrected: Record<string, string> = { DevianArt: 'DeviantArt', 'Youtube Music': 'YouTube Music', 'Google Podcast': 'Google Podcasts' };
 const name = corrected[figmaName] ?? figmaName;
-const colors = layer.getEnum('Colors', { Neutral: ' colors="neutral"' }) ?? '';
+const colors = layer.getEnum('Colors', { neutral: ' colors="neutral"' }) ?? '';
 
 export default {
   id: 'brand',

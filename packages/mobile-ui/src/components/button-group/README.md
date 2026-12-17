@@ -57,16 +57,16 @@ Do NOT use: `children`, `size`, `"ghost"`, `"destructive"` — they don't exist.
 | `ref` | `Ref<InputRef>` | none | none | |
 | `leftAddon` | `ReactNode` | none | none | An Icon or a short Text before the value, such as a search icon or "€". |
 | `rightAddon` | `ReactNode` | none | none | An Icon, a short Text or a small icon Button after the value. |
-| `startButton` | `GroupButton` | none | ButtonGroup Placement=Start | |
-| `endButton` | `GroupButton` | none | ButtonGroup Placement=End | |
+| `startButton` | `GroupButton` | none | ButtonGroup Placement=start | |
+| `endButton` | `GroupButton` | none | ButtonGroup Placement=end | |
 | `className` | `string` | none | none | Position in the layout only |
 
 It also takes the props of `TextInput`, such as `value` and `onChangeText`. `startButton` and `endButton` have the same shape as one button of `ButtonGroup`.
 
-Allowed values of Figma ButtonGroup Placement: Both, Start, End.
-- `Both` — `startButton` and `endButton`.
-- `Start` — only `startButton`.
-- `End` — only `endButton`.
+Allowed values of Figma ButtonGroup Placement: both, start, end.
+- `both` — `startButton` and `endButton`.
+- `start` — only `startButton`.
+- `end` — only `endButton`.
 
 ## Invalid combinations
 - More than four segments — MUST NOT be used together: they do not fit the width of a phone.

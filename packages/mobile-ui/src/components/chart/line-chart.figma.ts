@@ -4,7 +4,7 @@
 import figma from 'figma';
 
 const layer = figma.selectedInstance;
-const type = layer.getEnum('Type', { Linear: 'curve="linear"', Step: 'curve="step"', Dots: 'showDots', 'Dots Colors': 'colorByItem', Label: 'showValues' });
+const type = layer.getEnum('Type', { linear: 'curve="linear"', step: 'curve="step"', dots: 'showDots', 'dots-colors': 'colorByItem', label: 'showValues' });
 const props = [type, layer.getBoolean('Show Grid') ? false : 'showGrid={false}', layer.getBoolean('Show Legend') ? false : 'showLegend={false}'].filter(
   Boolean
 );

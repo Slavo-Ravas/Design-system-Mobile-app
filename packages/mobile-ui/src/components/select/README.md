@@ -32,24 +32,24 @@ Variants: none. The look follows from `value`, `error` and `disabled`.
 | Prop | Type | Default | Figma | Notes |
 |---|---|---|---|---|
 | `options` | `SelectOption[] \| SelectGroup[]` | required | none | `{ value, label, disabled? }`, or groups `{ label, options }` |
-| `value` | `string` | none | State=Filled | The `value` of the chosen option |
+| `value` | `string` | none | State=filled | The `value` of the chosen option |
 | `onValueChange` | `(value: string) => void` | required | none | |
 | `placeholder` | `string` | none | Placeholder | Shown until something is chosen |
 | `icon` | `LucideIcon` | none | Show Icon + Icon | Pass the component, not an element |
 | `title` | `string` | label of the Field | none | Title of the sheet. Required outside a Field |
-| `disabled` | `boolean` | `false` | State=Disabled | Taken from the Field |
+| `disabled` | `boolean` | `false` | State=disabled | Taken from the Field |
 | `error` | `boolean` | `false` | none | Red border. Inside a Field use its `errorText` |
 | `accessibilityLabel` | `string` | label of the Field, or `title` | none | |
 | `accessibilityHint` | `string` | help of the Field | none | |
 | `closeLabel` | `string` | `'Close'` | none | Read by screen readers. Translate it |
 | `className` | `string` | none | none | Position in the layout only |
 
-Allowed values of Figma State: Default, Active, Filled, Filled (Active), Disabled.
-- `Default` — nothing is chosen, the placeholder shows.
-- `Active` — the sheet is open, the code handles it.
-- `Filled` — `value` is set.
-- `Filled (Active)` — `value` is set and the sheet is open.
-- `Disabled` — the `disabled` prop.
+Allowed values of Figma State: default, active, filled, filled-active, disabled.
+- `default` — nothing is chosen, the placeholder shows.
+- `active` — the sheet is open, the code handles it.
+- `filled` — `value` is set.
+- `filled-active` — `value` is set and the sheet is open.
+- `disabled` — the `disabled` prop.
 
 Do NOT use: `children`, `defaultValue`, `onChange`, `label`, `open`, `multiple`, `searchable` — they don't exist.
 

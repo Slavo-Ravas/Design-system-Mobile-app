@@ -55,16 +55,16 @@ Do NOT use: `children`, `subtitle`, `left`, `right`, `leftIcon`, `"medium"` — 
 
 | Prop | Type | Default | Figma | Notes |
 |---|---|---|---|---|
-| `icon` | `LucideIcon` | none | Variant=Icon | Give either `icon` or `image` |
+| `icon` | `LucideIcon` | none | Variant=icon | Give either `icon` or `image` |
 | `boxed` | `boolean` | `true` | none | Puts the icon in a small box. `false` leaves it alone |
-| `image` | `ImageSourcePropType` | none | Variant=Image | 40 points large |
+| `image` | `ImageSourcePropType` | none | Variant=image | 40 points large |
 
-Allowed values of Figma Variant: Icon, Image, Icon (Simple), AvatarGroup, Avatar.
-- `Icon` — `icon`.
-- `Image` — `image`.
-- `Icon (Simple)` — `icon` with `boxed={false}`.
-- `AvatarGroup` — `AvatarGroup` right in `media`, without `ItemMedia`.
-- `Avatar` — `Avatar` right in `media`, without `ItemMedia`.
+Allowed values of Figma Variant: icon, image, icon-simple, avatargroup, avatar.
+- `icon` — `icon`.
+- `image` — `image`.
+- `icon-simple` — `icon` with `boxed={false}`.
+- `avatargroup` — `AvatarGroup` right in `media`, without `ItemMedia`.
+- `avatar` — `Avatar` right in `media`, without `ItemMedia`.
 
 `ItemGroup`
 
@@ -81,13 +81,13 @@ Allowed values of Figma Variant: Icon, Image, Icon (Simple), AvatarGroup, Avatar
 | `title` | `string` | required | none | |
 | `onPress` | `() => void` | required | none | |
 | `icon` | `LucideIcon` | none | none | |
-| `disabled` | `boolean` | `false` | State=Disabled | |
+| `disabled` | `boolean` | `false` | State=disabled | |
 | `className` | `string` | none | none | Position in the layout only |
 
-Allowed values of Figma State: Enabled, Pressed, Disabled.
-- `Enabled` — no prop.
-- `Pressed` — no prop, the code handles it.
-- `Disabled` — the `disabled` prop.
+Allowed values of Figma State: enabled, pressed, disabled.
+- `enabled` — no prop.
+- `pressed` — no prop, the code handles it.
+- `disabled` — the `disabled` prop.
 
 `ActionItemGroup`
 

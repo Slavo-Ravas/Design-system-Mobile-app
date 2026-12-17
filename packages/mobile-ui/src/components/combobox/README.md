@@ -38,7 +38,7 @@ Variants: none.
 | `title` | `string` | none | none | Heading of the sheet. In a `Field` its label is used |
 | `searchPlaceholder` | `string` | `'Search'` | none | Translate it |
 | `emptyText` | `string` | `'No results'` | none | Shown when nothing is found. Translate it |
-| `disabled` | `boolean` | none | State=Disabled | |
+| `disabled` | `boolean` | none | State=disabled | |
 | `error` | `boolean` | none | none | Only the look. Inside a `Field` it is set by `errorText` |
 | `closeLabel` | `string` | `'Close'` | none | Read by screen readers. Translate it |
 | `accessibilityLabel` | `string` | none | none | |
@@ -47,16 +47,16 @@ Variants: none.
 
 One option: `{ value, label, icon?, avatar?, disabled? }`.
 
-Allowed values of Figma Type: Default, With Group Label.
-- `Default` — a list of options.
-- `With Group Label` — groups of options, each with a label.
+Allowed values of Figma Type: default, with-group-label.
+- `default` — a list of options.
+- `with-group-label` — groups of options, each with a label.
 
-Allowed values of Figma State: Default, Hover, Focus, Disabled, Pressed.
-- `Default` — no prop.
-- `Hover` — does not exist on a phone.
-- `Focus` — no prop, the code handles it.
-- `Disabled` — the `disabled` prop.
-- `Pressed` — no prop, the code handles it.
+Allowed values of Figma State: default, hover, focus, disabled, pressed.
+- `default` — no prop.
+- `hover` — does not exist on a phone.
+- `focus` — no prop, the code handles it.
+- `disabled` — the `disabled` prop.
+- `pressed` — no prop, the code handles it.
 
 Do NOT use: `onSearch`, `loading`, `creatable`, `label` — they don't exist.
 

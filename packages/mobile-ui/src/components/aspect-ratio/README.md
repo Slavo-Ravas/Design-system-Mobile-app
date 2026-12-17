@@ -31,24 +31,24 @@ Variants: none.
 
 It also takes the props of `View`. The picture goes to `children`.
 
-Allowed values of Figma Ratio: 1:1, 4:3, 3:4, 5:4, 4:5, 3:2, 2:3, 16:10, 10:16, 16:9, 9:16, 2:1, 1:2, 1.618:1, 1:1.618, 21:9, 9:21.
-- `1:1` — a square, the default.
-- `4:3` — an ordinary photo.
-- `3:4` — the same, standing.
-- `5:4` — almost a square.
-- `4:5` — the same, standing.
-- `3:2` — a photo from a camera.
-- `2:3` — the same, standing.
-- `16:10` — a wide screen.
-- `10:16` — the same, standing.
-- `16:9` — a video.
-- `9:16` — a video shot with a phone.
-- `2:1` — a wide banner.
-- `1:2` — the same, standing.
-- `1.618:1` — the golden ratio.
-- `1:1.618` — the same, standing.
-- `21:9` — a film.
-- `9:21` — the same, standing.
+Allowed values of Figma Ratio: 1-1, 4-3, 3-4, 5-4, 4-5, 3-2, 2-3, 16-10, 10-16, 16-9, 9-16, 2-1, 1-2, 1.618-1, 1-1.618, 21-9, 9-21.
+- `1-1` — a square, the default.
+- `4-3` — an ordinary photo.
+- `3-4` — the same, standing.
+- `5-4` — almost a square.
+- `4-5` — the same, standing.
+- `3-2` — a photo from a camera.
+- `2-3` — the same, standing.
+- `16-10` — a wide screen.
+- `10-16` — the same, standing.
+- `16-9` — a video.
+- `9-16` — a video shot with a phone.
+- `2-1` — a wide banner.
+- `1-2` — the same, standing.
+- `1.618-1` — the golden ratio.
+- `1-1.618` — the same, standing.
+- `21-9` — a film.
+- `9-21` — the same, standing.
 
 Do NOT use: `source`, `width`, `height`, `aspectRatio` — they don't exist.
 

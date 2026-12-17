@@ -67,7 +67,7 @@ Import from `@vacuumlabs/mobile-ui`. A component that is not on this page does n
 | **List** | Text with bullets or numbers. | bullets, bullet points, numbered list, ordered list | [spec](../src/components/list/README.md) | [26:281](https://www.figma.com/design/9mpQpAPVTVY6FsxGdLL8Yu/Mobile-App-Library?node-id=26-281) |
 | **ScrollArea** | A bordered frame with its own scrolling. | scroll view, horizontal scroll, overflow | [spec](../src/components/scroll-area/README.md) | [18597:81811](https://www.figma.com/design/9mpQpAPVTVY6FsxGdLL8Yu/Mobile-App-Library?node-id=18597-81811) |
 | **Table** | Rows and columns of data people compare. | data table, grid, columns, invoice rows | [spec](../src/components/table/README.md) | [325:388](https://www.figma.com/design/9mpQpAPVTVY6FsxGdLL8Yu/Mobile-App-Library?node-id=325-388) |
-| **Text** | All text in the app, in the right Geist file for each weight. | heading, title, paragraph, label, typography, caption | [spec](../src/components/text/README.md) | none |
+| **Text** | All text in the app, in the right Geist file for each weight. | heading, title, paragraph, label, typography, caption | [spec](../src/components/text/README.md) | [26:239](https://www.figma.com/design/9mpQpAPVTVY6FsxGdLL8Yu/Mobile-App-Library?node-id=26-239) |
 
 ## Feedback
 

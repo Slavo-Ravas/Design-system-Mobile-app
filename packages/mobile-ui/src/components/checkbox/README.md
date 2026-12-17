@@ -35,7 +35,7 @@ Variants: none.
 | `description` | `string` | none | Show Description + Description | |
 | `box` | `boolean` | none | Box | Puts the whole row in a bordered box that is highlighted when on. |
 | `controlPosition` | `'left' \| 'right'` | none | Checkbox | Side of the control. |
-| `disabled` | `boolean` | none | State=Disabled | |
+| `disabled` | `boolean` | none | State=disabled | |
 | `accessibilityLabel` | `string` | none | none | Required without `label` |
 | `className` | `string` | none | none | Position in the layout only |
 
@@ -45,22 +45,22 @@ Allowed values of controlPosition: left, right.
 - `left` — before the label. The usual place.
 - `right` — after the label, in lists where the texts should line up.
 
-Allowed values of Figma Checked: No, Yes.
-- `No` — no prop.
-- `Yes` — the `checked` prop.
+Allowed values of Figma Checked: false, true.
+- `false` — no prop.
+- `true` — the `checked` prop.
 
-Allowed values of Figma State: Default, Disabled, Pressed.
-- `Default` — no prop.
-- `Disabled` — the `disabled` prop.
-- `Pressed` — no prop, the code handles it.
+Allowed values of Figma State: default, disabled, pressed.
+- `default` — no prop.
+- `disabled` — the `disabled` prop.
+- `pressed` — no prop, the code handles it.
 
-Allowed values of Figma Checkbox: Left, Right.
-- `Left` — `controlPosition="left"`.
-- `Right` — `controlPosition="right"`.
+Allowed values of Figma Checkbox: left, right.
+- `left` — `controlPosition="left"`.
+- `right` — `controlPosition="right"`.
 
-Allowed values of Figma Box: False, True.
-- `False` — no prop.
-- `True` — the `box` prop.
+Allowed values of Figma Box: false, true.
+- `false` — no prop.
+- `true` — the `box` prop.
 
 Do NOT use: `value`, `onChange`, `indeterminate`, `error`, `defaultChecked` — they don't exist.
 
