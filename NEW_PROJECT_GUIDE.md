@@ -13,9 +13,9 @@ Start a project ─▶ Restyle in Figma ─▶ Bring it into code ─▶ Templat
 | [1. Start a project](#1-start-a-project) | *"Set up a new project"* + Figma link + repo URL | `new-project` |
 | [2. Restyle in Figma](#2-restyle-in-figma) | *"Check my Figma changes"* | `check-figma` |
 | [3. Bring changes into code](#3-bring-changes-into-code) | *"Sync from Figma"*, then *"Review the sync"* | `sync-from-figma`, `review-sync` |
-| [4. Templates and design rules](#4-screen-templates-and-design-rules) | *"Build these template screens"*, then *"Define the project's design rules"* | `figma-to-screen`, `design-rules` |
+| [4. Templates and design rules](#4-screen-templates-and-design-rules) | *"Build these template screens"*, then *"Define the project's design rules"* | `figma-to-prototype`, `design-rules` |
 | [5. Assignment to prototype](#5-from-an-assignment-to-a-prototype) | *"New assignment"* + Jira link or brief | `ui-design-flow` |
-| [6. Prototype to Figma](#6-prototype-back-to-figma) | *"Draw these screens in Figma"* | `screen-to-figma` |
+| [6. Prototype to Figma](#6-prototype-back-to-figma) | *"Draw these screens in Figma"* | `prototype-to-figma` |
 | [7. Updates from the base](#7-updates-from-the-base-template) | *"Pull base updates"* | `pull-base-updates` |
 
 ## Before you start (once per computer)

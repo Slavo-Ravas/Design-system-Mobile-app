@@ -73,7 +73,7 @@ const ALLOWED = [
   'Bash(node packages/mobile-ui/scripts/design-rules.mjs*)', 'Bash(ls *)', 'Bash(cat *)', 'Bash(mkdir *)',
 ].join(',');
 
-const NO_DOCS = ['packages/mobile-ui/docs/components.md', 'docs/design-rules', 'docs/screen-recipes.md', 'docs/figma-guidelines', '.claude/skills'];
+const NO_DOCS = ['packages/mobile-ui/docs/components.md', 'docs/design-rules', 'DESIGN_SYSTEM.md', 'docs/templates.md', 'docs/figma-guidelines', '.claude/skills'];
 
 function setUp(dir, v) {
   git(ROOT, 'worktree', 'add', '--detach', dir, 'HEAD');
