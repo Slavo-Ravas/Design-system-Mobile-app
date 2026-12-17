@@ -187,6 +187,25 @@ When a request asks for something else, follow the request and name the rule it 
 - **Set by:** template
 - **Source:** `(tabs)/index.tsx`, `(tabs)/expenses.tsx`
 
+## K · Choosing components
+
+### K-01 Status badges
+- **Rule:** The status of a record is a `Badge` with a word, by meaning: done or approved `success`; waiting for someone `pending`; in progress `info`; draft, inactive or cancelled `outline`; error, rejected or overdue `error`.
+- **Set by:** designer
+- **Source:** decision 2026-12-17; `features/expenses/expense-row.tsx`
+- **Code:** `apps/mobile/src/features/expenses/expense-row.tsx`
+
+### K-02 Actions on a record
+- **Rule:** Tapping a row opens the detail; actions on the record are there. The main one is the footer button (L-05). With more than one secondary action, a "…" icon button in the `TopBar` opens a `BottomSheet` listing them, the destructive one last. No swipe or long-press actions.
+- **Set by:** designer
+- **Source:** decision 2026-12-17; `expense/[id].tsx`
+- **Code:** `apps/mobile/src/app/expense/[id].tsx`
+
+### K-03 Lists of records
+- **Rule:** Records are rows (`Item`) divided by `Divider`, edge to edge, loading more while scrolling. A short overview on another screen shows at most 3 rows in an `ItemGroup` with a `link` Button "See all". No `Table` or `Pagination` for records.
+- **Set by:** template
+- **Source:** `(tabs)/expenses.tsx`, `(tabs)/index.tsx`
+
 ## B · Behaviour
 
 ### B-01 Loading
@@ -228,3 +247,77 @@ When a request asks for something else, follow the request and name the rule it 
 - **Rule:** Use real-looking names, amounts and dates; no "Lorem ipsum" or "Item 1". Show at least one long name and one empty optional value. English unless the request says otherwise.
 - **Set by:** designer
 - **Source:** decision 2026-12-17 (phase 4)
+
+## F · Formatting
+
+### F-01 Language and currency
+- **Rule:** Every amount, number, percentage and date is formatted with `Intl` in the project's language and currency, never by hand. Default: English (`en`) and EUR ("€1,234.56", "87%"). Keep the formatters in the feature's `format.ts`.
+- **Set by:** designer
+- **Source:** decision 2026-12-17; `features/expenses/format.ts`
+- **Code:** `apps/mobile/src/features/expenses/format.ts`
+
+### F-02 Dates
+- **Rule:** An exact date is "Oct 28, 2026" (English default); a month in a chart is "Oct". Relative time only as an addition where time to or since matters: "3 days overdue · Oct 28, 2026".
+- **Set by:** designer
+- **Source:** `features/expenses/format.ts`; decision 2026-12-17
+
+### F-03 Amounts in rows
+- **Rule:** In a row the amount sits on the right, above the status `Badge`; on a detail the main amount is the big value (T-02).
+- **Set by:** template
+- **Source:** `features/expenses/expense-row.tsx`, `expense/[id].tsx`
+
+### F-04 Missing values
+- **Rule:** An empty optional value shows "—" in `text-muted-foreground`; the row stays, so every record has the same layout.
+- **Set by:** designer
+- **Source:** decision 2026-12-17
+
+## W · Copy
+
+### W-01 Tone
+- **Rule:** English unless the project says otherwise. Direct and friendly: "you", short sentences, no jargon, no exclamation marks. Sentence case (T-04).
+- **Set by:** designer
+- **Source:** all screens of the sample app; decision 2026-12-17
+
+### W-02 Errors
+- **Rule:** Say what happened and what to do: "Expenses did not load. Check your connection and try again." A field error says what to enter: "Enter an amount, for example 12.50."
+- **Set by:** template
+- **Source:** `lib/screen.tsx`, `expense/new.tsx`, `sign-in.tsx`
+
+### W-03 Empty states
+- **Rule:** A title that says what is missing ("No expenses yet", "Nothing found"), one sentence on what to do, and the action (B-02).
+- **Set by:** template
+- **Source:** `(tabs)/index.tsx`, `(tabs)/expenses.tsx`
+
+### W-04 Confirmations
+- **Rule:** A success toast names what happened in a few words ("Expense sent for approval"). A failed action says what did not happen and what to do ("Not sent" · "Your text stays here. Check your connection and try again.").
+- **Set by:** template
+- **Source:** `expense/new.tsx`, `expense/[id].tsx`
+
+### W-05 One name per thing
+- **Rule:** The same thing has the same name on every screen. An assignment keeps a glossary of its terms in its `README.md` (ui-design-flow); ask when a term is unclear.
+- **Set by:** designer
+- **Source:** decision 2026-12-17
+
+## A · Accessibility
+
+### A-01 Screen readers
+- **Rule:** Everything VoiceOver and TalkBack reach has a role, a name and its state. Icon-only buttons have a label (D-03), charts an `accessibilityLabel` that says what they show, decorative images none.
+- **Set by:** designer
+- **Source:** `CLAUDE.md` → Rules for components; `(tabs)/index.tsx`
+
+### A-02 Contrast and motion
+- **Rule:** Text keeps 4.5:1 against its background, except the accepted white text on `success`, `warning` and `info` (C-03). Animations respect reduced motion.
+- **Set by:** designer
+- **Source:** `CLAUDE.md` → Known and accepted, Rules for components
+
+## G · Charts
+
+### G-01 Chart types
+- **Rule:** As the chart spec says: comparing things or a few periods `BarChart`; change over many periods `LineChart`; parts of a whole, at most five, `PieChart variant="donut"`; one value out of a maximum `RadialChart`; how much of a task is done `Progress`. One or two numbers are `Text`, not a chart. Every chart sits in a `ChartCard`.
+- **Set by:** template
+- **Source:** `packages/mobile-ui/src/components/chart/README.md`, `(tabs)/index.tsx`
+
+### G-02 Chart details
+- **Rule:** The `ChartCard` description says the period and what is counted ("Last five months, without rejected expenses"); the series label gives the unit ("Amount in €"). One series has no legend, two or more have one. Show the values on the bars when there are few of them.
+- **Set by:** template
+- **Source:** `(tabs)/index.tsx`

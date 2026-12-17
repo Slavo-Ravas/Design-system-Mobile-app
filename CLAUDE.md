@@ -163,6 +163,10 @@ Only after an explicit yes from the owner, and inside `packages/mobile-ui`:
 3. A renamed variant or property: change the Code Connect template and the spec in the same step, then run `node scripts/figma-components.mjs script`, run the printed code with `use_figma` (it only reads), save the result outside the repository and run `node scripts/figma-components.mjs save <file>`.
 4. Read back what was written and compare it, then log it in `docs/figma-changes.md` with before and after.
 
+Publishing Code Connect after a `*.figma.ts` changed: only the owner does it. When they ask, start
+`bash packages/mobile-ui/scripts/figma-publish.sh` in the Terminal panel. It asks for their Figma token in a macOS
+window (never in the terminal or the chat), runs a dry run, asks to confirm and publishes. You never see the token.
+
 ## Adding a component
 1. Read it in Figma: variants, properties, tokens, light and dark.
 2. Start from the `uniwind` version in React Native Reusables if one exists, then restyle it.

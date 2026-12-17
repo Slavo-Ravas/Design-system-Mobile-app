@@ -52,6 +52,7 @@ Commit locally. Tell the designer what was built, the props, screenshots in ligh
 what is in `FIGMA-FIXES.md`. If one platform could not be checked, say so; never claim it was.
 
 Only with the owner's yes: write the description into Figma (`node scripts/figma-docs.mjs script`, save a version
-first, log it in `docs/figma-changes.md`). Only a person pushes, publishes Code Connect and the library.
+first, log it in `docs/figma-changes.md`). Only a person pushes and publishes the library. Code Connect is published by the owner with
+`packages/mobile-ui/scripts/figma-publish.sh` (see `CLAUDE.md` → Writing to Figma).
 
 End with one line **Next step: …**.

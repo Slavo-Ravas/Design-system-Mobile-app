@@ -20,7 +20,7 @@ Used by figma-to-screen, ui-design-flow and on request.
 2. A screen in the app: open it on the simulator, screenshot it, read its code. A Figma frame: `get_screenshot`,
    `get_design_context`, `get_metadata`.
 3. Go group by group: Principles (P), Layout (L), Spacing (S), Typography (T), Colour and shape (C), Touch and sizes
-   (D), Behaviour (B). For each rule that applies say: followed, broken (what and where), or not visible (states that
+   (D), Choosing components (K), Behaviour (B), Formatting (F), Copy (W), Accessibility (A), Charts (G). For each rule that applies say: followed, broken (what and where), or not visible (states that
    are not drawn, behaviour). Measure, don't guess from one screenshot.
 4. Report breaks first, each with its rule ID and how to fix it. A break the designer wants to keep is listed as an
    exception with the ID and reason (in the task's notes or the PR).
