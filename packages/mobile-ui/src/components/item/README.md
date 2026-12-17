@@ -4,7 +4,7 @@ import: "import { Item, ItemMedia, ItemGroup, ActionItem, ActionItemGroup } from
 group: Content
 figma-node: "18672:198607"
 aliases: list item, row, cell, settings row, menu item
-spec-version: 2
+spec-version: 3
 ---
 
 # Item
@@ -43,13 +43,19 @@ Sizes: default, small.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of variant: default, outline, muted.
-- `default` — no border, for rows in an `ItemGroup`.
-- `outline` — with a border, for a row that stands alone.
-- `muted` — on a light gray background.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `default` | No border, for rows in an `ItemGroup`. | `default` |
+| `outline` | With a border, for a row that stands alone. | `outline` |
+| `muted` | On a light gray background. | `muted` |
 
 Allowed values of size: default, small.
-- `default` — 16 points of space around.
-- `small` — 12 points above and below.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `default` | 16 points of space around. | `default` |
+| `small` | 12 points above and below. | `small` |
 
 Do NOT use: `children`, `subtitle`, `left`, `right`, `leftIcon`, `"medium"` — they don't exist.
 
@@ -62,11 +68,14 @@ Do NOT use: `children`, `subtitle`, `left`, `right`, `leftIcon`, `"medium"` — 
 | `image` | `ImageSourcePropType` | none | Variant=image | 40 points large |
 
 Allowed values of Figma Variant: icon, image, icon-simple, avatargroup, avatar.
-- `icon` — `icon`.
-- `image` — `image`.
-- `icon-simple` — `icon` with `boxed={false}`.
-- `avatargroup` — `AvatarGroup` right in `media`, without `ItemMedia`.
-- `avatar` — `Avatar` right in `media`, without `ItemMedia`.
+
+| Figma value | In code |
+|---|---|
+| `icon` | `icon`. |
+| `image` | `image`. |
+| `icon-simple` | `icon` with `boxed={false}`. |
+| `avatargroup` | `AvatarGroup` right in `media`, without `ItemMedia`. |
+| `avatar` | `Avatar` right in `media`, without `ItemMedia`. |
 
 `ItemGroup`
 
@@ -87,9 +96,12 @@ Allowed values of Figma Variant: icon, image, icon-simple, avatargroup, avatar.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of Figma State: enabled, pressed, disabled.
-- `enabled` — no prop.
-- `pressed` — no prop, the code handles it.
-- `disabled` — the `disabled` prop.
+
+| Figma value | In code |
+|---|---|
+| `enabled` | No prop. |
+| `pressed` | No prop, the code handles it. |
+| `disabled` | The `disabled` prop. |
 
 `ActionItemGroup`
 
@@ -99,8 +111,8 @@ Allowed values of Figma State: enabled, pressed, disabled.
 | `className` | `string` | none | none | Position in the layout only |
 
 ## Invalid combinations
-- `onPress` with a button or switch in `actions` — MUST NOT be used together: a button inside a button cannot be reached with a screen reader.
-- `ItemGroup` with `variant="outline"` — MUST NOT be used together: the borders and the lines would double.
+- `onPress` with a button or switch in `actions` — MUST NOT be used together: a button inside a button cannot be reached with a screen reader. Checked by: manual (review by hand).
+- `ItemGroup` with `variant="outline"` — MUST NOT be used together: the borders and the lines would double. Checked by: manual (review by hand).
 
 ## Behavior
 - With `onPress` the whole row is one button, without it only text.
@@ -111,8 +123,8 @@ Allowed values of Figma State: enabled, pressed, disabled.
 - `Item` is at least 48 high. `ActionItem` is 44 high with a touch area of 48. `ActionItemGroup` sets the space between them.
 
 ## Accessibility
-- MUST be one button with `onPress`, and only text without it. Checked by: test `item.test.tsx`.
-- MUST put information from `actions`, such as a Badge, in words too. Checked by: review (by hand).
+- MUST be one button with `onPress`, and only text without it. Checked by: automated (test `item.test.tsx`, in `npm run check`).
+- MUST put information from `actions`, such as a Badge, in words too. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 | Key or input | What it does |
@@ -121,6 +133,21 @@ Allowed values of Figma State: enabled, pressed, disabled.
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
 
 `Item` without `onPress`, `ItemMedia` and `ItemGroup` take no input. The rows are for `Item` with `onPress` and for `ActionItem`.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.muted` | `bg-muted` | Quiet areas that are not the action: track of Tabs and Slider, background of images, avatars and icons, table footer, active tab in Bottom Navigation. |
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.accent` | `bg-accent` | Pressed or picked state of rows, chips, toggles and days, and the Skeleton. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `color.focus-ring` | `ring-focus-ring` | Ring around the control that has keyboard focus. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `radius.sm` | `rounded-sm` | Small parts inside something larger: icon tile of an Item, option rows, Inline Code. |
+| `radius.md` | `rounded-md` | Default controls: buttons, fields, toggles, toasts, images, Skeleton. |
+| `size.control` | `min-h-control` | Smallest visible height of fields, selects and medium text buttons. |
 
 ## Content
 - Title: what it is. Description: one line with what people compare, such as a date or a size.
@@ -141,9 +168,9 @@ Allowed values of Figma State: enabled, pressed, disabled.
 ```
 
 ## Agent rules
-- MUST use FlashList in the app for long lists, with `Item` as the row. Checked by: review (by hand).
-- MUST give an `Item` either `onPress` or `actions` that can be pressed. Checked by: review (by hand).
-- SHOULD prefer `ActionItem` when every row only opens another screen. Checked by: review (by hand).
+- MUST use FlashList in the app for long lists, with `Item` as the row. Checked by: manual (review by hand).
+- MUST give an `Item` either `onPress` or `actions` that can be pressed. Checked by: manual (review by hand).
+- SHOULD prefer `ActionItem` when every row only opens another screen. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

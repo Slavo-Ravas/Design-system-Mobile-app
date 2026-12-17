@@ -4,7 +4,7 @@ import: "import { Switch, SwitchGroup } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "60:450"
 aliases: toggle, on off, setting, preference
-spec-version: 2
+spec-version: 3
 ---
 
 # Switch
@@ -43,20 +43,32 @@ Variants: none.
 It also takes `testID`, `onFocus`, `onBlur` and `accessibilityHint`.
 
 Allowed values of controlPosition: left, right.
-- `left` — before the label.
-- `right` — after the label, as in the settings of the phone.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `left` | Before the label. | `left` |
+| `right` | After the label, as in the settings of the phone. | `right` |
 
 Allowed values of Figma Active: false, true.
-- `false` — no prop.
-- `true` — the `checked` prop.
+
+| Figma value | In code |
+|---|---|
+| `false` | No prop. |
+| `true` | The `checked` prop. |
 
 Allowed values of Figma Type: default, box.
-- `default` — no prop.
-- `box` — the `box` prop.
+
+| Figma value | In code |
+|---|---|
+| `default` | No prop. |
+| `box` | The `box` prop. |
 
 Allowed values of Figma Toggle: left, right.
-- `left` — `controlPosition="left"`.
-- `right` — `controlPosition="right"`.
+
+| Figma value | In code |
+|---|---|
+| `left` | `controlPosition="left"`. |
+| `right` | `controlPosition="right"`. |
 
 Do NOT use: `value`, `onValueChange`, `size`, `loading` — they don't exist.
 
@@ -69,8 +81,8 @@ Do NOT use: `value`, `onValueChange`, `size`, `loading` — they don't exist.
 | `className` | `string` | none | none | Position in the layout only |
 
 ## Invalid combinations
-- A switch with a Save button — MUST NOT be used together: a switch applies at once. Use `Checkbox`.
-- `description` without `label` — MUST NOT be used together: the description would not be shown.
+- A switch with a Save button — MUST NOT be used together: a switch applies at once. Use `Checkbox`. Checked by: manual (review by hand).
+- `description` without `label` — MUST NOT be used together: the description would not be shown. Checked by: manual (review by hand).
 
 ## Behavior
 - It does not keep its state. The screen passes `checked` and changes it in `onCheckedChange`.
@@ -81,8 +93,8 @@ Do NOT use: `value`, `onValueChange`, `size`, `loading` — they don't exist.
 - The whole row can be pressed, not only the track. `SwitchGroup` sets the space between rows.
 
 ## Accessibility
-- MUST have a `label` or an `accessibilityLabel`. Checked by: TypeScript.
-- MUST name a group with `accessibilityLabel`. Checked by: TypeScript.
+- MUST have a `label` or an `accessibilityLabel`. Checked by: automated (TypeScript, in `npm run check`).
+- MUST name a group with `accessibilityLabel`. Checked by: automated (TypeScript, in `npm run check`).
 - Screen readers read the label, "switch" and whether it is on. The description is read as a hint.
 
 ## Keyboard and system input
@@ -90,6 +102,17 @@ Do NOT use: `value`, `onValueChange`, `size`, `loading` — they don't exist.
 |---|---|
 | Double tap (VoiceOver, TalkBack) | Turns it on or off (`onCheckedChange`). |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and turns it on or off. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.background` | `bg-background` | Canvas of a screen and of the bars, sheets and tables that sit on it. |
+| `color.primary` | `bg-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
+| `color.switch-track` | `bg-switch-track` | Track of a Switch that is off. |
+| `radius.lg` | `rounded-lg` | Boxes: Tabs, boxed Radio and Switch rows, Calendar, Chart Card, Code block. |
+| `shadow.lg` | `shadow-lg` | Things that float: Floating Button, chart tooltip, Switch thumb. |
 
 ## Content
 - Name the thing, not the action: "Notifications", not "Turn on notifications".
@@ -109,8 +132,8 @@ Do NOT use: `value`, `onValueChange`, `size`, `loading` — they don't exist.
 ```
 
 ## Agent rules
-- MUST apply the change at once, without a Save button. Checked by: review (by hand).
-- SHOULD use `controlPosition="right"` in a list of settings. Checked by: review (by hand).
+- MUST apply the change at once, without a Save button. Checked by: manual (review by hand).
+- SHOULD use `controlPosition="right"` in a list of settings. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

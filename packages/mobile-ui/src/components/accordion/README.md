@@ -4,7 +4,7 @@ import: "import { Accordion } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "22:1330"
 aliases: FAQ, collapsible, expandable, show more, details
-spec-version: 2
+spec-version: 3
 ---
 
 # Accordion
@@ -40,7 +40,7 @@ One item: `{ value, label, content }`. `content` is a text or any component.
 Do NOT use: `children`, `type`, `collapsible`, `value`, `title` — they don't exist.
 
 ## Invalid combinations
-- More values in `defaultOpen` without `multiple` — MUST NOT be used together: they would close with the first press.
+- More values in `defaultOpen` without `multiple` — MUST NOT be used together: they would close with the first press. Checked by: manual (review by hand).
 
 ## Behavior
 - One item is open at a time. With `multiple` any number can be.
@@ -52,13 +52,24 @@ Do NOT use: `children`, `type`, `collapsible`, `value`, `title` — they don't e
 
 ## Accessibility
 - Screen readers read the label, "button" and whether it is open. Closed content is skipped.
-- MUST NOT hide an error or a required field in a closed item. Checked by: review (by hand).
+- MUST NOT hide an error or a required field in a closed item. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 | Key or input | What it does |
 |---|---|
 | Double tap (VoiceOver, TalkBack) | Opens or closes the section of that header. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `color.focus-ring` | `ring-focus-ring` | Ring around the control that has keyboard focus. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `radius.md` | `rounded-md` | Default controls: buttons, fields, toggles, toasts, images, Skeleton. |
 
 ## Content
 - The label is a question or a clear topic, so people know what opens.
@@ -80,8 +91,8 @@ Do NOT use: `children`, `type`, `collapsible`, `value`, `title` — they don't e
 ```
 
 ## Agent rules
-- MUST NOT be put inside another `Accordion`. Checked by: review (by hand).
-- SHOULD have at least two items. Checked by: review (by hand).
+- MUST NOT be put inside another `Accordion`. Checked by: manual (review by hand).
+- SHOULD have at least two items. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

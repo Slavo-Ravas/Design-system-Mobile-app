@@ -4,7 +4,7 @@ import: "import { Carousel, CarouselItem } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "241:1368"
 aliases: gallery, slider, swipe, photos, slideshow
-spec-version: 2
+spec-version: 3
 ---
 
 # Carousel
@@ -40,18 +40,27 @@ Variants: none.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of itemsPerView: 1, 2, 3.
-- `1` — one slide. The usual choice.
-- `2` — two slides.
-- `3` — three small slides.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `1` | One slide. The usual choice. | `sm` |
+| `2` | Two slides. | `md` |
+| `3` | Three small slides. | `lg` |
 
 Allowed values of orientation: horizontal, vertical.
-- `horizontal` — swiped to the sides.
-- `vertical` — swiped up and down, needs `height`.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `horizontal` | Swiped to the sides. | `horizontal` |
+| `vertical` | Swiped up and down, needs `height`. | `vertical` |
 
 Allowed values of Figma Breakpoint: lg, md, sm.
-- `lg` — `itemsPerView={3}`.
-- `md` — `itemsPerView={2}`.
-- `sm` — `itemsPerView={1}`.
+
+| Figma value | In code |
+|---|---|
+| `lg` | `itemsPerView={3}`. |
+| `md` | `itemsPerView={2}`. |
+| `sm` | `itemsPerView={1}`. |
 
 Do NOT use: `autoPlay`, `loop`, `data`, `renderItem`, `interval` — they don't exist.
 
@@ -63,8 +72,8 @@ Do NOT use: `autoPlay`, `loop`, `data`, `renderItem`, `interval` — they don't 
 | `className` | `string` | none | none | Position in the layout only |
 
 ## Invalid combinations
-- `orientation="vertical"` on a screen that scrolls — MUST NOT be used together: the finger would not know what to move.
-- `showButtons={false}` with an empty position — MUST NOT be used together: nothing would say there is more.
+- `orientation="vertical"` on a screen that scrolls — MUST NOT be used together: the finger would not know what to move. Checked by: manual (review by hand).
+- `showButtons={false}` with an empty position — MUST NOT be used together: nothing would say there is more. Checked by: manual (review by hand).
 
 ## Behavior
 - A swipe moves by one slide and stops on it.
@@ -76,8 +85,8 @@ Do NOT use: `autoPlay`, `loop`, `data`, `renderItem`, `interval` — they don't 
 - The arrows have a touch area of 48.
 
 ## Accessibility
-- MUST keep the arrows, or offer another way to move, because swiping does not work with a screen reader on. Checked by: review (by hand).
-- MUST translate `formatPosition`, `previousLabel` and `nextLabel`. Checked by: review (by hand).
+- MUST keep the arrows, or offer another way to move, because swiping does not work with a screen reader on. Checked by: manual (review by hand).
+- MUST translate `formatPosition`, `previousLabel` and `nextLabel`. Checked by: manual (review by hand).
 - The new position is announced.
 
 ## Keyboard and system input
@@ -86,6 +95,17 @@ Do NOT use: `autoPlay`, `loop`, `data`, `renderItem`, `interval` — they don't 
 | Swipe sideways | Moves to the previous or next slide. |
 | Double tap (VoiceOver, TalkBack) | On Previous or Next (`previousLabel`, `nextLabel`): moves one slide; the position between them updates. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.card` | `bg-card` | Surface of a Card and of Carousel slides. |
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `radius.xl` | `rounded-xl` | Cards and Carousel slides. |
 
 ## Content
 - Every slide makes sense alone.
@@ -107,8 +127,8 @@ Do NOT use: `autoPlay`, `loop`, `data`, `renderItem`, `interval` — they don't 
 ```
 
 ## Agent rules
-- MUST NOT hide anything people need in a later slide. Checked by: review (by hand).
-- SHOULD have at most about ten slides. Checked by: review (by hand).
+- MUST NOT hide anything people need in a later slide. Checked by: manual (review by hand).
+- SHOULD have at most about ten slides. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

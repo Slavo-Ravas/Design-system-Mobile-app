@@ -4,7 +4,7 @@ import: "import { ScrollArea } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "18597:81811"
 aliases: scroll view, horizontal scroll, overflow
-spec-version: 2
+spec-version: 3
 ---
 
 # ScrollArea
@@ -36,13 +36,16 @@ Variants: none.
 | `className` | `string` | none | none | Size of the frame, such as `h-72` |
 
 Allowed values of orientation: vertical, horizontal.
-- `vertical` — needs a height in `className`.
-- `horizontal` — as high as its content.
+
+| Value | Meaning |
+|---|---|
+| `vertical` | Needs a height in `className`. |
+| `horizontal` | As high as its content. |
 
 Do NOT use: `direction`, `horizontal`, `type`, `showsScrollbar` — they don't exist.
 
 ## Invalid combinations
-- `orientation="vertical"` on a screen that scrolls — MUST NOT be used together: it is hard to move the right one with a finger.
+- `orientation="vertical"` on a screen that scrolls — MUST NOT be used together: it is hard to move the right one with a finger. Checked by: manual (review by hand).
 
 ## Behavior
 - The scroll bar shows for a moment, so people see there is more. On Android it stays.
@@ -52,10 +55,19 @@ Do NOT use: `direction`, `horizontal`, `type`, `showsScrollbar` — they don't e
 - Leave enough space beside it, so people can still scroll the screen.
 
 ## Accessibility
-- MUST NOT be the only sign that there is more content. Let the last item be cut in half. Checked by: review (by hand).
+- MUST NOT be the only sign that there is more content. Let the last item be cut in half. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 Takes no keyboard input: it is not focusable and has no action. It scrolls with a swipe; VoiceOver and TalkBack scroll with three fingers or by moving to the next element.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.background` | `bg-background` | Canvas of a screen and of the bars, sheets and tables that sit on it. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `radius.md` | `rounded-md` | Default controls: buttons, fields, toggles, toasts, images, Skeleton. |
 
 ## Content
 - Short things of the same kind.
@@ -74,8 +86,8 @@ Takes no keyboard input: it is not focusable and has no action. It scrolls with 
 ```
 
 ## Agent rules
-- MUST NOT be the main scrolling of a screen. Checked by: review (by hand).
-- SHOULD be horizontal. Checked by: review (by hand).
+- MUST NOT be the main scrolling of a screen. Checked by: manual (review by hand).
+- SHOULD be horizontal. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

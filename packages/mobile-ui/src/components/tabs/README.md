@@ -4,7 +4,7 @@ import: "import { Tabs } from '@vacuumlabs/mobile-ui'"
 group: Navigation
 figma-node: "21033:11758"
 aliases: segmented control, sections of a screen, views
-spec-version: 2
+spec-version: 3
 ---
 
 # Tabs
@@ -39,17 +39,23 @@ Variants: default, underlined.
 One item: `{ value, label, icon?, badge?, disabled? }`. `badge` is a number.
 
 Allowed values of variant: default, underlined.
-- `default` — joined in a gray box that shares the width. For two to four short labels.
-- `underlined` — a line under the current tab. Scrolls sideways when the labels do not fit.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `default` | Joined in a gray box that shares the width. For two to four short labels. | `default` |
+| `underlined` | A line under the current tab. Scrolls sideways when the labels do not fit. | `underlined` |
 
 Allowed values of Figma Style: default, underlined.
-- `default` — `variant="default"`.
-- `underlined` — `variant="underlined"`.
+
+| Figma value | In code |
+|---|---|
+| `default` | `variant="default"`. |
+| `underlined` | `variant="underlined"`. |
 
 Do NOT use: `children`, `defaultValue`, `content`, `"pills"` — they don't exist.
 
 ## Invalid combinations
-- `variant="default"` with more than four items — MUST NOT be used together: the labels get cut. Use `underlined`.
+- `variant="default"` with more than four items — MUST NOT be used together: the labels get cut. Use `underlined`. Checked by: manual (review by hand).
 
 ## Behavior
 - It draws only the row. The screen shows the content for the current `value`.
@@ -61,13 +67,27 @@ Do NOT use: `children`, `defaultValue`, `content`, `"pills"` — they don't exis
 
 ## Accessibility
 - Screen readers read the label with the number, "tab" and whether it is selected.
-- SHOULD tell the same in the label when the meaning of an `icon` is not obvious. Checked by: review (by hand).
+- SHOULD tell the same in the label when the meaning of an `icon` is not obvious. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 | Key or input | What it does |
 |---|---|
 | Double tap (VoiceOver, TalkBack) | Shows the part of that tab (`onValueChange`). |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens that tab. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.primary` | `border-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
+| `color.muted` | `bg-muted` | Quiet areas that are not the action: track of Tabs and Slider, background of images, avatars and icons, table footer, active tab in Bottom Navigation. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `color.field` | `bg-field` | Background inside form controls and the outline Button. |
+| `color.focus-ring` | `ring-focus-ring` | Ring around the control that has keyboard focus. |
+| `radius.md` | `rounded-md` | Default controls: buttons, fields, toggles, toasts, images, Skeleton. |
+| `radius.lg` | `rounded-lg` | Boxes: Tabs, boxed Radio and Switch rows, Calendar, Chart Card, Code block. |
+| `shadow.sm` | `shadow-sm` | Slightly raised surfaces: Card, Calendar, active tab, Slider thumb. |
 
 ## Content
 - One or two words, all of the same kind.
@@ -84,8 +104,8 @@ Do NOT use: `children`, `defaultValue`, `content`, `"pills"` — they don't exis
 ```
 
 ## Agent rules
-- MUST keep the scroll position and typed text of a part when people come back to it. Checked by: review (by hand).
-- SHOULD NOT have tabs inside tabs. Checked by: review (by hand).
+- MUST keep the scroll position and typed text of a part when people come back to it. Checked by: manual (review by hand).
+- SHOULD NOT have tabs inside tabs. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

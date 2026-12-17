@@ -3,8 +3,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import ts from 'typescript';
 
+import lintPlugin from '../eslint/index.js';
+
 import { indexIsCurrent } from './build-components-index.mjs';
-import { componentsJsonIsCurrent } from './build-components-json.mjs';
+import { componentsJsonIsCurrent, tokensSection } from './build-components-json.mjs';
 import { buildDescriptions, descriptionsAreCurrent } from './figma-docs.mjs';
 import { checkRules, unknownRuleIds } from './design-rules.mjs';
 import { fingerprintProblems } from './figma-fingerprints.mjs';
@@ -14,11 +16,13 @@ import { notInSystem, partsOf, PKG, readProps, readSpecs } from './specs.mjs';
 
 const SECTIONS = [
   'Purpose', 'When to use', 'When NOT to use', 'Anatomy', 'Variants & props', 'Invalid combinations', 'Behavior',
-  'Touch', 'Accessibility', 'Keyboard and system input', 'Content', 'Examples', 'Agent rules', 'Related',
+  'Touch', 'Accessibility', 'Keyboard and system input', 'Tokens used', 'Content', 'Examples', 'Agent rules', 'Related',
 ];
 const FIELDS = ['name', 'import', 'group', 'figma-node', 'aliases', 'spec-version'];
-const CHECKERS = /TypeScript|test `[\w.-]+`|lint|check-specs\.mjs|a11y-check\.mjs|review \(by hand\)/;
+// The words of DSDS `checkedBy`, then what runs: "automated (TypeScript …)", "assisted (…)" or "manual (review by hand)".
+const CHECKERS = /^(automated|assisted|manual) \(.+\)$/;
 const INTRO = '> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist:';
+const LINT_RULES = new Set(Object.keys(lintPlugin.rules));
 const KEYBOARD_TABLE = '| Key or input | What it does |\n|---|---|\n|';
 
 // ---------- The code ----------
@@ -104,7 +108,7 @@ for (const spec of specs) {
       if (values.length && !same(values, lists.get(prop)?.values ?? [])) say(`"Allowed values of ${prop}" must describe ${values.join(', ')}`);
     }
     for (const [prop, { inline, values }] of lists) {
-      if (inline.join() !== values.join()) say(`"Allowed values of ${prop}" names other values than its bullets`);
+      if (inline.join() !== values.join()) say(`"Allowed values of ${prop}" names other values than its table`);
       if (!prop.startsWith('Figma ') && !rows.has(prop)) say(`"Allowed values of ${prop}" has no row in the table`);
     }
   }
@@ -133,8 +137,9 @@ for (const spec of specs) {
       for (const [property, values] of Object.entries(figma[id]?.variants ?? {})) variants[property] = [...new Set([...(variants[property] ?? []), ...values])];
     }
     for (const [property, values] of Object.entries(variants)) {
-      const inCode = [...lists].find(([prop]) => plain(prop) === plain(property))?.[1].values;
-      if (inCode && same(inCode.map(plain), values.map(plain))) continue;
+      const list = [...lists].find(([prop]) => plain(prop) === plain(property))?.[1];
+      if (list && same(list.values.map(plain), values.map(plain))) continue;
+      if (list && same([...new Set(list.figma.flat())], values)) continue;
       if (!same(lists.get(`Figma ${property}`)?.values ?? [], values)) say(`${name}: "Allowed values of Figma ${property}" must describe ${values.join(', ')}`);
     }
     for (const list of lists.keys()) if (list.startsWith('Figma ') && !variants[list.slice(6)]) say(`${name}: Figma has no variant property "${list.slice(6)}"`);
@@ -148,18 +153,23 @@ for (const spec of specs) {
       if (!/^(MUST|MUST NOT|SHOULD|SHOULD NOT|MAY) /.test(rule)) say(`"${section}" rule must start with MUST, SHOULD or MAY: ${rule}`);
       const check = rule.match(/Checked by: (.+)\.$/)?.[1];
       if (!CHECKERS.test(check ?? '')) say(`"${section}" rule must end with "Checked by: …": ${rule}`);
+      for (const [, lint] of (check ?? '').matchAll(/lint `mobile-ui\/([\w-]+)`/g)) if (!LINT_RULES.has(lint)) say(`there is no lint rule mobile-ui/${lint}`);
       const test = check?.match(/test `([\w.-]+)`/)?.[1];
       if (test && !readdirSync(`${PKG}src/components/${spec.folder}`).includes(test)) say(`there is no test ${test}`);
     }
   }
   if (!spec.text.includes(INTRO)) say('must open with the line that only the indexed components exist (copy it from button/README.md)');
+  if (sections['Tokens used'] !== tokensSection(spec.folder)) say('"Tokens used" is out of date. Run `npm run build:docs`.');
   // Keys and system input, one row per key, or a plain sentence that there are none.
   const keyboard = sections['Keyboard and system input'];
   if (!keyboard.startsWith('Takes no keyboard input') && !keyboard.startsWith(KEYBOARD_TABLE)) {
     say('"Keyboard and system input" must start with "Takes no keyboard input…" or the table "| Key or input | What it does |"');
   }
   if (!sections['Invalid combinations'].startsWith('None')) {
-    for (const rule of bullets(sections['Invalid combinations'])) if (!rule.includes(' — MUST NOT be used together: ')) say(`write "… — MUST NOT be used together: why": ${rule}`);
+    for (const rule of bullets(sections['Invalid combinations'])) {
+      if (!rule.includes(' — MUST NOT be used together: ')) say(`write "… — MUST NOT be used together: why": ${rule}`);
+      if (!CHECKERS.test(rule.match(/Checked by: (.+)\.$/)?.[1] ?? '')) say(`"Invalid combinations" rule must end with "Checked by: …": ${rule}`);
+    }
   }
   for (const name of notInSystem(spec).names) if (exported.has(name)) say(`"Not in this system" names ${name}, but it exists`);
   for (const [, name] of sections.Related.matchAll(/^- Use (\w+) instead when/gm)) if (!exported.has(name)) say(`"Use instead" names ${name}, which does not exist`);

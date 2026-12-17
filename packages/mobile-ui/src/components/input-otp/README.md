@@ -4,7 +4,7 @@ import: "import { InputOTP } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "81:141"
 aliases: one-time code, verification code, PIN, SMS code, 2FA
-spec-version: 2
+spec-version: 3
 ---
 
 # InputOTP
@@ -42,15 +42,18 @@ Variants: digitsOnly, simple, withSeparator, withSpacing.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of variant: digitsOnly, simple, withSeparator, withSpacing.
-- `digitsOnly` — all boxes joined.
-- `simple` — groups of three with a dash between them.
-- `withSeparator` — groups of two with a dash between them.
-- `withSpacing` — every box on its own.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `digitsOnly` | All boxes joined. | `digits-only` |
+| `simple` | Groups of three with a dash between them. | `simple` |
+| `withSeparator` | Groups of two with a dash between them. | `with-separator` |
+| `withSpacing` | Every box on its own. | `with-spacing` |
 
 Do NOT use: `maxLength`, `onChange`, `onChangeText`, `pattern` — they don't exist.
 
 ## Invalid combinations
-- `disabled` with `autoFocus` — MUST NOT be used together: the keyboard would open for nothing.
+- `disabled` with `autoFocus` — MUST NOT be used together: the keyboard would open for nothing. Checked by: manual (review by hand).
 
 ## Behavior
 - It keeps only digits, also from pasted text.
@@ -61,7 +64,7 @@ Do NOT use: `maxLength`, `onChange`, `onChangeText`, `pattern` — they don't ex
 - A press on any box opens the keyboard. The boxes are one touch target.
 
 ## Accessibility
-- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
+- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: assisted (screen-reader check `scripts/a11y-check.mjs`, then review by hand).
 - Screen readers read one input, not six.
 
 ## Keyboard and system input
@@ -71,6 +74,19 @@ Do NOT use: `maxLength`, `onChange`, `onChangeText`, `pattern` — they don't ex
 | Code from a text message | Both systems offer it above the keyboard (`textContentType="oneTimeCode"`); one tap fills every slot. Pasting works the same. |
 | Delete (backspace) | Removes the last digit. |
 | The last digit | Calls `onComplete` with the whole code. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.primary` | `border-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
+| `color.destructive` | `border-destructive` | Error as text, icon or border: error text of a field, its border, Error Alert. For a filled red button or badge use destructive-fill. |
+| `color.input` | `border-input` | Outline of form controls and of the outline Button. |
+| `color.field` | `bg-field`, `text-field` | Background inside form controls and the outline Button. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `shadow.xs` | `shadow-xs` | Form controls and outline buttons that sit on the screen. |
+| `size.control` | `min-h-control` | Smallest visible height of fields, selects and medium text buttons. |
 
 ## Content
 - Say where the code went: "We sent a code to +421 900 …".
@@ -89,8 +105,8 @@ Do NOT use: `maxLength`, `onChange`, `onChangeText`, `pattern` — they don't ex
 ```
 
 ## Agent rules
-- MUST offer "Send again" near it. Checked by: review (by hand).
-- SHOULD keep the wrong code and show `errorText`, so people can correct one digit. Checked by: review (by hand).
+- MUST offer "Send again" near it. Checked by: manual (review by hand).
+- SHOULD keep the wrong code and show `errorText`, so people can correct one digit. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

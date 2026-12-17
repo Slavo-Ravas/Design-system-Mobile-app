@@ -4,7 +4,7 @@ import: "import { TopBar } from '@vacuumlabs/mobile-ui'"
 group: Navigation
 figma-node: "20939:43855"
 aliases: header, nav bar, app bar, screen title, back button
-spec-version: 2
+spec-version: 3
 ---
 
 # TopBar
@@ -44,14 +44,17 @@ Variants: none.
 One action button: `{ icon, accessibilityLabel, onPress, disabled? }`.
 
 Allowed values of Figma Variant: default, custom.
-- `default` — `onBackPress`, or nothing on the left.
-- `custom` — `left`, for example an `Avatar`.
+
+| Figma value | In code |
+|---|---|
+| `default` | `onBackPress`, or nothing on the left. |
+| `custom` | `left`, for example an `Avatar`. |
 
 Do NOT use: `children`, `rightIcon`, `onBack`, `subtitle`, `transparent` — they don't exist.
 
 ## Invalid combinations
-- `left` with `onBackPress` — MUST NOT be used together: `left` replaces the back arrow.
-- `actionText` with `actionButtons` — MUST NOT be used together: there is no space left for the title.
+- `left` with `onBackPress` — MUST NOT be used together: `left` replaces the back arrow. Checked by: manual (review by hand).
+- `actionText` with `actionButtons` — MUST NOT be used together: there is no space left for the title. Checked by: manual (review by hand).
 
 ## Behavior
 - It adds the space under the status bar by itself. Do not put it in a `SafeAreaView`.
@@ -63,8 +66,8 @@ Do NOT use: `children`, `rightIcon`, `onBack`, `subtitle`, `transparent` — the
 - The buttons look 36 high and have a touch area of 48.
 
 ## Accessibility
-- MUST translate `backLabel`. Checked by: review (by hand).
-- MUST give every action button an `accessibilityLabel`. Checked by: TypeScript.
+- MUST translate `backLabel`. Checked by: manual (review by hand).
+- MUST give every action button an `accessibilityLabel`. Checked by: automated (TypeScript, in `npm run check`).
 - The title is read as a heading.
 
 ## Keyboard and system input
@@ -73,6 +76,18 @@ Do NOT use: `children`, `rightIcon`, `onBack`, `subtitle`, `transparent` — the
 | Double tap (VoiceOver, TalkBack) | On Back: calls `onBackPress`. On the action or an icon: calls its `onPress`. |
 | Android Back, iOS swipe from the left edge | Handled by the router, not the bar. Pass `goBack()` as `onBackPress`, so the button and the gesture lead to the same place. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.background` | `bg-background` | Canvas of a screen and of the bars, sheets and tables that sit on it. |
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `font.sans-bold` | `font-sans-bold` | Bold weight: h1, the large title of a Top Bar, big numbers in charts. |
+| `text.xs` | `text-xs` | Badges, tab labels under icons, raised field labels, captions in charts. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
 
 ## Content
 - Title: one to three words, the same as the row or button that led here.
@@ -91,9 +106,9 @@ Do NOT use: `children`, `rightIcon`, `onBack`, `subtitle`, `transparent` — the
 ```
 
 ## Agent rules
-- MUST have `onBackPress` on every screen that was opened from another one. Checked by: review (by hand).
-- MUST turn off the native header of the navigator. Checked by: review (by hand).
-- SHOULD use `Screen` in the sample app, which adds the bar and `scroll` by itself. Checked by: review (by hand).
+- MUST have `onBackPress` on every screen that was opened from another one. Checked by: manual (review by hand).
+- MUST turn off the native header of the navigator. Checked by: manual (review by hand).
+- SHOULD use `Screen` in the sample app, which adds the bar and `scroll` by itself. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

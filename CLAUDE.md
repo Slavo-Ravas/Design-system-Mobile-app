@@ -272,8 +272,11 @@ The `README.md` of a component is its spec: what agents and Figma are told about
 `button/README.md`. A folder with more components, such as `item`, has one spec with a table for each.
 - Write what the code does, checked in the code. `npm run check:specs` compares props, values, examples and Figma
   variants and prints what differs.
-- Every rule (MUST, SHOULD, MAY) ends with `Checked by:` and the real check: TypeScript, a test, lint, the screen-reader
-  check `scripts/a11y-check.mjs`, or `review (by hand)`.
+- Every rule (MUST, SHOULD, MAY) and every invalid combination ends with `Checked by:` in the words of DSDS and what
+  really runs: `automated (TypeScript …)`, `automated (lint \`mobile-ui/<rule>\` …)`, `automated (test \`x.test.tsx\` …)`,
+  `assisted (screen-reader check \`scripts/a11y-check.mjs\`, then review by hand)` or `manual (review by hand)`.
+- Allowed values are a table under "Allowed values of <prop>: a, b.": `| Value | Meaning | Figma value |`. Figma values
+  that are no prop get their own `| Figma value | In code |` table. "Tokens used" is written by `npm run build:docs`.
 - "Keyboard and system input" has one row per key or input: double tap of VoiceOver and TalkBack, typing and Return on
   the on-screen keyboard, Android Back, swipes, a hardware keyboard. Without any, it says "Takes no keyboard input".
 - If a spec and the code disagree, the code is right. Fix the spec and say so.

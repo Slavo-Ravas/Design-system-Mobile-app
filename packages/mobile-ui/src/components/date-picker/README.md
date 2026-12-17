@@ -4,7 +4,7 @@ import: "import { DatePicker, TimePicker } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "334:4051"
 aliases: date field, date input, date range, birthday, time field
-spec-version: 3
+spec-version: 4
 ---
 
 # DatePicker
@@ -62,32 +62,50 @@ Variants: none.
 Props such as `min`, `max`, `locale` and `weekStartsOn` are explained in [Calendar](../calendar/README.md).
 
 Allowed values of mode: single, range.
-- `single` — one day.
-- `range` — the first and the last day.
+
+| Value | Meaning |
+|---|---|
+| `single` | One day. |
+| `range` | The first and the last day. |
 
 Allowed values of iconPosition: left, right.
-- `left` — the icon before the date.
-- `right` — the icon at the end of the box.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `left` | The icon before the date. | `icon-left` |
+| `right` | The icon at the end of the box. | `icon-right` |
 
 Allowed values of numberOfMonths: 1, 2, 3.
-- `1` — one month. The usual choice.
-- `2` — two months under each other.
-- `3` — three months under each other.
+
+| Value | Meaning |
+|---|---|
+| `1` | One month. The usual choice. |
+| `2` | Two months under each other. |
+| `3` | Three months under each other. |
 
 Allowed values of weekStartsOn: 0, 1, 6.
-- `0` — Sunday.
-- `1` — Monday.
-- `6` — Saturday.
+
+| Value | Meaning |
+|---|---|
+| `0` | Sunday. |
+| `1` | Monday. |
+| `6` | Saturday. |
 
 Allowed values of Figma Type: icon-left, icon-right.
-- `icon-left` — `iconPosition="left"`.
-- `icon-right` — `iconPosition="right"`.
+
+| Figma value | In code |
+|---|---|
+| `icon-left` | `iconPosition="left"`. |
+| `icon-right` | `iconPosition="right"`. |
 
 Allowed values of Figma State: default, active, disabled, pressed.
-- `default` — no prop.
-- `active` — no prop, while its sheet is open.
-- `disabled` — the `disabled` prop.
-- `pressed` — no prop, the code handles it.
+
+| Figma value | In code |
+|---|---|
+| `default` | No prop. |
+| `active` | No prop, while its sheet is open. |
+| `disabled` | The `disabled` prop. |
+| `pressed` | No prop, the code handles it. |
 
 Do NOT use: `date`, `onChange`, `minDate`, `maxDate`, `format` — they don't exist.
 
@@ -110,20 +128,26 @@ Do NOT use: `date`, `onChange`, `minDate`, `maxDate`, `format` — they don't ex
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of minuteInterval: 1, 5, 10, 15, 30.
-- `1` — every minute.
-- `5` — every five minutes.
-- `10` — every ten minutes.
-- `15` — every quarter.
-- `30` — every half hour.
+
+| Value | Meaning |
+|---|---|
+| `1` | Every minute. |
+| `5` | Every five minutes. |
+| `10` | Every ten minutes. |
+| `15` | Every quarter. |
+| `30` | Every half hour. |
 
 Allowed values of Figma State: default, hover, focus, disabled.
-- `default` — no prop.
-- `hover` — does not exist on a phone.
-- `focus` — no prop, the code handles it.
-- `disabled` — the `disabled` prop.
+
+| Figma value | In code |
+|---|---|
+| `default` | No prop. |
+| `hover` | Does not exist on a phone. |
+| `focus` | No prop, the code handles it. |
+| `disabled` | The `disabled` prop. |
 
 ## Invalid combinations
-- A `Date` in `value` with `mode="range"` — MUST NOT be used together: a range is `{ from, to }`.
+- A `Date` in `value` with `mode="range"` — MUST NOT be used together: a range is `{ from, to }`. Checked by: manual (review by hand).
 
 ## Behavior
 - `DatePicker` is the same on iOS and Android. `TimePicker` shows wheels in a sheet on iOS and the system dialog on Android.
@@ -137,8 +161,8 @@ Allowed values of Figma State: default, hover, focus, disabled.
 - The box is at least 48 high.
 
 ## Accessibility
-- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
-- MUST translate `doneLabel` and `closeLabel`. Checked by: review (by hand).
+- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: assisted (screen-reader check `scripts/a11y-check.mjs`, then review by hand).
+- MUST translate `doneLabel` and `closeLabel`. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 | Key or input | What it does |
@@ -148,6 +172,17 @@ Allowed values of Figma State: default, hover, focus, disabled.
 | Swipe up or down on a time wheel (VoiceOver), then Done | Changes the hour or minute; Done saves the time and closes the sheet. |
 | Android Back, VoiceOver escape (two-finger Z), drag down, tap outside | Closes the sheet. A time not confirmed with Done is not saved. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens the picker. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.field` | `text-field` | Background inside form controls and the outline Button. |
+| `font.sans-medium` | `font-sans-medium` | Medium weight: labels, buttons, small text. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `text.base` | `text-base` | Body text for reading, card titles, large buttons. |
+| `size.control` | `min-h-control` | Smallest visible height of fields, selects and medium text buttons. |
 
 ## Content
 - The label names the date: "Date of the expense". The placeholder says what to do.
@@ -172,9 +207,9 @@ Allowed values of Figma State: default, hover, focus, disabled.
 ```
 
 ## Agent rules
-- MUST set `min` or `max` when some dates make no sense, such as a future birthday. Checked by: review (by hand).
-- SHOULD turn on `monthAndYearSelector` for dates years away. Checked by: review (by hand).
-- SHOULD pass `locale` and `weekStartsOn` from the settings of the app. Checked by: review (by hand).
+- MUST set `min` or `max` when some dates make no sense, such as a future birthday. Checked by: manual (review by hand).
+- SHOULD turn on `monthAndYearSelector` for dates years away. Checked by: manual (review by hand).
+- SHOULD pass `locale` and `weekStartsOn` from the settings of the app. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

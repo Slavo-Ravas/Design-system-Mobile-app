@@ -4,7 +4,7 @@ import: "import { ButtonGroup, InputButtonGroup } from '@vacuumlabs/mobile-ui'"
 group: Actions
 figma-node: "18672:224279"
 aliases: joined buttons, split button, stepper, input with a button
-spec-version: 2
+spec-version: 3
 ---
 
 # ButtonGroup
@@ -40,13 +40,19 @@ Variants: outline, default, secondary.
 One button: `{ onPress, buttonText?, icon?, disabled?, accessibilityLabel? }`. With only an `icon` the `accessibilityLabel` is required.
 
 Allowed values of variant: outline, default, secondary.
-- `outline` — segments with a border. The usual choice.
-- `default` — filled with the primary color.
-- `secondary` — filled with the quiet color.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `outline` | Segments with a border. The usual choice. | `outline` |
+| `default` | Filled with the primary color. | `default` |
+| `secondary` | Filled with the quiet color. | `secondary` |
 
 Allowed values of orientation: horizontal, vertical.
-- `horizontal` — next to each other.
-- `vertical` — under each other.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `horizontal` | Next to each other. | `horizontal` |
+| `vertical` | Under each other. | `vertical` |
 
 Do NOT use: `children`, `size`, `"ghost"`, `"destructive"` — they don't exist.
 
@@ -66,12 +72,15 @@ Do NOT use: `children`, `size`, `"ghost"`, `"destructive"` — they don't exist.
 It also takes the props of `TextInput`, such as `value` and `onChangeText`. `startButton` and `endButton` have the same shape as one button of `ButtonGroup`.
 
 Allowed values of Figma ButtonGroup Placement: both, start, end.
-- `both` — `startButton` and `endButton`.
-- `start` — only `startButton`.
-- `end` — only `endButton`.
+
+| Figma value | In code |
+|---|---|
+| `both` | `startButton` and `endButton`. |
+| `start` | Only `startButton`. |
+| `end` | Only `endButton`. |
 
 ## Invalid combinations
-- More than four segments — MUST NOT be used together: they do not fit the width of a phone.
+- More than four segments — MUST NOT be used together: they do not fit the width of a phone. Checked by: manual (review by hand).
 
 ## Behavior
 - Every segment is at least 48 high and grows with large system text.
@@ -82,7 +91,7 @@ Allowed values of Figma ButtonGroup Placement: both, start, end.
 - Segments are 48 high and touch each other, so there is no larger touch area around them.
 
 ## Accessibility
-- MUST give a segment with only an icon an `accessibilityLabel`, such as "Add one". Checked by: TypeScript.
+- MUST give a segment with only an icon an `accessibilityLabel`, such as "Add one". Checked by: automated (TypeScript, in `npm run check`).
 - VoiceOver and TalkBack read every segment as its own button.
 
 ## Keyboard and system input
@@ -90,6 +99,24 @@ Allowed values of Figma ButtonGroup Placement: both, start, end.
 |---|---|
 | Double tap (VoiceOver, TalkBack) | Presses that button. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses that button. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.foreground` | `text-foreground` | Default color of text and icons. |
+| `color.primary` | `bg-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
+| `color.primary-foreground` | `text-primary-foreground` | Text and icons on a primary fill. |
+| `color.secondary` | `bg-secondary` | Fill of controls of lower importance: secondary Button and Badge. |
+| `color.secondary-foreground` | `text-secondary-foreground` | Text and icons on a secondary fill. |
+| `color.input` | `bg-input`, `border-input` | Outline of form controls and of the outline Button. |
+| `color.field` | `bg-field` | Background inside form controls and the outline Button. |
+| `color.focus-ring` | `ring-focus-ring` | Ring around the control that has keyboard focus. |
+| `font.sans-medium` | `font-sans-medium` | Medium weight: labels, buttons, small text. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `shadow.xs` | `shadow-xs` | Form controls and outline buttons that sit on the screen. |
+| `size.control` | `min-h-control` | Smallest visible height of fields, selects and medium text buttons. |
 
 ## Content
 - One word for each segment, all of the same kind: verbs with verbs.
@@ -112,8 +139,8 @@ Allowed values of Figma ButtonGroup Placement: both, start, end.
 ```
 
 ## Agent rules
-- MUST NOT use it for choosing a value, because it does not say which one is chosen. Checked by: review (by hand).
-- SHOULD prefer one `Button`, and propose the group only when the actions are a pair. Checked by: review (by hand).
+- MUST NOT use it for choosing a value, because it does not say which one is chosen. Checked by: manual (review by hand).
+- SHOULD prefer one `Button`, and propose the group only when the actions are a pair. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

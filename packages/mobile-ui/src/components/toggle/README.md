@@ -4,7 +4,7 @@ import: "import { Toggle, ToggleGroup } from '@vacuumlabs/mobile-ui'"
 group: Actions
 figma-node: "124:27"
 aliases: toggle button, formatting button, on off button, option buttons
-spec-version: 2
+spec-version: 3
 ---
 
 # Toggle
@@ -44,18 +44,27 @@ Sizes: sm, default, lg.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of variant: default, outline.
-- `default` — no border until it is on.
-- `outline` — always with a border.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `default` | No border until it is on. | `default` |
+| `outline` | Always with a border. | `outline` |
 
 Allowed values of size: sm, default, lg.
-- `sm` — 32 high, for toolbars.
-- `default` — 36 high, the usual size.
-- `lg` — 40 high, for a toggle that stands alone.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `sm` | 32 high, for toolbars. | `sm` |
+| `default` | 36 high, the usual size. | `default` |
+| `lg` | 40 high, for a toggle that stands alone. | `lg` |
 
 Allowed values of Figma State: default, pressed, disabled.
-- `default` — no prop.
-- `pressed` — the `pressed` prop.
-- `disabled` — the `disabled` prop.
+
+| Figma value | In code |
+|---|---|
+| `default` | No prop. |
+| `pressed` | The `pressed` prop. |
+| `disabled` | The `disabled` prop. |
 
 Do NOT use: `value`, `checked`, `selected`, `children`, `"medium"` — they don't exist.
 
@@ -74,11 +83,14 @@ Do NOT use: `value`, `checked`, `selected`, `children`, `"medium"` — they don'
 One option: `{ value, toggleText?, icon?, disabled?, accessibilityLabel? }`. Without `toggleText` the `accessibilityLabel` is required.
 
 Allowed values of width: hug, fill.
-- `hug` — as wide as its options.
-- `fill` — the full width, shared equally.
+
+| Value | Meaning |
+|---|---|
+| `hug` | As wide as its options. |
+| `fill` | The full width, shared equally. |
 
 ## Invalid combinations
-- `value` as a text with `multiple` — MUST NOT be used together: with `multiple` it is a list.
+- `value` as a text with `multiple` — MUST NOT be used together: with `multiple` it is a list. Checked by: manual (review by hand).
 
 ## Behavior
 - It does not keep its state. The screen passes `pressed` or `value`.
@@ -88,15 +100,27 @@ Allowed values of width: hug, fill.
 - Every size gets a touch area of 48. Leave space around a toggle that stands alone.
 
 ## Accessibility
-- MUST give an icon alone an `accessibilityLabel`. Checked by: TypeScript.
-- MUST name the group with `accessibilityLabel`. Checked by: TypeScript.
-- MUST NOT change the label with the state, such as "Bold on". The state is read by itself. Checked by: review (by hand).
+- MUST give an icon alone an `accessibilityLabel`. Checked by: automated (TypeScript, in `npm run check`).
+- MUST name the group with `accessibilityLabel`. Checked by: automated (TypeScript, in `npm run check`).
+- MUST NOT change the label with the state, such as "Bold on". The state is read by itself. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 | Key or input | What it does |
 |---|---|
 | Double tap (VoiceOver, TalkBack) | Presses or releases it (`onPressedChange`); in a `ToggleGroup` chooses that item. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses or releases it. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.background` | `bg-background` | Canvas of a screen and of the bars, sheets and tables that sit on it. |
+| `color.accent` | `bg-accent` | Pressed or picked state of rows, chips, toggles and days, and the Skeleton. |
+| `color.input` | `border-input` | Outline of form controls and of the outline Button. |
+| `color.focus-ring` | `ring-focus-ring` | Ring around the control that has keyboard focus. |
+| `radius.md` | `rounded-md` | Default controls: buttons, fields, toggles, toasts, images, Skeleton. |
+| `shadow.xs` | `shadow-xs` | Form controls and outline buttons that sit on the screen. |
 
 ## Content
 - One short word, or an icon everybody knows.
@@ -120,8 +144,8 @@ Allowed values of width: hug, fill.
 ```
 
 ## Agent rules
-- MUST NOT use it for settings or answers in a form. Checked by: review (by hand).
-- SHOULD have at most four options in a group. Checked by: review (by hand).
+- MUST NOT use it for settings or answers in a form. Checked by: manual (review by hand).
+- SHOULD have at most four options in a group. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

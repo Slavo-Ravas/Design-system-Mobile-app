@@ -4,7 +4,7 @@ import: "import { Table } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "325:388"
 aliases: data table, grid, columns, invoice rows
-spec-version: 2
+spec-version: 3
 ---
 
 # Table
@@ -40,7 +40,7 @@ One column: `{ key, label, cell, width?, align?, footer? }`. `cell` gets the row
 Do NOT use: `data`, `children`, `onRowPress`, `sortable`, `striped` — they don't exist.
 
 ## Invalid combinations
-- A vertical `ScrollArea` with a `Table` inside — MUST NOT be used together: the headings would scroll away.
+- A vertical `ScrollArea` with a `Table` inside — MUST NOT be used together: the headings would scroll away. Checked by: manual (review by hand).
 
 ## Behavior
 - It scrolls sideways when the columns do not fit. Put the most important column first.
@@ -52,10 +52,21 @@ Do NOT use: `data`, `children`, `onRowPress`, `sortable`, `striped` — they don
 
 ## Accessibility
 - A row with only texts is read as one sentence: "Invoice: INV001, Amount: 250 €".
-- SHOULD return texts from `cell`. With a component inside, screen readers go cell by cell. Checked by: review (by hand).
+- SHOULD return texts from `cell`. With a component inside, screen readers go cell by cell. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 Takes no keyboard input: it is not focusable and has no action. A wide table scrolls sideways with a swipe.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.muted` | `bg-muted` | Quiet areas that are not the action: track of Tabs and Slider, background of images, avatars and icons, table footer, active tab in Bottom Navigation. |
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `font.sans-medium` | `font-sans-medium` | Medium weight: labels, buttons, small text. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
 
 ## Content
 - Headings of one word. Numbers on the right, with the same number of decimals.
@@ -78,8 +89,8 @@ Takes no keyboard input: it is not focusable and has no action. A wide table scr
 ```
 
 ## Agent rules
-- MUST propose rows of `Item` first and use `Table` only when people compare columns. Checked by: review (by hand).
-- SHOULD have at most four columns. Checked by: review (by hand).
+- MUST propose rows of `Item` first and use `Table` only when people compare columns. Checked by: manual (review by hand).
+- SHOULD have at most four columns. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

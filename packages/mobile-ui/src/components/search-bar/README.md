@@ -4,7 +4,7 @@ import: "import { SearchBar, SearchInput, SearchTopBar } from '@vacuumlabs/mobil
 group: Navigation
 figma-node: "20964:9862"
 aliases: search, search field, find, filter by text
-spec-version: 2
+spec-version: 3
 ---
 
 # SearchBar
@@ -46,8 +46,11 @@ Variants: none.
 It also takes the props of `TextInput`, such as `placeholder` and `onSubmitEditing`.
 
 Allowed values of Figma Variant: action-link, back-button.
-- `action-link` — `actionText`, such as "Cancel".
-- `back-button` — `onBackPress`.
+
+| Figma value | In code |
+|---|---|
+| `action-link` | `actionText`, such as "Cancel". |
+| `back-button` | `onBackPress`. |
 
 Do NOT use: `onSearch`, `onClear`, `results`, `debounce` — they don't exist.
 
@@ -64,10 +67,13 @@ Do NOT use: `onSearch`, `onClear`, `results`, `debounce` — they don't exist.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of Figma State: default, active, filled, disabled.
-- `default` — an empty `value`.
-- `active` — no prop, the code handles it while typing.
-- `filled` — a `value`. The cross appears.
-- `disabled` — the `disabled` prop.
+
+| Figma value | In code |
+|---|---|
+| `default` | An empty `value`. |
+| `active` | No prop, the code handles it while typing. |
+| `filled` | A `value`. The cross appears. |
+| `disabled` | The `disabled` prop. |
 
 `SearchTopBar`
 
@@ -87,12 +93,15 @@ Allowed values of Figma State: default, active, filled, disabled.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of Figma Scroll: false, true.
-- `false` — no prop.
-- `true` — the `scroll` prop.
+
+| Figma value | In code |
+|---|---|
+| `false` | No prop. |
+| `true` | The `scroll` prop. |
 
 ## Invalid combinations
-- `TopBar` with `SearchTopBar` — MUST NOT be used together: both add the space under the status bar.
-- `onBackPress` with `actionText` "Cancel" — MUST NOT be used together: both do the same.
+- `TopBar` with `SearchTopBar` — MUST NOT be used together: both add the space under the status bar. Checked by: manual (review by hand).
+- `onBackPress` with `actionText` "Cancel" — MUST NOT be used together: both do the same. Checked by: manual (review by hand).
 
 ## Behavior
 - The cross empties the text and stays hidden while there is none.
@@ -103,8 +112,8 @@ Allowed values of Figma Scroll: false, true.
 - The cross is 16 points large with a touch area of 48.
 
 ## Accessibility
-- MUST have a `placeholder` or an `accessibilityLabel`. The placeholder is the name for screen readers. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
-- MUST translate `clearLabel` and `backLabel`. Checked by: review (by hand).
+- MUST have a `placeholder` or an `accessibilityLabel`. The placeholder is the name for screen readers. Checked by: assisted (screen-reader check `scripts/a11y-check.mjs`, then review by hand).
+- MUST translate `clearLabel` and `backLabel`. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 | Key or input | What it does |
@@ -113,6 +122,16 @@ Allowed values of Figma Scroll: false, true.
 | Return (on-screen keyboard) | Labelled Search (`returnKeyType="search"`); calls `onSubmitEditing` of the screen. Results usually update while typing, so it only closes the keyboard. |
 | Double tap (VoiceOver, TalkBack) | On Clear: empties the field. On Back (`SearchBar`): calls `onBackPress`. On the action: calls `onActionPress`. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.background` | `bg-background` | Canvas of a screen and of the bars, sheets and tables that sit on it. |
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `color.field` | `text-field` | Background inside form controls and the outline Button. |
 
 ## Content
 - The placeholder says what can be found: "Search expenses".
@@ -130,8 +149,8 @@ Allowed values of Figma Scroll: false, true.
 ```
 
 ## Agent rules
-- MUST show `Empty` when nothing is found, with the searched text in it. Checked by: review (by hand).
-- SHOULD search while typing, not only after pressing the key. Checked by: review (by hand).
+- MUST show `Empty` when nothing is found, with the searched text in it. Checked by: manual (review by hand).
+- SHOULD search while typing, not only after pressing the key. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

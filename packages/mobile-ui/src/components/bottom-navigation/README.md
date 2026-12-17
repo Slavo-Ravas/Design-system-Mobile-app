@@ -4,7 +4,7 @@ import: "import { BottomNavigation } from '@vacuumlabs/mobile-ui'"
 group: Navigation
 figma-node: "20880:8984"
 aliases: tab bar, bottom tabs, main menu
-spec-version: 2
+spec-version: 3
 ---
 
 # BottomNavigation
@@ -41,7 +41,7 @@ One item: `{ value, label, icon, disabled? }`.
 Do NOT use: `tabs`, `badge`, `activeTab`, `onChange` — they don't exist.
 
 ## Invalid combinations
-- `BottomNavigation` with a fixed `Button` at the bottom — MUST NOT be used together: the actions are too close to the sections.
+- `BottomNavigation` with a fixed `Button` at the bottom — MUST NOT be used together: the actions are too close to the sections. Checked by: manual (review by hand).
 
 ## Behavior
 - It adds the space above the home indicator by itself.
@@ -53,7 +53,7 @@ Do NOT use: `tabs`, `badge`, `activeTab`, `onChange` — they don't exist.
 - Every item is at least 48 high.
 
 ## Accessibility
-- MUST give every item a `label`, also with `showLabel={false}`. Checked by: TypeScript.
+- MUST give every item a `label`, also with `showLabel={false}`. Checked by: automated (TypeScript, in `npm run check`).
 - Screen readers read the label, "tab" and whether it is selected.
 
 ## Keyboard and system input
@@ -61,6 +61,21 @@ Do NOT use: `tabs`, `badge`, `activeTab`, `onChange` — they don't exist.
 |---|---|
 | Double tap (VoiceOver, TalkBack) | Opens the section of that tab. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens that tab. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.background` | `bg-background` | Canvas of a screen and of the bars, sheets and tables that sit on it. |
+| `color.primary` | `text-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
+| `color.muted` | `bg-muted` | Quiet areas that are not the action: track of Tabs and Slider, background of images, avatars and icons, table footer, active tab in Bottom Navigation. |
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `color.focus-ring` | `ring-focus-ring` | Ring around the control that has keyboard focus. |
+| `font.sans-semibold` | `font-sans-semibold` | SemiBold weight: headings h2 to h4, card titles, badges. |
+| `text.xs` | `text-xs` | Badges, tab labels under icons, raised field labels, captions in charts. |
+| `radius.sm` | `rounded-sm` | Small parts inside something larger: icon tile of an Item, option rows, Inline Code. |
 
 ## Content
 - One short word for each: "Home", "Expenses", "Profile".
@@ -84,8 +99,8 @@ Do NOT use: `tabs`, `badge`, `activeTab`, `onChange` — they don't exist.
 ```
 
 ## Agent rules
-- MUST have three to five items. Checked by: review (by hand).
-- SHOULD keep the labels visible. Icons alone are hard to guess. Checked by: review (by hand).
+- MUST have three to five items. Checked by: manual (review by hand).
+- SHOULD keep the labels visible. Icons alone are hard to guess. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

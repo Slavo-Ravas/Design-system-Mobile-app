@@ -4,7 +4,7 @@ import: "import { BottomSheet, BottomSheetFooter } from '@vacuumlabs/mobile-ui'"
 group: Feedback
 figma-node: "244:2831"
 aliases: sheet, drawer, modal, dialog, action sheet, slide-up panel
-spec-version: 2
+spec-version: 3
 ---
 
 # BottomSheet
@@ -43,15 +43,12 @@ Variants: default, fullScreen, expandable.
 | `className` | `string` | none | none | Padding and gaps of the content |
 
 Allowed values of variant: default, fullScreen, expandable.
-- `default` — as tall as its content, then it scrolls.
-- `fullScreen` — full height.
-- `expandable` — opens on half of the screen, can be dragged to full height.
 
-Allowed values of Figma Variant: default, full-screen, expandable-default, expandable-expanded.
-- `default` — `variant="default"`.
-- `full-screen` — `variant="fullScreen"`.
-- `expandable-default` — `variant="expandable"`, as it opens.
-- `expandable-expanded` — `variant="expandable"`, after it was dragged up.
+| Value | Meaning | Figma value |
+|---|---|---|
+| `default` | As tall as its content, then it scrolls. | `default` |
+| `fullScreen` | Full height. | `full-screen` |
+| `expandable` | Opens on half of the screen, can be dragged to full height. | `expandable-default`, `expandable-expanded` |
 
 `BottomSheetFooter`
 
@@ -61,14 +58,17 @@ Allowed values of Figma Variant: default, full-screen, expandable-default, expan
 | `children` | `ReactNode` | required | none | One or two large Buttons, the main one last |
 
 Allowed values of orientation: horizontal, vertical.
-- `horizontal` — buttons next to each other, equally wide.
-- `vertical` — buttons under each other, for long texts.
+
+| Value | Meaning |
+|---|---|
+| `horizontal` | Buttons next to each other, equally wide. |
+| `vertical` | Buttons under each other, for long texts. |
 
 Do NOT use: `isOpen`, `visible`, `onClose`, `snapPoints`, `description`, `trigger` — they don't exist.
 
 ## Invalid combinations
-- `showDragger={false}` without `title` — MUST NOT be used together: nothing visible shows how to close the sheet.
-- A vertical `ScrollView` or `FlatList` inside — MUST NOT be used together: the content of the sheet already scrolls.
+- `showDragger={false}` without `title` — MUST NOT be used together: nothing visible shows how to close the sheet. Checked by: manual (review by hand).
+- A vertical `ScrollView` or `FlatList` inside — MUST NOT be used together: the content of the sheet already scrolls. Checked by: manual (review by hand).
 
 ## Behavior
 - It closes by dragging, tapping outside, the close button and Back on Android. All of them call `onOpenChange(false)`.
@@ -81,8 +81,8 @@ Do NOT use: `isOpen`, `visible`, `onClose`, `snapPoints`, `description`, `trigge
 - The sheet follows the finger. Do not put a vertical slider or another vertical gesture inside.
 
 ## Accessibility
-- MUST have a `title`, or another visible way to close it. Checked by: review (by hand).
-- MUST translate `closeLabel` in an app that is not in English. Checked by: review (by hand).
+- MUST have a `title`, or another visible way to close it. Checked by: manual (review by hand).
+- MUST translate `closeLabel` in an app that is not in English. Checked by: manual (review by hand).
 - VoiceOver closes it with the two-finger scrub, Android with Back.
 
 ## Keyboard and system input
@@ -94,6 +94,15 @@ Do NOT use: `isOpen`, `visible`, `onClose`, `snapPoints`, `description`, `trigge
 | Double tap (VoiceOver, TalkBack) | On the close button (with `title`): closes the sheet. |
 | On-screen keyboard | A field inside keeps above it; the sheet returns when the keyboard closes. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses what is inside. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.background` | `bg-background` | Canvas of a screen and of the bars, sheets and tables that sit on it. |
+| `color.muted` | `bg-muted` | Quiet areas that are not the action: track of Tabs and Slider, background of images, avatars and icons, table footer, active tab in Bottom Navigation. |
+| `color.overlay` | `bg-overlay` | Dimming behind an open Bottom Sheet. |
 
 ## Content
 - The title names the task in one to three words: "Filter", "Add a note".
@@ -126,11 +135,11 @@ Do NOT use: `isOpen`, `visible`, `onClose`, `snapPoints`, `description`, `trigge
 ```
 
 ## Agent rules
-- MUST use `BottomSheet` for a panel over the screen, never `Modal` or `@gorhom/bottom-sheet` directly. Checked by: review (by hand).
-- MUST keep it mounted and change `open`. Checked by: review (by hand).
-- MUST set `open` to `false` before navigating away. Checked by: review (by hand).
-- SHOULD have at most two buttons in the footer, the main one last. Checked by: review (by hand).
-- SHOULD NOT open a sheet from a sheet. `Select`, `Combobox`, `DatePicker` and `TimePicker` inside are fine. Checked by: review (by hand).
+- MUST use `BottomSheet` for a panel over the screen, never `Modal` or `@gorhom/bottom-sheet` directly. Checked by: manual (review by hand).
+- MUST keep it mounted and change `open`. Checked by: manual (review by hand).
+- MUST set `open` to `false` before navigating away. Checked by: manual (review by hand).
+- SHOULD have at most two buttons in the footer, the main one last. Checked by: manual (review by hand).
+- SHOULD NOT open a sheet from a sheet. `Select`, `Combobox`, `DatePicker` and `TimePicker` inside are fine. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

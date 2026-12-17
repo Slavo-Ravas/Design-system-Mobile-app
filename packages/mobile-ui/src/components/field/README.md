@@ -4,7 +4,7 @@ import: "import { Field, FieldSeparator } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "18684:15220"
 aliases: form field, label, helper text, error message, validation
-spec-version: 2
+spec-version: 3
 ---
 
 # Field
@@ -40,8 +40,11 @@ Variants: none.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of Figma Data Invalid: false, true.
-- `false` — no `errorText`.
-- `true` — `errorText`.
+
+| Figma value | In code |
+|---|---|
+| `false` | No `errorText`. |
+| `true` | `errorText`. |
 
 Do NOT use: `error`, `helperText`, `required`, `hint`, `name` — they don't exist.
 
@@ -53,8 +56,8 @@ Do NOT use: `error`, `helperText`, `required`, `hint`, `name` — they don't exi
 | `className` | `string` | none | none | Position in the layout only |
 
 ## Invalid combinations
-- `label` with an `accessibilityLabel` on the control inside — MUST NOT be used together: the two names would differ.
-- `Field` around `InputComplex` with a `label` on both — MUST NOT be used together: `InputComplex` has its label inside.
+- `label` with an `accessibilityLabel` on the control inside — MUST NOT be used together: the two names would differ. Checked by: manual (review by hand).
+- `Field` around `InputComplex` with a `label` on both — MUST NOT be used together: `InputComplex` has its label inside. Checked by: manual (review by hand).
 
 ## Behavior
 - The control inside gets the label, description, error and `disabled` from the field. Do not repeat them.
@@ -65,8 +68,8 @@ Do NOT use: `error`, `helperText`, `required`, `hint`, `name` — they don't exi
 - The control has its own touch area. The link has a larger one around its text.
 
 ## Accessibility
-- MUST give every field a `label`. A placeholder disappears while typing and is not a label. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
-- MUST write the problem in `errorText`, not only color the control with `error`. Checked by: review (by hand).
+- MUST give every field a `label`. A placeholder disappears while typing and is not a label. Checked by: assisted (screen-reader check `scripts/a11y-check.mjs`, then review by hand).
+- MUST write the problem in `errorText`, not only color the control with `error`. Checked by: manual (review by hand).
 - The link is read as a link.
 
 ## Keyboard and system input
@@ -76,6 +79,15 @@ Do NOT use: `error`, `helperText`, `required`, `hint`, `name` — they don't exi
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
 
 The field itself is not focusable; the control inside keeps its own input. Only the link (`linkText`) takes input.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.destructive` | `text-destructive` | Error as text, icon or border: error text of a field, its border, Error Alert. For a filled red button or badge use destructive-fill. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
 
 ## Content
 - Label: one to three words, a noun, without a colon: "Work email".
@@ -101,9 +113,9 @@ The field itself is not focusable; the control inside keeps its own input. Only 
 ```
 
 ## Agent rules
-- MUST put every text input, select and picker of a form in a `Field`. Checked by: review (by hand).
-- MUST show the error after leaving the field or sending the form, never while typing the first characters. Checked by: review (by hand).
-- SHOULD keep the same space between all fields of a form. Checked by: review (by hand).
+- MUST put every text input, select and picker of a form in a `Field`. Checked by: manual (review by hand).
+- MUST show the error after leaving the field or sending the form, never while typing the first characters. Checked by: manual (review by hand).
+- SHOULD keep the same space between all fields of a form. Checked by: manual (review by hand).
 
 ## Related
 Use instead:
