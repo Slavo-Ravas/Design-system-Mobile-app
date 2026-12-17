@@ -97,8 +97,10 @@ After the change no component in the file mentions shadcn.
 
 ### Code Connect for Text
 The nine typography components (H1, H2, H3, H4, P, Lead, Large, Small, Muted) got templates in
-`packages/mobile-ui/src/components/text/`, so they show `<Text variant="…">` in Dev Mode once Code Connect is published.
-Publishing is a separate step for the owner.
+`packages/mobile-ui/src/components/text/`, so they show `<Text variant="…">` in Dev Mode.
+
+### Published
+The owner published Code Connect (82 templates, checked in Dev Mode on Button and Typography / H2) and the library.
 
 ### Left as it was
 - Sets outside the library list still have capitalised values, such as the pagination items (`Variant=Previous`,
