@@ -14,7 +14,12 @@ drawn copy. The Figma page `Templates` (`22883:2`) is the example to follow: ope
 - Load the `figma-use` skill (`get_figma_skill`, `skillNames: "resource:figma-use"`). Each `use_figma` call stays
   under 50 KB; one call per screen or per state is a good size. A failed call changes nothing (it is rolled back),
   so fix it and run it again.
-- Draw on a new page named after the task, or the page the designer names. Never change library components.
+- Draw on a new page named after the assignment, `🧪 <name>` (`orb-142-trip-report`), in the project's Figma file
+  (`figmaFile` in `project.config.json`), or on the page the designer names. Nothing else in the file changes. Never
+  change library components.
+- Ask whether to draw light, dark or both. One mode is usually enough: any frame's mode can be switched in Figma.
+- **Which states:** every row of the prototype's All states screen (`states` in `apps/mobile/src/features/<name>/states.ts`), not only
+  the default. Open each link on the simulator (`<scheme>://<name>/…?state=…`) for what is on screen.
 
 ## 1. Read each screen
 For every screen run `node scripts/screen-inventory.mjs <screen.tsx>`. It prints the tree from the code:
@@ -35,8 +40,8 @@ branch of a condition and a list's row once: take a screenshot of each state on 
   `Divider` (or of `Switch`) instead and name the frame after the composition (`ExpenseRow`, `Facts`).
 
 ## 3. Build
-1. A section per screen with the frames `Default`, then each state (`Loading`, `Empty`, `Error`, …) side by side,
-   and `Default / Dark`: a copy whose only change is the `3. Mode` collection set to Dark on the frame
+1. A section per screen (`<N>. <Screen>`) with the frames `<Screen> / Default`, then each state
+   (`<Screen> / Loading`, `<Screen> / Empty`, …) side by side, and, when asked for, `<Screen> / Default / Dark`: a copy whose only change is the `3. Mode` collection set to Dark on the frame
    (`setExplicitVariableModeForCollection`) and the dark status bar variant.
 2. Texts as in the app (realistic data, not lorem ipsum).
 
