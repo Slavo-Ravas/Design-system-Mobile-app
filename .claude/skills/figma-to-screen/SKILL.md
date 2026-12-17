@@ -8,7 +8,7 @@ description: Build working screens of the mobile app from Figma frames or from a
 The result is real screens in `apps/mobile` that use the library as it is. Talk to the designer in plain words; code,
 routes and UI text are in English. Work on a branch named after the task (`git switch -c <name>`).
 
-Read first: `CLAUDE.md` (The sample app, Building a screen), `docs/screen-recipes.md`, `docs/design-rules/default.md`
+Read first: `CLAUDE.md` (The sample app, Building a screen), `docs/screen-recipes.md`, the design rules (`docs/design-rules/default.md`, or `project.md` when `project.config.json` says so)
 (the rules print as a list with `node packages/mobile-ui/scripts/design-rules.mjs`), `packages/mobile-ui/docs/components.md`.
 
 ## 1. Understand what to build

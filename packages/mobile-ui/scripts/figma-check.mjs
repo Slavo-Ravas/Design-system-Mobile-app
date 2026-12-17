@@ -10,10 +10,13 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { loadProject } from './project.mjs';
 import { PKG } from './specs.mjs';
 
 const BASELINE = `${PKG}docs/figma-check-baseline.json`;
-const FILE = 'https://www.figma.com/design/9mpQpAPVTVY6FsxGdLL8Yu/Mobile-App-Library?node-id=';
+const project = loadProject();
+/** Figma returns the project's node IDs; the snapshot keeps the base IDs. */
+const FILE = `${project.figmaFile}?node-id=`;
 /** Icon sets: hundreds of coloured pictures, raw colours on purpose. */
 const SKIP_SCAN = ['43:11329', '43:27699', '43:27724', '43:2903', '43:397'];
 const SKIP_PAGES = ['🔴 Icons', '🔴 Assets', '🔴 Native Components'];
@@ -25,7 +28,7 @@ export function script(mode = 'check') {
   const { components } = JSON.parse(readFileSync(`${PKG}docs/figma-components.json`, 'utf8'));
   const base = baseline();
   const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
-  const short = Object.fromEntries(Object.entries(components).map(([id, c]) => [id, [c.name, hash(JSON.stringify(c))]]));
+  const short = Object.fromEntries(Object.entries(components).map(([id, c]) => [project.projectNode(id), [c.name, hash(JSON.stringify(c))]]));
   const check = { mode, components: short, baseline: base.findings, known: base.known.split(',').filter(Boolean), skipScan: SKIP_SCAN, skipPages: SKIP_PAGES };
   return `const CHECK = ${JSON.stringify(check)};\n${readFileSync(`${PKG}scripts/figma-check.template.js`, 'utf8')}`;
 }
@@ -53,7 +56,7 @@ export function report(result) {
   }
   const { components } = JSON.parse(readFileSync(`${PKG}docs/figma-components.json`, 'utf8'));
   for (const [id, now] of result.props) {
-    const before = components[id];
+    const before = components[project.baseNode(id)];
     const old = describe(before), cur = describe(now);
     const removed = old.filter((p) => !cur.includes(p)), added = cur.filter((p) => !old.includes(p));
     const name = before.name === now.name ? now.name : `${before.name} → renamed to ${now.name}`;

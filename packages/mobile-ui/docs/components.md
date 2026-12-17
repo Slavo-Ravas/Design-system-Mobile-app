@@ -10,10 +10,10 @@ examples and the rules. Do not invent props or variants that the spec does not l
 with them), plus the icon sets.** A component that is not on this page does not exist. Say so instead of guessing,
 and pick an existing one: the names agents most often guess are in [Names that do not exist](#names-that-do-not-exist).
 
-Import from `@vacuumlabs/mobile-ui`. Figma file: [Mobile App Library](https://www.figma.com/design/9mpQpAPVTVY6FsxGdLL8Yu/Mobile-App-Library).
+Import from `@vacuumlabs/mobile-ui`. Figma file: [VL Mobile Kit](https://www.figma.com/design/9mpQpAPVTVY6FsxGdLL8Yu/Mobile-App-Library).
 Tokens (colours, radius, type, shadows, each with its purpose): the readable table [tokens.md](tokens.md) with the
 class names, and the same as data in [tokens.json](../tokens/tokens.json) (W3C format). Which component to pick for
-which job: the "Choosing" table in `CLAUDE.md` and the design rules in `docs/design-rules/default.md`.
+which job: the "Choosing" table in `CLAUDE.md` and the design rules in `docs/design-rules/` (`project.config.json` says which file applies).
 
 ## Setup
 

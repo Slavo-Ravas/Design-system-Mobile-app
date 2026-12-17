@@ -18,9 +18,10 @@
     "test": "npm run test --workspaces --if-present",
     "build:theme": "npm run build:theme -w @vacuumlabs/mobile-ui",
     "lint": "eslint .",
-    "check": "npm run storybook:list -w mobile && npm run lint && npm run typecheck && npm run check:tokens && npm run check:specs && npm run test",
+    "check": "npm run storybook:list -w mobile && npm run lint && npm run typecheck && npm run check:project && npm run check:tokens && npm run check:specs && npm run test",
     "build:icons": "npm run build:icons -w @vacuumlabs/mobile-ui",
     "build:docs": "npm run build:docs -w @vacuumlabs/mobile-ui",
+    "check:project": "node packages/mobile-ui/scripts/project.mjs --check",
     "check:tokens": "npm run check:tokens -w @vacuumlabs/mobile-ui",
     "check:specs": "npm run check:specs -w @vacuumlabs/mobile-ui"
   },

@@ -1,7 +1,7 @@
 # VL Mobile Kit: instructions for agents
 
 A React Native component library (`@vacuumlabs/mobile-ui`) and an iOS/Android app that uses it.
-Figma is the source of truth for how things look (file key `9mpQpAPVTVY6FsxGdLL8Yu`), the code for how they behave. The owner is a designer, so explain choices in plain language. Decisions and progress live in `PLAN.md`.
+Figma is the source of truth for how things look (the file in `project.config.json` → `figmaFile`; use its key with the Figma tools), the code for how they behave. The owner is a designer, so explain choices in plain language. Decisions and progress live in `PLAN.md`.
 
 ## Working with the owner
 The owner wants to use the terminal as little as possible. Run commands yourself. When something needs the owner, give click-by-click steps in an app (Xcode, Android Studio, a website) first. Offer a terminal command only when there is no other way, one at a time, and say what it does.
@@ -25,9 +25,11 @@ The owner wants to use the terminal as little as possible. Run commands yourself
 | `packages/mobile-ui/eslint` | Lint rules for apps that use the library |
 | `packages/mobile-ui/tokens/MAPPING.md` | React Native Reusables variables ↔ our tokens |
 | `apps/mobile` | Expo Router app, TanStack Query and Form, Zustand, Storybook config |
+| `NEW_PROJECT_GUIDE.md` | For designers: a new client project from this template, step by step, and what only a person does |
 | `FIGMA-FIXES.md` | What to fix in Figma, and every difference between Figma and code |
 | `docs/figma-changes.md` | Every change written into Figma, before and after |
-| `docs/design-rules/default.md` | The design rules every new screen follows, with IDs such as `L-05` |
+| `project.config.json` | Which project this copy is: its name, Figma file, GitHub repository, app name and IDs, design rules. `node packages/mobile-ui/scripts/project.mjs` applies it |
+| `docs/design-rules/default.md` | The design rules every new screen follows, with IDs such as `L-05`. A project may have its own in `project.md` (see `project.config.json`) |
 | `docs/screen-recipes.md` | Six kinds of screen: what they are built from, their code and their frames on the Figma page `Templates` |
 | `docs/figma-guidelines/` | Guideline files for the Figma agent. `components.md` is generated; a person uploads them (see its README) |
 | `packages/mobile-ui/docs/figma-check-baseline.json` | What the Figma file already had when last checked, so `scripts/figma-check.mjs` reports only new problems. Generated |
@@ -118,10 +120,12 @@ Each is in `.claude/skills/<name>/SKILL.md`. Use the one that fits the request.
 | `figma-to-screen` | Build app screens from Figma frames or a description |
 | `screen-to-figma` | Draw app screens into Figma from library instances (needs a yes) |
 | `ui-design-flow` | From a Jira ticket or brief to a prototype in five phases, with the designer approving each |
-| `design-rules` | Check a screen against the rules, add or change a rule |
+| `design-rules` | Check a screen against the rules, add or change a rule, a project's own rules |
+| `new-project` | A new client project: copy of the repository and the Figma file, `project.config.json` |
+| `pull-base-updates` | Bring the base template's updates into a project's copy |
 
 ## Building a screen
-Start from the closest recipe in `docs/screen-recipes.md` and follow `docs/design-rules/default.md`. When a request breaks a rule, follow the request and name the rule.
+Start from the closest recipe in `docs/screen-recipes.md` and follow the design rules that apply (`docs/design-rules/default.md`, or `project.md` when `project.config.json` says so). When a request breaks a rule, follow the request and name the rule.
 1. Look for a component in the library first. Do not restyle one to imitate another.
 2. Import from `@vacuumlabs/mobile-ui`, not from deep paths. Only the large icon sets have their own: `/flags`, `/payment-icons`, `/crypto-icons`, `/brand-icons`, `/store-badges`.
 3. Style with token classes such as `bg-background` and `text-muted-foreground`. The same class works in light and dark.

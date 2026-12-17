@@ -9,7 +9,7 @@ The designer gets a list of problems with links straight to the layers and fixes
 reaches code. Nothing in Figma or the repository changes, except the baseline when the designer keeps findings on
 purpose. Talk in plain words, in the designer's language. They don't need to know the scripts.
 
-The Figma file is the library in `CLAUDE.md` (key `9mpQpAPVTVY6FsxGdLL8Yu`). Run the commands inside
+The Figma file is the project's library (`figmaFile` in `project.config.json`; the key is the part after `/design/`). Run the commands inside
 `packages/mobile-ui`. Keep `use_figma` code and results in the scratchpad, never in the repository.
 
 ## 1. Run the check
