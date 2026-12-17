@@ -93,6 +93,7 @@ Pribúdajú pri každom komponente.
 | Grafy | Krivka prechádza aj mierne nad najvyšší bod | Nikdy nejde nad ani pod hodnoty | Inak by graf ukazoval číslo, ktoré neexistuje |
 | Grafy | Koláč, prstenec a Radial bez legendy | Legenda je zapnutá, dá sa vypnúť | Bez nej nie je jasné, čo farba znamená |
 | Chart / Radial | Čiary mriežky `#cccccc` | `border` | Pevná farba, vo Figme chýba token |
+| Chart / Radar | `Grid Custom`: z mriežky len vonkajšia línia | Nepostavené, najbližšie je `showAxes={false}` | Vzhľad sa dá dosiahnuť takmer rovnako |
 | Chart / Bar, Mixed | Legenda Item 1 až 5 | Bez legendy | Názvy sú už pri stĺpcoch |
 | Chip | Pressed a Disabled chýbajú | Doplnené | Filter sa musí dať vypnúť |
 | Pagination | Previous a Next slovom, viac čísel | Predvolene len šípky, najviac tri čísla | Šírka telefónu |

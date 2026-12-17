@@ -1,0 +1,1181 @@
+{
+  "source": {
+    "fileKey": "9mpQpAPVTVY6FsxGdLL8Yu",
+    "exported": "2026-12-16",
+    "note": "Read-only snapshot of the names in Figma. Do not edit by hand; refresh it from Figma."
+  },
+  "components": {
+    "118:2690": {
+      "name": "Divider",
+      "variants": {
+        "Orientation": [
+          "Horizontal",
+          "Vertical"
+        ]
+      },
+      "props": []
+    },
+    "124:27": {
+      "name": "Toggle",
+      "variants": {
+        "Variant": [
+          "Default",
+          "Outline"
+        ],
+        "Size": [
+          "Default",
+          "sm",
+          "lg"
+        ],
+        "State": [
+          "Default",
+          "Pressed",
+          "Disabled"
+        ]
+      },
+      "props": [
+        "Icon",
+        "Toggle Text",
+        "Show Text",
+        "Show Icon"
+      ]
+    },
+    "17100:10130": {
+      "name": "Badge Number",
+      "variants": {
+        "Variant": [
+          "Default",
+          "Secondary",
+          "Outline",
+          "Red (Error)",
+          "Green (Success)",
+          "Orange (Pending)",
+          "Verified",
+          "Blue (Info)"
+        ]
+      },
+      "props": [
+        "Badge Text"
+      ]
+    },
+    "17100:29935": {
+      "name": "Avatar",
+      "variants": {
+        "Type": [
+          "Image",
+          "Fallback"
+        ],
+        "Size": [
+          "12",
+          "10",
+          "8",
+          "6",
+          "5"
+        ]
+      },
+      "props": [
+        "Fallback Text"
+      ]
+    },
+    "17100:83077": {
+      "name": "Avatar Group",
+      "variants": {},
+      "props": [
+        "Item 5",
+        "Item 4"
+      ]
+    },
+    "17179:197284": {
+      "name": "Calendar / Basic",
+      "variants": {
+        "Type": [
+          "Month and Year Selector",
+          "Basic",
+          "Range Calendar",
+          "Range Calendar - 3 columns",
+          "Persian"
+        ],
+        "Mobile": [
+          "No",
+          "Yes"
+        ]
+      },
+      "props": [
+        "Show Next Button",
+        "Show Previous Button"
+      ]
+    },
+    "17374:183180": {
+      "name": "Card",
+      "variants": {},
+      "props": [
+        "Card Header",
+        "Card Content",
+        "Card Footer",
+        "Swap Content",
+        "Swap Footer",
+        "Card Title",
+        "Card Description"
+      ]
+    },
+    "17382:13106": {
+      "name": "Slider",
+      "variants": {
+        "Range": [
+          "No",
+          "Yes"
+        ]
+      },
+      "props": []
+    },
+    "18399:35018": {
+      "name": "With time presets / Item",
+      "variants": {
+        "State": [
+          "Default",
+          "Hover",
+          "Selected"
+        ]
+      },
+      "props": []
+    },
+    "183:74": {
+      "name": "Textarea",
+      "variants": {
+        "State": [
+          "Default",
+          "Filled",
+          "Active",
+          "Disabled",
+          "Error"
+        ]
+      },
+      "props": [
+        "Placeholder Text"
+      ]
+    },
+    "18415:7484": {
+      "name": "Time Picker",
+      "variants": {
+        "State": [
+          "Default",
+          "Hover",
+          "Focus",
+          "Disabled"
+        ]
+      },
+      "props": []
+    },
+    "18482:48401": {
+      "name": "Sonner",
+      "variants": {
+        "State": [
+          "Default",
+          "Focus"
+        ]
+      },
+      "props": [
+        "Description",
+        "Title Text",
+        "Description Text",
+        "Action",
+        "Icon"
+      ]
+    },
+    "18597:81811": {
+      "name": "Scroll-area / Vertical",
+      "variants": {},
+      "props": []
+    },
+    "18597:81812": {
+      "name": "Scroll-area / Horizontal",
+      "variants": {},
+      "props": []
+    },
+    "18665:25956": {
+      "name": "Spinner",
+      "variants": {
+        "Size": [
+          "8",
+          "6",
+          "5",
+          "4",
+          "3"
+        ],
+        "Spin Degree (for animation)": [
+          "0",
+          "90",
+          "180",
+          "270"
+        ]
+      },
+      "props": [
+        "Icon"
+      ]
+    },
+    "18672:198607": {
+      "name": "Item",
+      "variants": {
+        "Variant": [
+          "Default",
+          "Outline",
+          "Muted"
+        ],
+        "Size": [
+          "Default",
+          "Small"
+        ]
+      },
+      "props": [
+        "Title Text",
+        "Description Text",
+        "Show Description",
+        "Show Title",
+        "Show Media",
+        "Show Actions"
+      ]
+    },
+    "18672:218902": {
+      "name": "ItemGroup",
+      "variants": {},
+      "props": [
+        "Show Separators"
+      ]
+    },
+    "18672:224279": {
+      "name": "ButtonGroup",
+      "variants": {
+        "Orientation": [
+          "Horizontal",
+          "Vertical"
+        ],
+        "Variant": [
+          "Outline",
+          "Default",
+          "Secondary"
+        ]
+      },
+      "props": [
+        "Button 6",
+        "Button 5",
+        "Button 4",
+        "Button 3",
+        "Button 2",
+        "Button 1"
+      ]
+    },
+    "18672:226415": {
+      "name": "Input",
+      "variants": {
+        "State": [
+          "Default",
+          "Active",
+          "Filled",
+          "Disabled",
+          "Error"
+        ]
+      },
+      "props": [
+        "Placeholder:",
+        "Addon 1",
+        "Addon 2",
+        "Addon 3",
+        "Addon 4"
+      ]
+    },
+    "18672:2962": {
+      "name": "Empty",
+      "variants": {},
+      "props": [
+        "Show Media",
+        "Title Text",
+        "Description Text",
+        "Show Description",
+        "Show Title"
+      ]
+    },
+    "18672:6043": {
+      "name": "Item / Media",
+      "variants": {
+        "Variant": [
+          "Icon",
+          "Image",
+          "Icon (Simple)",
+          "AvatarGroup",
+          "Avatar"
+        ]
+      },
+      "props": [
+        "Icon Swap"
+      ]
+    },
+    "18684:15220": {
+      "name": "Field",
+      "variants": {
+        "Data Invalid": [
+          "False",
+          "True"
+        ]
+      },
+      "props": [
+        "Input Type",
+        "Label Text",
+        "Label",
+        "Helper Text:",
+        "Description",
+        "Link",
+        "Link Text"
+      ]
+    },
+    "18684:180466": {
+      "name": "Switch Group",
+      "variants": {},
+      "props": [
+        "Switch 6",
+        "Switch 5",
+        "Switch 4",
+        "Switch 3"
+      ]
+    },
+    "18684:28064": {
+      "name": "Checkbox Group",
+      "variants": {},
+      "props": [
+        "Checkbox 6",
+        "Checkbox 5",
+        "Checkbox 4",
+        "Checkbox 3",
+        "Checkbox 2"
+      ]
+    },
+    "18692:40391": {
+      "name": "Field / Separator",
+      "variants": {},
+      "props": [
+        "Show Text",
+        "Text"
+      ]
+    },
+    "18707:209306": {
+      "name": "ButtonGroup + Input",
+      "variants": {
+        "ButtonGroup Placement": [
+          "Both",
+          "Start",
+          "End"
+        ]
+      },
+      "props": []
+    },
+    "18707:214048": {
+      "name": "Toggle Group",
+      "variants": {
+        "Width": [
+          "Hug",
+          "Fill"
+        ]
+      },
+      "props": [
+        "Toggle 1",
+        "Toggle 2",
+        "Toggle 3",
+        "Toggle 4",
+        "Toggle 5",
+        "Toggle Last"
+      ]
+    },
+    "20880:8984": {
+      "name": "Bottom Navigation",
+      "variants": {},
+      "props": []
+    },
+    "208:1701": {
+      "name": "Pagination",
+      "variants": {},
+      "props": []
+    },
+    "20937:20966": {
+      "name": "Floating Button",
+      "variants": {
+        "State": [
+          "Default",
+          "Pressed",
+          "Disabled"
+        ],
+        "Variant": [
+          "with label",
+          "icon"
+        ]
+      },
+      "props": [
+        "Button Text",
+        "Show Left Icon",
+        "Left Icon",
+        "Show Right Icon",
+        "Right Icon"
+      ]
+    },
+    "20939:43855": {
+      "name": "Nav Bar",
+      "variants": {
+        "Variant": [
+          "Default",
+          "Custom"
+        ]
+      },
+      "props": [
+        "Left Icon",
+        "Supported Text",
+        "Supported Text:",
+        "Title:",
+        "Title",
+        "Right Actions",
+        "Action link",
+        "Action link:",
+        "Action buttons",
+        "Action button 1",
+        "Action button 2"
+      ]
+    },
+    "20956:23511": {
+      "name": "InputGroup - Textarea",
+      "variants": {
+        "Type": [
+          "Textarea"
+        ],
+        "State": [
+          "Default",
+          "Active",
+          "Filled",
+          "Disabled",
+          "Error"
+        ]
+      },
+      "props": [
+        "Placeholder Text",
+        "Addon 1 (inline-start)",
+        "Addon 2 (inline-start)",
+        "Addon 1 (inline-end)",
+        "Addon 2 (inline-end)",
+        "Addon (block-start)",
+        "Addon (block-end)"
+      ]
+    },
+    "20964:10806": {
+      "name": "SearchInput",
+      "variants": {
+        "State": [
+          "Default",
+          "Active",
+          "Filled",
+          "Disabled"
+        ]
+      },
+      "props": [
+        "Placeholder:",
+        "Icon Right",
+        "Addon 2",
+        "Addon 3",
+        "Addon 4",
+        "Value"
+      ]
+    },
+    "20964:9862": {
+      "name": "Search Bar",
+      "variants": {
+        "Variant": [
+          "Action link",
+          "Back button"
+        ]
+      },
+      "props": [
+        "Action link",
+        "Action link:",
+        "Left icon"
+      ]
+    },
+    "20964:9890": {
+      "name": "Search Top Bar",
+      "variants": {
+        "Scroll": [
+          "False",
+          "True"
+        ]
+      },
+      "props": []
+    },
+    "20975:15092": {
+      "name": "Input / Addon Button",
+      "variants": {
+        "Variant": [
+          "Secondary",
+          "Outline",
+          "Ghost"
+        ],
+        "State": [
+          "Default",
+          "Pressed",
+          "Disabled"
+        ]
+      },
+      "props": [
+        "Button Text",
+        "Show Left Icon",
+        "Left Icon",
+        "Show Right Icon",
+        "Right Icon"
+      ]
+    },
+    "20981:20594": {
+      "name": "Action item",
+      "variants": {
+        "State": [
+          "Enabled",
+          "Pressed",
+          "Disabled"
+        ]
+      },
+      "props": []
+    },
+    "20981:20757": {
+      "name": "ActionItemGroup",
+      "variants": {},
+      "props": []
+    },
+    "20987:1172": {
+      "name": "Input - Complex",
+      "variants": {
+        "Variant": [
+          "Default",
+          "Active",
+          "Filled",
+          "Disabled",
+          "Disabled (Filled)",
+          "Error"
+        ]
+      },
+      "props": [
+        "Prefix",
+        "Suffix",
+        "Label:",
+        "Value:",
+        "Addon 1",
+        "Addon 2"
+      ]
+    },
+    "21033:11758": {
+      "name": "Tabs",
+      "variants": {
+        "Style": [
+          "Default",
+          "Underlined"
+        ]
+      },
+      "props": [
+        "Show 3rd Tabs Trigger",
+        "Show 4th Tabs Trigger",
+        "Show 5th Tabs Trigger",
+        "Show 6th Tabs Trigger",
+        "Show 7th Tabs Trigger",
+        "Show 8th Tabs Trigger"
+      ]
+    },
+    "21034:1080": {
+      "name": "Chip",
+      "variants": {
+        "Variant": [
+          "Primary",
+          "Secondary"
+        ],
+        "Selected": [
+          "False",
+          "True"
+        ]
+      },
+      "props": [
+        "Icon:",
+        "Label:",
+        "Label",
+        "Icon"
+      ]
+    },
+    "22:1330": {
+      "name": "Accordion",
+      "variants": {},
+      "props": [
+        "Item 8",
+        "Item 7",
+        "Item 6",
+        "Item 5",
+        "Item 4",
+        "Item 3"
+      ]
+    },
+    "241:1368": {
+      "name": "Carousel",
+      "variants": {
+        "Orientation": [
+          "Horizontal",
+          "Vertical"
+        ],
+        "Breakpoint": [
+          "lg",
+          "md",
+          "sm"
+        ]
+      },
+      "props": []
+    },
+    "244:2831": {
+      "name": "Bottom sheet",
+      "variants": {
+        "Variant": [
+          "Default",
+          "Full Screen",
+          "Expandable Default",
+          "Expandable Expanded"
+        ]
+      },
+      "props": [
+        "Show Header",
+        "Show Footer",
+        "Show Dragger"
+      ]
+    },
+    "26:160": {
+      "name": "Alert",
+      "variants": {
+        "Variant": [
+          "Default",
+          "Success",
+          "Warning",
+          "Error",
+          "Info"
+        ]
+      },
+      "props": [
+        "Description:",
+        "Title:",
+        "Icon Name",
+        "Title",
+        "Description",
+        "Icon",
+        "Button"
+      ]
+    },
+    "26:169": {
+      "name": "Badge",
+      "variants": {
+        "Variant": [
+          "Default",
+          "Secondary",
+          "Outline",
+          "Verified",
+          "Green (Success)",
+          "Orange (Pending)",
+          "Red (Error)",
+          "Blue (Info)"
+        ]
+      },
+      "props": [
+        "Label:",
+        "Show Left Icon",
+        "Show Right Icon",
+        "Left Icon",
+        "Right Icon"
+      ]
+    },
+    "26:245": {
+      "name": "Typography / Blockquote",
+      "variants": {},
+      "props": [
+        "Text"
+      ]
+    },
+    "26:281": {
+      "name": "Typography / List",
+      "variants": {},
+      "props": [
+        "Text"
+      ]
+    },
+    "28:1540": {
+      "name": "Aspect Ratio",
+      "variants": {
+        "Ratio": [
+          "1:1",
+          "4:3",
+          "3:4",
+          "5:4",
+          "4:5",
+          "3:2",
+          "2:3",
+          "16:10",
+          "10:16",
+          "16:9",
+          "9:16",
+          "2:1",
+          "1:2",
+          "1.618:1",
+          "1:1.618",
+          "21:9",
+          "9:21"
+        ]
+      },
+      "props": []
+    },
+    "295:462": {
+      "name": "Skeleton",
+      "variants": {
+        "Variant": [
+          "Default",
+          "Card",
+          "Text"
+        ]
+      },
+      "props": []
+    },
+    "296:4740": {
+      "name": "Progress",
+      "variants": {
+        "Percent": [
+          "100%",
+          "75%",
+          "50%",
+          "25%",
+          "0%"
+        ]
+      },
+      "props": []
+    },
+    "325:388": {
+      "name": "Table",
+      "variants": {},
+      "props": [
+        "Caption Text",
+        "Show Caption",
+        "Show Footer",
+        "Show 3rd Column",
+        "Show 4rd Column",
+        "Show 2nd Column",
+        "Show 5th Column",
+        "Show 6th Column",
+        "Show 1st Column",
+        "Show Last Column"
+      ]
+    },
+    "334:4051": {
+      "name": "Date Picker",
+      "variants": {
+        "State": [
+          "Default",
+          "Active",
+          "Disabled",
+          "Pressed"
+        ],
+        "Type": [
+          "Icon Left",
+          "Icon Right"
+        ]
+      },
+      "props": []
+    },
+    "345:11530": {
+      "name": "Select",
+      "variants": {
+        "State": [
+          "Default",
+          "Active",
+          "Filled",
+          "Filled (Active)",
+          "Disabled"
+        ]
+      },
+      "props": [
+        "Placeholder",
+        "Show Icon",
+        "Icon"
+      ]
+    },
+    "37:58": {
+      "name": "Typography / InlineCode",
+      "variants": {},
+      "props": [
+        "Text"
+      ]
+    },
+    "37:931": {
+      "name": "Button",
+      "variants": {
+        "Size": [
+          "Large",
+          "Medium",
+          "Small"
+        ],
+        "Variant": [
+          "Default",
+          "Secondary",
+          "Destructive",
+          "Outline",
+          "Ghost",
+          "Link"
+        ],
+        "Version": [
+          "Text button",
+          "Ico button"
+        ],
+        "State": [
+          "Default",
+          "Pressed",
+          "Disabled",
+          "Loading"
+        ]
+      },
+      "props": [
+        "Button Text",
+        "Show Left Icon",
+        "Left Icon",
+        "Show Right Icon",
+        "Right Icon"
+      ]
+    },
+    "40:330": {
+      "name": "Typography / Code",
+      "variants": {},
+      "props": []
+    },
+    "430:4114": {
+      "name": "Combobox",
+      "variants": {
+        "Type": [
+          "Default",
+          "With Group Label"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Focus",
+          "Disabled",
+          "Pressed"
+        ]
+      },
+      "props": [
+        "Avatar",
+        "Group Label",
+        "Text",
+        "Icon"
+      ]
+    },
+    "43:11329": {
+      "name": "Payment Method Icon",
+      "variants": {
+        "Name": [
+          "(42 options)"
+        ]
+      },
+      "props": []
+    },
+    "43:27699": {
+      "name": "Crypto Icon",
+      "variants": {
+        "Symbol": [
+          "(463 options)"
+        ]
+      },
+      "props": []
+    },
+    "43:27724": {
+      "name": "Store Badge",
+      "variants": {
+        "Store": [
+          "Google Play",
+          "App Store",
+          "Galaxy Store",
+          "AppGallery",
+          "F-Droid",
+          "Microsoft",
+          "Amazon Appstore",
+          "One Store",
+          "Chromebook"
+        ],
+        "Style": [
+          "Black",
+          "Outline"
+        ]
+      },
+      "props": []
+    },
+    "43:2903": {
+      "name": "Flag",
+      "variants": {
+        "Name": [
+          "(260 options)"
+        ]
+      },
+      "props": []
+    },
+    "43:397": {
+      "name": "Social Media Icon",
+      "variants": {
+        "Name": [
+          "(69 options)"
+        ],
+        "Colors": [
+          "Neutral",
+          "Original"
+        ]
+      },
+      "props": []
+    },
+    "449:7467": {
+      "name": "Charts / Legend",
+      "variants": {},
+      "props": [
+        "Item 2",
+        "Item 3",
+        "Item 4",
+        "Item 5"
+      ]
+    },
+    "449:7503": {
+      "name": "Chart / Bar Chart",
+      "variants": {
+        "Type": [
+          "Basic",
+          "Multiple",
+          "Label",
+          "Stacked",
+          "Negative",
+          "Active",
+          "Horizontal",
+          "Custom Label",
+          "Mixed"
+        ]
+      },
+      "props": [
+        "Show Grid",
+        "Show Legend"
+      ]
+    },
+    "46:112": {
+      "name": "Checkbox",
+      "variants": {
+        "Checked": [
+          "No",
+          "Yes"
+        ],
+        "State": [
+          "Default",
+          "Disabled",
+          "Pressed"
+        ],
+        "Box": [
+          "False",
+          "True"
+        ],
+        "Checkbox": [
+          "Left",
+          "Right"
+        ]
+      },
+      "props": [
+        "Description:",
+        "Show Description",
+        "Label:",
+        "Show Label"
+      ]
+    },
+    "517:111675": {
+      "name": "Chart / Area Chart",
+      "variants": {
+        "Type": [
+          "Basic",
+          "Linear",
+          "Step",
+          "Stacked",
+          "Stacked Expanded"
+        ],
+        "Gradient": [
+          "No",
+          "Yes"
+        ]
+      },
+      "props": [
+        "Show Legend",
+        "Show Grid"
+      ]
+    },
+    "520:6888": {
+      "name": "Chart / Line Chart",
+      "variants": {
+        "Type": [
+          "Basic",
+          "Linear",
+          "Step",
+          "Multiple",
+          "Dots",
+          "Dots Colors",
+          "Label"
+        ]
+      },
+      "props": [
+        "Show Legend",
+        "Show Grid"
+      ]
+    },
+    "523:7181": {
+      "name": "Chart / Pie Chart / Full",
+      "variants": {
+        "Type": [
+          "Basic",
+          "Label"
+        ]
+      },
+      "props": [
+        "Show Label List",
+        "Show Legend"
+      ]
+    },
+    "523:7880": {
+      "name": "Chart / Pie Chart / Donut",
+      "variants": {
+        "Type": [
+          "Stacked",
+          "Active",
+          "Basic"
+        ]
+      },
+      "props": [
+        "Show Text",
+        "Donut Text",
+        "Description Text"
+      ]
+    },
+    "523:8354": {
+      "name": "Charts / Tooltip",
+      "variants": {},
+      "props": [
+        "Header",
+        "Show Header",
+        "Show Footer",
+        "Show 2nd Item",
+        "Show 3rd Item"
+      ]
+    },
+    "523:9062": {
+      "name": "Chart / Pie Chart / Donut / Interactive",
+      "variants": {},
+      "props": [
+        "Show Item 1",
+        "Show Item 2",
+        "Show Item 3",
+        "Show Item 4",
+        "Show Item 5"
+      ]
+    },
+    "524:3257": {
+      "name": "Chart / Radar Chart",
+      "variants": {
+        "Type": [
+          "Basic",
+          "Dots",
+          "Multiple",
+          "Lines Only",
+          "Grid Custom",
+          "Grid Filled",
+          "Grid Circle",
+          "No lines",
+          "Grid Circle Filled"
+        ]
+      },
+      "props": [
+        "Show Radius Axis",
+        "Show Grid",
+        "Show Label",
+        "Show Legend"
+      ]
+    },
+    "533:6153": {
+      "name": "Chart / Radial Chart ",
+      "variants": {
+        "Type": [
+          "Basic",
+          "Grid",
+          "Label",
+          "Text",
+          "Shape",
+          "Stacked"
+        ]
+      },
+      "props": []
+    },
+    "579:7003": {
+      "name": "_Chart / Card",
+      "variants": {},
+      "props": [
+        "Slot (swap it with your content)",
+        "Footer Text",
+        "Footer Descripion Text",
+        "Icon"
+      ]
+    },
+    "60:450": {
+      "name": "Switch",
+      "variants": {
+        "Active": [
+          "Off",
+          "On"
+        ],
+        "Type": [
+          "Default",
+          "Box"
+        ],
+        "Toggle": [
+          "Left",
+          "Right"
+        ]
+      },
+      "props": [
+        "Label:",
+        "Show Label",
+        "Description:",
+        "Show Description"
+      ]
+    },
+    "65:326": {
+      "name": "RadioButton",
+      "variants": {
+        "Active": [
+          "Off",
+          "On"
+        ],
+        "Box": [
+          "False",
+          "True"
+        ],
+        "Control": [
+          "Left",
+          "Right"
+        ]
+      },
+      "props": [
+        "Label:",
+        "Show Label",
+        "Show Description",
+        "Description:"
+      ]
+    },
+    "81:141": {
+      "name": "InputOTP",
+      "variants": {
+        "Variant": [
+          "Digits Only",
+          "With Separator",
+          "Simple",
+          "With Spacing"
+        ]
+      },
+      "props": []
+    }
+  }
+}

@@ -1,13 +1,84 @@
+---
+name: Text
+import: "import { Text } from '@vacuumlabs/mobile-ui'"
+group: Content
+figma-node: none
+aliases: heading, title, paragraph, label, typography, caption
+spec-version: 1
+---
+
 # Text
 
-All text in the app. It loads the right Geist file for each weight.
+## Purpose
+All text in the app, in the right Geist file for each weight.
 
-**Use** `variant` to pick the role: `h1` to `h4`, `lead`, `large`, `p` (default), `small`, `muted`.
-**Do not use** `Text` from `react-native`, or `fontWeight` and `font-bold`. Geist has one file per weight, so use `font-sans`, `font-sans-medium`, `font-sans-semibold` or `font-sans-bold`.
+## When to use
+- Every text outside other components.
 
+## When NOT to use
+- A quotation, bullets or code → `Blockquote`, `List`, `Code`.
+- Text that can be pressed → `Button` with `variant="link"`.
+
+## Anatomy
+Only the text.
+
+## Variants & props
+Variants: h1, h2, h3, h4, p, lead, large, small, muted.
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `variant` | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'p' \| 'lead' \| 'large' \| 'small' \| 'muted'` | `'p'` | Text styles | |
+
+It also takes the props of `Text` from React Native, such as `children` and `numberOfLines`. Color, alignment and weight go to `className`.
+
+Allowed values of variant: h1, h2, h3, h4, p, lead, large, small, muted.
+- `h1` — 36 points, bold. One on a screen, only where there is no `TopBar`.
+- `h2` — 30 points, semibold. The main heading of a screen.
+- `h3` — 24 points, semibold. A part of a screen.
+- `h4` — 20 points, semibold. A smaller part.
+- `p` — 16 points. Ordinary text.
+- `lead` — 20 points, gray. The first sentence under a large heading.
+- `large` — 18 points, semibold. A value or a name that stands out, not a heading.
+- `small` — 14 points, medium. Labels and rows.
+- `muted` — 14 points, medium, gray. Less important information.
+
+Do NOT use: `size`, `weight`, `color`, `as`, `"body"`, `"caption"`, `"title"` — they don't exist.
+
+## Invalid combinations
+- `font-bold` or `fontWeight` with any variant — MUST NOT be used together: Geist has one file per weight. Use `font-sans`, `font-sans-medium`, `font-sans-semibold` or `font-sans-bold`.
+
+## Behavior
+- The text grows with the system setting. Nothing turns that off.
+- Inside components such as `Button` it takes their color and size.
+
+## Touch
+- It is not pressed.
+
+## Accessibility
+- MUST use `h1` to `h4` for headings, so people can jump between them. Checked by: test `text.test.tsx`.
+- MUST NOT pick a heading only for its size. Checked by: review (by hand).
+- MUST NOT set `allowFontScaling={false}`. Checked by: review (by hand).
+
+## Content
+- Sentence case. No text in capital letters.
+
+## Examples
+### Correct
 ```tsx
 <Text variant="h2">Account</Text>
 <Text variant="muted">Last updated today</Text>
+<Text className="font-sans-semibold text-destructive">Overdue</Text>
+```
+### Incorrect
+```tsx
+<Text style={{ fontSize: 22, fontWeight: '700' }}>Account</Text>   // WHY: the size is not a token and the weight has no file
+<Text className="text-gray-500">Today</Text>                       // WHY: not a token, it does not change in dark; use text-muted-foreground
 ```
 
-Headings are announced as headings. Text grows with the system text size; do not turn that off.
+## Agent rules
+- MUST import `Text` from the library, never from `react-native`. Checked by: review (by hand).
+- MUST use color tokens such as `text-muted-foreground`. Checked by: review (by hand).
+- SHOULD let text wrap. `numberOfLines` is for rows where the whole text is one press away.
+
+## Related
+Not in this system: `Heading`, `Typography`, `Title`, `Paragraph`, `Caption` — use `Text` with `variant`.

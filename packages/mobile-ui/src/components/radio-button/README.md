@@ -1,15 +1,115 @@
+---
+name: RadioButton
+import: "import { RadioButton, RadioGroup } from '@vacuumlabs/mobile-ui'"
+group: Forms
+figma-node: "65:326"
+aliases: radio, single choice, option
+spec-version: 1
+---
+
 # RadioButton
 
-Exactly one choice from a few options that are all visible.
+## Purpose
+One answer out of two to four, all visible at once. It always lives in a `RadioGroup`.
 
-**Use it for** two to four options.
-**Do not use it for** more options (Select), any number of choices (Checkbox), or on and off (Switch).
+## When to use
+- Two to four options people should compare, such as ways of delivery.
 
+## When NOT to use
+- Five to 15 options → `Select`.
+- Any number of options → `Checkbox`.
+- On or off → `Switch`.
+- Changing the view above a list → `ToggleGroup`.
+
+## Anatomy
+A circle, a label and a description, all one touch target. `box` puts them in a frame.
+
+## Variants & props
+Variants: none.
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `value` | `string` | required | none | The value the group reports |
+| `label` | `string` | none | Show Label + Label | Leave out only when the text is elsewhere |
+| `description` | `string` | none | Show Description + Description | |
+| `box` | `boolean` | none | Box | Puts the whole row in a bordered box that is highlighted when on. |
+| `controlPosition` | `'left' \| 'right'` | none | Control | Side of the control. |
+| `disabled` | `boolean` | none | none | |
+| `accessibilityLabel` | `string` | none | none | Required without `label` |
+| `className` | `string` | none | none | Position in the layout only |
+
+It also takes `testID`, `onFocus`, `onBlur` and `accessibilityHint`.
+
+Allowed values of controlPosition: left, right.
+- `left` — before the label. The usual place.
+- `right` — after the label, when the texts should line up.
+
+Allowed values of Figma Active: Off, On.
+- `Off` — its `value` is not the `value` of the group.
+- `On` — its `value` is the `value` of the group.
+
+Allowed values of Figma Box: False, True.
+- `False` — no prop.
+- `True` — the `box` prop.
+
+Allowed values of Figma Control: Left, Right.
+- `Left` — `controlPosition="left"`.
+- `Right` — `controlPosition="right"`.
+
+Do NOT use: `checked`, `onPress`, `name`, `selected` — they don't exist.
+
+`RadioGroup`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `onValueChange` | `(value: string) => void` | required | none | |
+| `accessibilityLabel` | `string` | required | none | The question the options answer |
+| `children` | `ReactNode` | required | none | RadioButtons |
+| `value` | `string` | none | none | Value of the chosen option |
+| `disabled` | `boolean` | `false` | none | Turns off all options |
+| `className` | `string` | none | none | Position in the layout only |
+
+## Invalid combinations
+- `RadioButton` without a `RadioGroup` around it — MUST NOT be used together: it throws an error.
+- `description` without `label` — MUST NOT be used together: the description would not be shown.
+
+## Behavior
+- The group knows which option is chosen. A single option has no state of its own.
+- A chosen option cannot be turned off by pressing it again.
+
+## Touch
+- The whole row can be pressed, not only the circle. `RadioGroup` sets the space between rows.
+
+## Accessibility
+- MUST name the group with `accessibilityLabel`. Checked by: TypeScript.
+- MUST have a `label` or an `accessibilityLabel` on every option. Checked by: TypeScript.
+- Screen readers read the label, "radio button" and whether it is chosen.
+
+## Content
+- Options of the same kind and about the same length. Put the explanation in `description`.
+
+## Examples
+### Correct
 ```tsx
-<RadioGroup accessibilityLabel="Plan" value={plan} onValueChange={setPlan}>
-  <RadioButton value="starter" label="Starter" description="For small teams." />
-  <RadioButton value="pro" label="Pro" />
+<RadioGroup accessibilityLabel="Delivery" value={delivery} onValueChange={setDelivery}>
+  <RadioButton box value="courier" label="Courier" description="Tomorrow, 4 EUR" />
+  <RadioButton box value="pickup" label="Pick up in a shop" description="Today, free" />
 </RadioGroup>
 ```
+### Incorrect
+```tsx
+<RadioButton label="Courier" value="courier" />              // WHY: without RadioGroup it throws an error
+<RadioGroup value={country} onValueChange={setCountry} />    // WHY: no name and no options; a long list is a Combobox
+```
 
-A RadioButton works only inside a RadioGroup. The group holds the value and tells screen readers what the question is.
+## Agent rules
+- MUST be inside a `RadioGroup`. Checked by: review (by hand).
+- SHOULD have the most common option chosen in advance, unless the choice costs money or gives consent.
+
+## Related
+Use instead:
+- Use Select instead when there are 5 to 15 options.
+- Use Checkbox instead when more options can be chosen.
+- Use ToggleGroup instead when the choice changes a view and is not part of a form.
+
+Not in this system: `Radio`, `RadioGroupItem`, `RadioCard` — use `RadioButton`, with `box` for a card.

@@ -1,10 +1,297 @@
+---
+name: Charts
+import: "import { BarChart, LineChart, AreaChart, PieChart, RadarChart, RadialChart, ChartCard, ChartLegend, ChartTooltip } from '@vacuumlabs/mobile-ui'"
+group: Charts
+figma-node: "449:7503"
+aliases: graph, plot, bar, line, area, pie, donut, radar, gauge, statistics
+family: true
+spec-version: 1
+---
+
 # Charts
 
-`BarChart`, `LineChart`, `AreaChart`, `PieChart` (also donut), `RadarChart`, `RadialChart`, and `ChartCard`, `ChartLegend`, `ChartTooltip` around them.
+## Purpose
+Numbers where the shape says more than the figures.
 
-**Use it for** numbers where the shape says more than the figures.
-**Do not use it for** one or two numbers (write them) or exact values people compare (Table).
+## When to use
+- Comparing things → `BarChart`, with long names `orientation="horizontal"`.
+- Change over time → `LineChart`.
+- Change over time and the total → `AreaChart` with `stacked`.
+- Parts of a whole, at most five → `PieChart`.
+- One value out of a maximum → `RadialChart` with `max` and `centerText`.
+- Several qualities of the same thing → `RadarChart`.
 
+## When NOT to use
+- One or two numbers → write them with `Text`.
+- Exact values people compare → `Table`.
+- How much of a task is done → `Progress`.
+
+## Anatomy
+`ChartCard` with a title, one chart with its legend, and the conclusion in words under it.
+
+## Variants & props
+Each chart has its own props. `data` and `series` have these shapes:
+- For bar, line, area and radar charts `data` is a list of `{ label, values }`, with one number in `values` for each of `series`, and `series` a list of `{ label, color? }`.
+- For pie and radial charts `data` is a list of `{ label, value, color? }`.
+- `color` is a number from 1 to 5, the tokens `chart-1` to `chart-5`. Without it the colors go in order.
+
+Do NOT use: `x`, `xKey`, `config`, `colors`, `"#ff0000"` — they don't exist.
+
+`BarChart`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `data` | `ChartPoint[]` | required | none | One place on the axis for each entry |
+| `series` | `ChartSeries[]` | required | none | One entry for each number in `values`. |
+| `accessibilityLabel` | `string` | required | none | What the chart shows. Screen readers read it together with all values. |
+| `height` | `number` | `194` | none | Height of the drawing in points, without labels and legend |
+| `showGrid` | `boolean` | `true` | Show Grid | |
+| `showLegend` | `boolean` | `true`, `false` with `colorByItem` | Show Legend | |
+| `showYAxis` | `boolean` | none | none | Numbers on the left. |
+| `showTooltip` | `boolean` | `true` | none | Tapping a place shows its exact values |
+| `formatValue` | `(value: number) => string` | none | none | |
+| `orientation` | `'vertical' \| 'horizontal'` | none | Type=Horizontal | `horizontal` suits long names and more than about seven items. |
+| `stacked` | `boolean` | none | Type=Stacked | Puts series on top of each other instead of side by side. |
+| `colorByItem` | `boolean` | none | Type=Mixed | Each bar has its own color. Only for one series. |
+| `showValues` | `boolean` | none | Type=Label | Writes the value at the end of each bar. |
+| `labelsInside` | `boolean` | none | Type=Custom Label | Horizontal only: the name stands inside the bar. |
+| `activeIndex` | `number` | none | Type=Active | Bar to point out. A tapped bar is pointed out too. |
+| `className` | `string` | none | none | Position in the layout only |
+
+Allowed values of orientation: vertical, horizontal.
+- `vertical` — columns. Up to about seven items.
+- `horizontal` — rows, for long names and more items.
+
+Allowed values of Figma Type: Basic, Multiple, Label, Stacked, Negative, Active, Horizontal, Custom Label, Mixed.
+- `Basic` — one entry in `series`.
+- `Multiple` — more entries in `series`.
+- `Label` — `showValues`.
+- `Stacked` — `stacked`.
+- `Negative` — numbers below zero in `data`.
+- `Active` — `activeIndex`.
+- `Horizontal` — `orientation="horizontal"`.
+- `Custom Label` — `orientation="horizontal"` with `showValues` and `labelsInside`.
+- `Mixed` — `orientation="horizontal"` with `colorByItem`.
+
+`LineChart`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `data` | `ChartPoint[]` | required | none | One place on the axis for each entry |
+| `series` | `ChartSeries[]` | required | none | One entry for each number in `values`. |
+| `accessibilityLabel` | `string` | required | none | What the chart shows. Screen readers read it together with all values. |
+| `height` | `number` | `194` | none | Height of the drawing in points, without labels and legend. |
+| `showGrid` | `boolean` | `true` | Show Grid | |
+| `showLegend` | `boolean` | `true` | Show Legend | |
+| `showYAxis` | `boolean` | none | none | Numbers on the left. |
+| `showTooltip` | `boolean` | `true` | none | Tapping a place shows its exact values. |
+| `formatValue` | `(value: number) => string` | none | none | |
+| `curve` | `'smooth' \| 'linear' \| 'step'` | `'smooth'` | Type=Linear, Step | |
+| `showDots` | `boolean` | `false` | Type=Dots | |
+| `colorByItem` | `boolean` | `false` | Type=Dots Colors | Each dot has its own color. Only for one series, where dots are different things. |
+| `showValues` | `boolean` | `false` | Type=Label | Writes the value above each dot. |
+| `className` | `string` | none | none | Position in the layout only |
+
+Allowed values of curve: smooth, linear, step.
+- `smooth` — rounded, the default.
+- `linear` — straight lines between the values.
+- `step` — steps, for values that change at once, such as a price.
+
+Allowed values of Figma Type: Basic, Linear, Step, Multiple, Dots, Dots Colors, Label.
+- `Basic` — one entry in `series`.
+- `Linear` — `curve="linear"`.
+- `Step` — `curve="step"`.
+- `Multiple` — more entries in `series`.
+- `Dots` — `showDots`.
+- `Dots Colors` — `colorByItem`.
+- `Label` — `showValues`.
+
+`AreaChart`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `data` | `ChartPoint[]` | required | none | One place on the axis for each entry |
+| `series` | `ChartSeries[]` | required | none | One entry for each number in `values`. |
+| `accessibilityLabel` | `string` | required | none | What the chart shows. Screen readers read it together with all values. |
+| `height` | `number` | `194` | none | Height of the drawing in points, without labels and legend. |
+| `showGrid` | `boolean` | `true` | Show Grid | |
+| `showLegend` | `boolean` | `true` | Show Legend | |
+| `showYAxis` | `boolean` | none | none | Numbers on the left. |
+| `showTooltip` | `boolean` | `true` | none | Tapping a place shows its exact values. |
+| `formatValue` | `(value: number) => string` | none | none | |
+| `curve` | `'smooth' \| 'linear' \| 'step'` | `'smooth'` | Type=Linear, Step | |
+| `stacked` | `boolean \| 'expanded'` | `false` | Type=Stacked | Puts series on top of each other. `expanded` shows shares of 100 %. |
+| `gradient` | `boolean` | `false` | Gradient | The fill fades out towards the bottom. |
+| `className` | `string` | none | none | Position in the layout only |
+
+Allowed values of curve: smooth, linear, step.
+- `smooth` — rounded, the default.
+- `linear` — straight lines between the values.
+- `step` — steps.
+
+Allowed values of stacked: expanded.
+- `expanded` — shares of 100 %. `stacked` alone puts the series on top of each other.
+
+Allowed values of Figma Type: Basic, Linear, Step, Stacked, Stacked Expanded.
+- `Basic` — one entry in `series`.
+- `Linear` — `curve="linear"`.
+- `Step` — `curve="step"`.
+- `Stacked` — `stacked`.
+- `Stacked Expanded` — `stacked="expanded"`.
+
+Allowed values of Figma Gradient: No, Yes.
+- `No` — no prop.
+- `Yes` — the `gradient` prop.
+
+`PieChart`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `data` | `ChartSlice[]` | required | none | Two to five slices |
+| `accessibilityLabel` | `string` | required | none | What the chart shows. Screen readers read it together with all values. |
+| `variant` | `'pie' \| 'donut'` | `'pie'` | Two components: Full, Donut | |
+| `innerData` | `ChartSlice[]` | none | Type=Stacked | A second pie inside the donut, such as last year. |
+| `labels` | `'none' \| 'inside' \| 'outside'` | `'none'` | Type=Label | `inside` writes names into the slices, `outside` adds values around them. A donut has only the values. |
+| `centerText` | `string` | none | Show Text + Donut Text | Donut only. |
+| `centerDescription` | `string` | none | Description Text | Donut only |
+| `activeIndex` | `number` | none | Type=Active | Slice to point out. |
+| `onActiveIndexChange` | `(index: number) => void` | none | none | Slices react to a tap. Offer the same choice in another way too, such as with a Select |
+| `showLegend` | `boolean` | `true` | Show Legend | |
+| `size` | `number` | none | none | Width and height in points. By default the size from Figma. |
+| `formatValue` | `(value: number) => string` | `String` | none | How a value is written |
+| `className` | `string` | none | none | Position in the layout only |
+
+Allowed values of variant: pie, donut.
+- `pie` — a full circle.
+- `donut` — with a hole, where `centerText` fits.
+
+Allowed values of labels: none, inside, outside.
+- `none` — only the legend.
+- `inside` — names in the slices.
+- `outside` — names in the slices and values around them. A donut has only the values.
+
+Allowed values of Figma Type: Basic, Label, Stacked, Active.
+- `Basic` — no prop.
+- `Label` — `labels="outside"`.
+- `Stacked` — `variant="donut"` with `innerData`.
+- `Active` — `variant="donut"` with `activeIndex`.
+
+`RadarChart`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `data` | `ChartPoint[]` | required | none | Three to eight qualities, each with one value for each series. |
+| `series` | `ChartSeries[]` | required | none | |
+| `accessibilityLabel` | `string` | required | none | What the chart shows. Screen readers read it together with all values. |
+| `grid` | `'polygon' \| 'circle' \| 'none'` | `'polygon'` | Show Grid | |
+| `gridFilled` | `boolean` | `false` | Type=Grid Filled | Tints the grid with the first color. |
+| `showScale` | `boolean` | `true` | Show Radius Axis | Numbers of the grid between the first two qualities. |
+| `showAxes` | `boolean` | `true` | Type=No lines | Lines from the middle to each quality. |
+| `filled` | `boolean` | `true` | Type=Lines Only | Without a fill only the outline is drawn. Use it whenever one series could cover another. |
+| `showDots` | `boolean` | `false` | Type=Dots | |
+| `showValues` | `boolean` | `false` | none | Writes the values next to the names. |
+| `showLegend` | `boolean` | `true` | Show Legend | |
+| `size` | `number` | `260` | none | Width and height in points |
+| `formatValue` | `(value: number) => string` | `String` | none | How a value is written |
+| `className` | `string` | none | none | Position in the layout only |
+
+Allowed values of grid: polygon, circle, none.
+- `polygon` — straight lines, the default.
+- `circle` — circles.
+- `none` — no grid.
+
+Allowed values of Figma Type: Basic, Dots, Multiple, Lines Only, Grid Custom, Grid Filled, Grid Circle, No lines, Grid Circle Filled.
+- `Basic` — one entry in `series`.
+- `Dots` — `showDots`.
+- `Multiple` — more entries in `series`.
+- `Lines Only` — `filled={false}`.
+- `Grid Custom` — only the outer line of the grid. Not built, the nearest is `showAxes={false}`.
+- `Grid Filled` — `gridFilled`.
+- `Grid Circle` — `grid="circle"` with `showDots`.
+- `No lines` — `grid="circle"` with `showAxes={false}` and `showDots`.
+- `Grid Circle Filled` — `grid="circle"` with `gridFilled`.
+
+`RadialChart`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `data` | `ChartSlice[]` | required | none | One ring for each item from the middle out, up to five. With `stacked` they share one half ring. |
+| `accessibilityLabel` | `string` | required | none | What the chart shows. Screen readers read it together with all values. |
+| `max` | `number` | the highest value | none | Value of a full ring. By default the highest value. |
+| `stacked` | `boolean` | `false` | Type=Stacked | |
+| `showTrack` | `boolean` | `true` | none | The gray rest of each ring. |
+| `showGrid` | `boolean` | `false` | Type=Grid | |
+| `showLabels` | `boolean` | `false` | Type=Label | Writes names into the rings, which then start at the bottom. They do not grow with the system text, so keep the legend. |
+| `centerText` | `string` | none | Type=Text | |
+| `centerDescription` | `string` | none | none | |
+| `thickness` | `number` | `12`, with `stacked` 20 | Type=Shape | Thickness of the value in points. A single ring thicker than 12 stands out over a thinner gray one. |
+| `showLegend` | `boolean` | `true` for more items | none | |
+| `size` | `number` | none | none | Width in points. By default the size from Figma |
+| `formatValue` | `(value: number) => string` | `String` | none | How a value is written |
+| `className` | `string` | none | none | Position in the layout only |
+
+Allowed values of Figma Type: Basic, Grid, Label, Text, Shape, Stacked.
+- `Basic` — one ring for each item.
+- `Grid` — `showGrid`.
+- `Label` — `showLabels`.
+- `Text` — one item with `max` and `centerText`.
+- `Shape` — one item with `max`, `thickness={24}` and `centerText`.
+- `Stacked` — `stacked` with `centerText`.
+
+`ChartCard`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `title` | `string` | required | none | |
+| `children` | `ReactNode` | required | Slot | One chart. |
+| `description` | `string` | none | none | |
+| `footerText` | `string` | none | Footer Text | The main finding in words, for example "Up by 5.2 % this month". |
+| `footerIcon` | `LucideIcon` | `TrendingUp` | Icon | |
+| `footerDescription` | `string` | none | Footer Descripion Text | |
+| `className` | `string` | none | none | Position in the layout only |
+
+`ChartLegend`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `items` | `{ label: string; color?: ChartColor; icon?: LucideIcon }[]` | required | Item 1 to Item 5 | `color` is a number from 1 to 5. `icon` replaces the colored square |
+| `className` | `string` | none | none | Position in the layout only |
+
+`ChartTooltip`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `items` | `{ label: string; value: string; color?: ChartColor }[]` | required | Item 1 to Item 3 | `value` is a ready text with its unit |
+| `header` | `string` | none | Show Header + Header | First line, such as the month |
+| `total` | `{ label: string; value: string }` | none | Show Footer | Last line, for example the sum. |
+| `className` | `string` | none | none | Position in the layout only |
+
+## Invalid combinations
+- `colorByItem` with more entries in `series` — MUST NOT be used together: a color would mean two things.
+- `labelsInside` with `orientation="vertical"` — MUST NOT be used together: the names fit only into rows.
+- `centerText` with `variant="pie"` or with `innerData` — MUST NOT be used together: there is no hole for it, so it is not shown.
+- A filled `RadarChart` with more entries in `series` that could cover each other — MUST NOT be used together: the second one is solid. Use `filled={false}`.
+
+## Behavior
+- Tapping a bar, line or area chart shows exact values. Charts draw the legend and the tooltip by themselves. `ChartLegend` and `ChartTooltip` alone are for drawings of your own.
+- At most about six labels fit under a chart on a phone.
+- Text inside the drawings stops growing at 150 %, or it would overlap.
+- The axis always contains zero.
+
+## Touch
+- A place in a chart can be narrower than 48, so nothing important may depend on tapping it.
+
+## Accessibility
+- MUST have an `accessibilityLabel` that says what the chart shows. Screen readers read it with all values as one item. Checked by: TypeScript.
+- MUST NOT rely on color alone. Keep the legend or the labels. Checked by: review (by hand).
+- SHOULD say the main finding in words in `footerText`.
+
+## Content
+- Title: what is measured. `footerText`: what follows from it, "Up by 5.2 % this month".
+- Units through `formatValue`, not in the labels.
+
+## Examples
+### Correct
 ```tsx
 <ChartCard title="Visitors" footerText="Up by 5.2 % this month">
   <BarChart
@@ -13,21 +300,22 @@
     series={[{ label: 'Desktop' }, { label: 'Mobile' }]}
   />
 </ChartCard>
+<RadialChart accessibilityLabel="Budget spent" data={[{ label: 'Spent', value: 320 }]} max={500} centerText="320 €" centerDescription="of 500 €" />
+```
+### Incorrect
+```tsx
+<PieChart data={twelveMonths} accessibilityLabel="Visitors" />      // WHY: months are a change over time, use LineChart or BarChart
+<BarChart data={data} series={[{ label: 'A', color: '#f00' }]} />   // WHY: colors are numbers 1 to 5, and accessibilityLabel is missing
 ```
 
-| What you show | Chart |
-|---|---|
-| Comparing things | `BarChart`, with long names `orientation="horizontal"` |
-| Change over time | `LineChart` |
-| Change over time and the total | `AreaChart stacked` |
-| Parts of a whole, at most five | `PieChart` |
-| One value out of a maximum | `RadialChart max` with `centerText` |
-| Several qualities of the same thing | `RadarChart` |
+## Agent rules
+- MUST pick the chart by the question it answers, as in "When to use". Checked by: review (by hand).
+- MUST put every chart in a `ChartCard` or under its own heading. Checked by: review (by hand).
+- SHOULD have at most three series, and at most five slices with the rest as "Other".
 
-`accessibilityLabel` is required. Screen readers read it with all values as one item.
+## Related
+Use instead:
+- Use Table instead when exact values matter.
+- Use Progress instead when it is the state of a task.
 
-Tapping a bar, line or area chart shows exact values. Colors come from the tokens `chart-1` to `chart-5`. Do not rely on color alone: keep the legend or the labels.
-
-A filled `RadarChart` draws the second series solid, as in Figma. If it could cover the first one, use `filled={false}`.
-
-Text inside the drawings stops growing at 150 %, or it would overlap. At most six labels fit under a chart on a phone.
+Not in this system: `Chart`, `DonutChart`, `ChartContainer`, `Sparkline`, `Gauge`, `ScatterChart` — use one of the six charts, `PieChart` with `variant="donut"` for a donut.

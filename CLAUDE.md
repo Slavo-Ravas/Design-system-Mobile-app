@@ -1,16 +1,27 @@
 # VL Mobile Kit: instructions for agents
 
 A React Native component library (`@vacuumlabs/mobile-ui`) and an iOS/Android app that uses it.
-Figma is the source of truth: file key `9mpQpAPVTVY6FsxGdLL8Yu`. The owner is a designer, so explain choices in plain language. Decisions and progress live in `PLAN.md`.
+Figma is the source of truth for how things look (file key `9mpQpAPVTVY6FsxGdLL8Yu`), the code for how they behave. The owner is a designer, so explain choices in plain language. Decisions and progress live in `PLAN.md`.
 
 ## Working with the owner
 The owner wants to use the terminal as little as possible. Run commands yourself. When something needs the owner, give click-by-click steps in an app (Xcode, Android Studio, a website) first. Offer a terminal command only when there is no other way, one at a time, and say what it does.
+
+## When two sources disagree
+- A document, spec or comment against the code: the code wins. Follow the code, fix the document and tell the owner.
+- Figma against the code in looks: first look in `FIGMA-FIXES.md`. If the difference is listed, it is on purpose and the code stays. If not, tell the owner and ask. Do not change either one on your own.
+- Never rewrite working code only to match a document.
 
 ## Where things are
 | Path | What |
 |---|---|
 | `packages/mobile-ui/src` | Tokens and UI components only |
 | `packages/mobile-ui/tokens/figma-variables.json` | Snapshot of the Figma variables. Never edit by hand |
+| `packages/mobile-ui/docs/components.md` | Index of every component, generated from the specs. Find the component here, then read its spec |
+| `packages/mobile-ui/docs/figma-components.json` | Snapshot of component names, variants and properties in Figma. Never edit by hand |
+| `packages/mobile-ui/docs/tokens.md` | Every token and what it is for, generated. Pick a color, size, radius or shadow here |
+| `packages/mobile-ui/tokens/tokens.json` | The same tokens for tools, in the W3C format. Generated |
+| `packages/mobile-ui/tokens/token-purposes.json` | What each token is for, written by hand |
+| `packages/mobile-ui/eslint` | Lint rules for apps that use the library |
 | `packages/mobile-ui/tokens/MAPPING.md` | React Native Reusables variables ↔ our tokens |
 | `apps/mobile` | Expo Router app, TanStack Query and Form, Zustand, Storybook config |
 | `FIGMA-FIXES.md` | What to fix in Figma, and every difference between Figma and code |
@@ -23,14 +34,22 @@ Navigation, data fetching and shared app state belong in the app, never in the l
 | `npm install` | Install everything |
 | `npm run ios` / `npm run android` | Build and open the development app. Expo Go is not used |
 | `npm run storybook` | Component catalog, opened in the same development app |
-| `npm run check` | Lint, types and tests together. Run it before every commit |
+| `npm run check` | Lint, types, tokens, specs and tests together. GitHub runs the same. Run it before every commit |
+| `npm run build:docs` | Rebuilds `docs/components.md` after a spec changes |
 | `npm run build:icons` | Rebuilds the icon sets from `packages/mobile-ui/assets/figma` |
-| `npm run build:theme` | Rebuilds `src/theme.css` from the Figma snapshot. Never edit that file by hand |
+| `npm run build:theme` | Rebuilds `src/theme.css`, `tokens/tokens.json` and `docs/tokens.md` from the Figma snapshot. Never edit those by hand |
 
 Add packages with `npx expo install <name>` inside `apps/mobile`, so versions match Expo 58. Do not upgrade to the newest npm version on its own.
 
+## Tokens
+A new or changed token always starts in Figma. To bring it into the code, inside `packages/mobile-ui`:
+1. Run `node scripts/figma-tokens.mjs script` and run the printed code with the Figma tool `use_figma`. It only reads.
+2. If it returns `same: true`, the code has everything. Otherwise save the result to a file outside the repository and run `node scripts/figma-tokens.mjs merge <file>`. It lists what changed. If `unknownGroups` is not empty, decide about the new group in `scripts/figma-tokens.template.js` first.
+3. Run `npm run build:theme`. For a new token it stops until you put it into `SAME_NAME`, `RENAMED` or `LEFT_OUT` in `scripts/build-theme.mjs` and describe its purpose in `token-purposes.json`.
+4. Show the owner what changed before you commit it.
+
 ## Components
-Each has a `README.md` with when to use it and when not.
+Each has a spec in its `README.md`. Read it before using the component.
 | Group | Components |
 |---|---|
 | Actions | `Button`, `ButtonGroup`, `InputButtonGroup`, `FloatingButton`, `Chip`, `Toggle`, `ToggleGroup` |
@@ -85,7 +104,8 @@ A small tracker of company expenses. Everything is made up and kept in memory, t
 1. Look for a component in the library first. Do not restyle one to imitate another.
 2. Import from `@vacuumlabs/mobile-ui`, not from deep paths. Only the large icon sets have their own: `/flags`, `/payment-icons`, `/crypto-icons`, `/brand-icons`, `/store-badges`.
 3. Style with token classes such as `bg-background` and `text-muted-foreground`. The same class works in light and dark.
-4. If something is missing, say so and propose it. Do not build a one-off copy in the app.
+4. Lint stops hard-coded colors, made-up sizes, web elements, hover, `dark:` colors, font weights and React Native elements the library replaces. Fix the code, do not switch the rule off.
+5. If something is missing, say so and propose it. Do not build a one-off copy in the app.
 
 ## Rules for components
 - No hard-coded colors, spacing, radius or type sizes.
@@ -108,10 +128,16 @@ A small tracker of company expenses. Everything is made up and kept in memory, t
 - Geist has one font file per weight. Pick the weight through the library's `Text`, not through `fontWeight`.
 - iOS and Android look the same. System behavior differs: back gesture, keyboard, dialogs, date pickers, haptics.
 
+## Component specs
+The `README.md` of a component is its spec: what agents and Figma are told about it. All have the same format, copy `button/README.md`. A folder with more components, such as `item`, has one spec with a table for each.
+- Write what the code does, checked in the code. `npm run check:specs` compares props, values, examples and Figma variants and prints what differs.
+- If a spec and the code disagree, the code is right. Fix the spec and say so.
+- After a change raise `spec-version` and run `npm run build:docs`.
+
 ## Adding a component
 1. Read it in Figma: variants, properties, tokens, light and dark.
 2. Start from the `uniwind` version in React Native Reusables if one exists, then restyle it.
-3. Create `packages/mobile-ui/src/components/<name>/` with the component, `.stories.tsx` (every variant and state), `.test.tsx`, `README.md` (when to use it, when not to) and `<name>.figma.ts` (Code Connect template file).
+3. Create `packages/mobile-ui/src/components/<name>/` with the component, `.stories.tsx` (every variant and state), `.test.tsx`, `README.md` (the spec, see above) and `<name>.figma.ts` (Code Connect template file).
 4. Export it from `src/index.ts` and record differences from Figma in `FIGMA-FIXES.md`.
 5. Warn the owner if the component is a web pattern rather than a mobile one.
 

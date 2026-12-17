@@ -18,8 +18,11 @@
     "test": "npm run test --workspaces --if-present",
     "build:theme": "npm run build:theme -w @vacuumlabs/mobile-ui",
     "lint": "eslint .",
-    "check": "npm run lint && npm run typecheck && npm run test",
-    "build:icons": "npm run build:icons -w @vacuumlabs/mobile-ui"
+    "check": "npm run storybook:list -w mobile && npm run lint && npm run typecheck && npm run check:tokens && npm run check:specs && npm run test",
+    "build:icons": "npm run build:icons -w @vacuumlabs/mobile-ui",
+    "build:docs": "npm run build:docs -w @vacuumlabs/mobile-ui",
+    "check:tokens": "npm run check:tokens -w @vacuumlabs/mobile-ui",
+    "check:specs": "npm run check:specs -w @vacuumlabs/mobile-ui"
   },
   "overrides": {
     "react-native-svg": "15.16.0",

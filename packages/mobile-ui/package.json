@@ -8,7 +8,11 @@
   "scripts": {
     "build:theme": "node scripts/build-theme.mjs",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.figma.json",
-    "build:icons": "node scripts/build-icon-sets.mjs"
+    "build:icons": "node scripts/build-icon-sets.mjs",
+    "build:docs": "node scripts/build-components-index.mjs",
+    "check:tokens": "node scripts/build-theme.mjs --check",
+    "check:connect": "figma connect parse --exit-on-unreadable-files --skip-update-check > /dev/null",
+    "check:specs": "node scripts/check-specs.mjs"
   },
   "peerDependencies": {
     "@gorhom/bottom-sheet": "*",
@@ -29,6 +33,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./theme.css": "./src/theme.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./eslint": "./eslint/index.js",
     "./brand-icons": "./src/icon-sets/brand.tsx",
     "./crypto-icons": "./src/icon-sets/crypto.tsx",
     "./flags": "./src/icon-sets/flag.tsx",

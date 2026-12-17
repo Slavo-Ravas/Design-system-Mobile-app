@@ -8,13 +8,13 @@ const type = layer.getEnum('Type', {
   Dots: 'showDots',
   'Lines Only': 'filled={false}',
   'Grid Filled': 'gridFilled',
-  'Grid Circle': 'grid="circle"',
-  'No lines': 'showAxes={false}',
+  'Grid Circle': 'grid="circle" showDots',
+  'No lines': 'grid="circle" showAxes={false} showDots',
   'Grid Circle Filled': 'grid="circle" gridFilled',
 });
 const props = [
   type,
-  layer.getBoolean('Show Radius Axis') ? false : 'showAxes={false}',
+  layer.getBoolean('Show Radius Axis') ? false : 'showScale={false}',
   layer.getBoolean('Show Grid') ? false : 'grid="none"',
   layer.getBoolean('Show Legend') ? false : 'showLegend={false}',
 ].filter(Boolean);
