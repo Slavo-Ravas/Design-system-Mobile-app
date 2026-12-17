@@ -58,7 +58,9 @@ prototype, **`figma-to-prototype`** for Figma screens, **`prototype-to-figma`** 
   long name, an empty optional value, one failed status. No "Lorem ipsum" or "Item 1".
 - Make every state reachable from a link: `?state=empty|error|worst` for data, `?demo=<value>` for states that need a
   tap (an open sheet, a validation error), and list them all on the **All states** screen
-  (`<scheme>://<name>/states`), so the designer can open each with one tap.
+  (`<scheme>://<name>/states`), so the designer can open each with one tap. The prototype's `_layout.tsx` draws one small
+  button at the right edge of every screen; it opens a sheet with the A / B / C switch (on screens with variants) and
+  every state (`lib/prototype-tools.tsx`, the list in `features/<name>/states.ts`).
 
 ---
 

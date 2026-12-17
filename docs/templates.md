@@ -4,9 +4,10 @@ Templates define the visual direction and the **design rules** of apps built wit
 designed in Figma, coded in the app, and then the design rules are derived from both (`docs/design-rules/`, the
 `design-rules` skill). New screens follow the rules and copy the templates' code.
 
-**Base template:** the 6 templates below are designed (Figma page `Templates`, `22883:2`, a section per template with
-its states and a dark copy), coded as the sample app's screens, and their rules are `docs/design-rules/default.md`
-(recipes R-01…R-06).
+**Base template:** the 6 templates below are designed (Figma page `Templates`, `22883:2`, a section `<N>. <Name>` per
+template with its state frames and a dark copy of Default), coded as the sample app's screens, and their rules are `docs/design-rules/default.md`
+(recipes R-01…R-06). Not drawn yet: Sign-in Signing in; List Empty – no results; Detail Not found and Error;
+Form Filled, Sending and Success; Settings Saved and Confirmation. Their rules were decided without them.
 
 **A project** starts with the base's templates and default rules, then repeats the process with its own templates.
 
@@ -41,11 +42,13 @@ its states and a dark copy), coded as the sample app's screens, and their rules 
 - [ ] Colours, radius and text only from variables and styles. No raw hex values.
 - [ ] **Frame:** 375 × 812 with the `iOS Status-bar` instance on top, `Nav Bar` (Top Bar) and, on main sections,
       `Bottom Navigation`. Add a taller frame when the content scrolls.
-- [ ] **Light and dark**, by switching the `3. Mode` mode on the frame. Don't duplicate colours.
+- [ ] **Light and dark**: a copy of the Default frame with the `3. Mode` mode switched to Dark. Don't duplicate colours.
 - [ ] **Realistic content** (names, amounts, dates, statuses). No Lorem ipsum. Include a long name and an empty
       optional value.
-- [ ] **States** listed below for each template, as separate frames next to the default one.
-- [ ] Frame naming: `Template / <Name> / <State>`, e.g. `Template / List / Empty`.
+- [ ] **States** listed below for each template, as separate frames next to the default one, named exactly as listed
+      (the design-rules skill looks for them by name).
+- [ ] Naming: one section per template, `<N>. <Name>` (`3. List`); frames `<Name> / <State>` (`List / Empty`), the dark
+      copy `<Name> / Default / Dark`.
 - [ ] Short **annotations** for what isn't visible: what stays in place while scrolling, the keyboard for each field,
       what a gesture does.
 
@@ -59,7 +62,7 @@ its states and a dark copy), coded as the sample app's screens, and their rules 
 
 ## 1. Sign-in
 - [ ] Fields, the password's show button, forgotten password, sign-up link.
-- [ ] States: **Default**, **Errors** (after pressing the button), **Signing in** (loading).
+- [ ] States: **Default**, **Error** (after pressing the button), **Signing in** (loading).
 
 ## 2. Overview
 - [ ] The key numbers: how many cards, what a card contains.
@@ -72,7 +75,7 @@ its states and a dark copy), coded as the sample app's screens, and their rules 
 - [ ] Row: picture or icon, title, description, amount, status badge; what a tap opens.
 - [ ] The main action: floating button or in the top bar.
 - [ ] Refresh by pulling down; loading more while scrolling.
-- [ ] States: **Default**, **Loading**, **Empty – first use**, **Empty – no results**, **Error**.
+- [ ] States: **Default**, **Loading**, **Empty** (first use), **Empty – no results** (after a search or filter), **Error**.
 
 ## 4. Detail
 - [ ] Header: the big value, status badge, the facts and how they are grouped.
@@ -84,7 +87,7 @@ its states and a dark copy), coded as the sample app's screens, and their rules 
 - [ ] Field types used: text, amount, select, date, time, text area, switch.
 - [ ] Marking optional fields; the keyboard for each field.
 - [ ] Long form: one screen, sections or steps.
-- [ ] States: **Empty**, **Filled**, **Errors** (after pressing the button), **Sending**, **Success** (toast).
+- [ ] States: **Default** (empty), **Filled**, **Error** (after pressing the button), **Sending**, **Success** (toast).
 
 ## 6. Settings
 - [ ] Account at the top; groups of switches with descriptions.

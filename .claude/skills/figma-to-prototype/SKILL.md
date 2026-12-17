@@ -6,7 +6,36 @@ description: Turn screens a designer drew in Figma (or a written description of 
 # Figma screens → a clickable prototype in the app
 
 The result is real screens in `apps/mobile` that use the library as it is. Talk to the designer in plain words; code,
-routes and UI text are in English. Work on a branch named after the task (`git switch -c <name>`).
+routes and UI text are in English. Work on a branch named after the task (`git switch -c <name>`, from `main`).
+
+## 0. Before you start
+- **Where it goes:** a prototype (the usual case) is a folder of screens, `node scripts/new-prototype.mjs <name>`
+  (`DESIGN_SYSTEM.md` 1.2): `apps/mobile/src/app/<name>/` with its All states screen, data in
+  `apps/mobile/src/features/<name>/`. **Coding the templates** (*"Code the templates"*) is the exception: then you
+  change the template screens of the app themselves (below).
+- **Which Figma file:** the links must be from the project's file (`figmaFile` in `project.config.json`). A link from
+  another file: say so; its components are not the ones mapped to this code.
+- **Is the code in step with Figma?** The prototype uses the library as it is in code. If the designer changed the
+  theme or components since the last sync, the prototype won't match. Quick check: the designer's answer, or
+  `node packages/mobile-ui/scripts/figma-fingerprints.mjs --script` run with `use_figma` and `--compare`. If they
+  differ, offer **sync-from-figma** first (or go on and say the colours and sizes follow the last synced state).
+- **Which design rules:** `designRules.source` in `project.config.json`. With `default`, tell the designer the screens
+  follow the base template's default rules (fine for wireframes and drafts).
+- **Figma tools:** use the Figma tools that take a `fileKey`. If `get_design_context` asks for its design-to-code
+  guidance, load it with `get_figma_skill` first.
+
+## Coding the templates
+When the designer says *"Code the templates"* with the link to the page `Templates` (`NEW_PROJECT_GUIDE.md` step 4):
+1. Read the page: sections `<N>. <Name>`, frames `<Name> / <State>` (`docs/templates.md`). Each template has its
+   screen in the app (`docs/templates.md` → Code); a new template gets a new screen next to them and a row in that
+   table.
+2. Change each template screen to match its frames, with every state the frames show (`?state=` for loading, empty
+   and error, as in the prototypes), by steps 2–4 below. Keep the sample app working: sign-in, the tabs and the flow
+   tests in `app.test.tsx` (change the tests where the screens changed on purpose).
+3. Don't follow the old rules where the frames differ: the frames are the new source. Write down every decision the
+   frames don't make (states not drawn, keyboard, what a gesture does, large text): the **design-rules** skill asks
+   the designer about them next.
+4. Update the status in `docs/templates.md` (☑ coded) and end with **Next step: say "Define the design rules"**.
 
 Read first: `DESIGN_SYSTEM.md` (how to build a prototype, which component, how screens behave), the design rules (`docs/design-rules/default.md`, or `project.md` when `project.config.json` says so)
 (the rules print as a list with `node packages/mobile-ui/scripts/design-rules.mjs`), `packages/mobile-ui/docs/components.md`.

@@ -148,6 +148,7 @@ and sign-in accepts any email and a password of 8 characters.
 | `app/<prototype>` | Prototypes, outside the sign-in guard |
 | `features/<name>` | Data, queries and stores of one feature or prototype |
 | `lib/screen.tsx`, `lib/go-back.ts` | `Screen` and `goBack()` |
+| `lib/prototype-tools.tsx` | A prototype's one button: a sheet with the variant switch and every state, drawn by its `_layout.tsx` |
 | `app.test.tsx` | Tests of whole flows |
 | `a11y.test.tsx` | Every screen checked for VoiceOver and TalkBack (`lib/a11y-check.ts`). Add each new screen |
 
