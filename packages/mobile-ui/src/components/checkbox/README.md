@@ -4,7 +4,7 @@ import: "import { Checkbox, CheckboxGroup } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "46:112"
 aliases: tick box, agree to terms, multiple choice, check list
-spec-version: 2
+spec-version: 3
 ---
 
 # Checkbox
@@ -44,25 +44,40 @@ Variants: none.
 It also takes `testID`, `onFocus`, `onBlur` and `accessibilityHint`.
 
 Allowed values of controlPosition: left, right.
-- `left` — before the label. The usual place.
-- `right` — after the label, in lists where the texts should line up.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `left` | Before the label. The usual place. | `left` |
+| `right` | After the label, in lists where the texts should line up. | `right` |
 
 Allowed values of Figma Checked: false, true.
-- `false` — no prop.
-- `true` — the `checked` prop.
+
+| Figma value | In code |
+|---|---|
+| `false` | No prop. |
+| `true` | The `checked` prop. |
 
 Allowed values of Figma State: default, disabled, pressed.
-- `default` — no prop.
-- `disabled` — the `disabled` prop.
-- `pressed` — no prop, the code handles it.
+
+| Figma value | In code |
+|---|---|
+| `default` | No prop. |
+| `disabled` | The `disabled` prop. |
+| `pressed` | No prop, the code handles it. |
 
 Allowed values of Figma Checkbox: left, right.
-- `left` — `controlPosition="left"`.
-- `right` — `controlPosition="right"`.
+
+| Figma value | In code |
+|---|---|
+| `left` | `controlPosition="left"`. |
+| `right` | `controlPosition="right"`. |
 
 Allowed values of Figma Box: false, true.
-- `false` — no prop.
-- `true` — the `box` prop.
+
+| Figma value | In code |
+|---|---|
+| `false` | No prop. |
+| `true` | The `box` prop. |
 
 Do NOT use: `value`, `onChange`, `indeterminate`, `error`, `defaultChecked` — they don't exist.
 
@@ -75,8 +90,8 @@ Do NOT use: `value`, `onChange`, `indeterminate`, `error`, `defaultChecked` — 
 | `className` | `string` | none | none | Position in the layout only |
 
 ## Invalid combinations
-- `description` without `label` — MUST NOT be used together: the description would not be shown.
-- Checkboxes with and without `box` in one group — MUST NOT be used together: they would look like different things.
+- `description` without `label` — MUST NOT be used together: the description would not be shown. Checked by: manual (review by hand).
+- Checkboxes with and without `box` in one group — MUST NOT be used together: they would look like different things. Checked by: manual (review by hand).
 
 ## Behavior
 - It does not keep its state. The screen passes `checked` and changes it in `onCheckedChange`.
@@ -88,8 +103,8 @@ Do NOT use: `value`, `onChange`, `indeterminate`, `error`, `defaultChecked` — 
 - `CheckboxGroup` sets the space between rows.
 
 ## Accessibility
-- MUST have a `label` or an `accessibilityLabel`. Checked by: TypeScript.
-- MUST name a group with `accessibilityLabel`. Checked by: TypeScript.
+- MUST have a `label` or an `accessibilityLabel`. Checked by: automated (TypeScript, in `npm run check`).
+- MUST name a group with `accessibilityLabel`. Checked by: automated (TypeScript, in `npm run check`).
 - Screen readers read the label, "checkbox" and whether it is checked. The description is read as a hint.
 
 ## Keyboard and system input
@@ -97,6 +112,18 @@ Do NOT use: `value`, `onChange`, `indeterminate`, `error`, `defaultChecked` — 
 |---|---|
 | Double tap (VoiceOver, TalkBack) | Checks or unchecks it (`onCheckedChange`). |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and checks or unchecks it. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.primary` | `bg-primary`, `border-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
+| `color.primary-foreground` | `text-primary-foreground` | Text and icons on a primary fill. |
+| `color.input` | `border-input` | Outline of form controls and of the outline Button. |
+| `color.field` | `bg-field` | Background inside form controls and the outline Button. |
+| `radius.md` | `rounded-md` | Default controls: buttons, fields, toggles, toasts, images, Skeleton. |
+| `shadow.xs` | `shadow-xs` | Form controls and outline buttons that sit on the screen. |
 
 ## Content
 - Say what happens when it is checked: "Send me news", never "Do not send me news".
@@ -117,8 +144,8 @@ Do NOT use: `value`, `onChange`, `indeterminate`, `error`, `defaultChecked` — 
 ```
 
 ## Agent rules
-- MUST NOT have an agreement checked in advance. Checked by: review (by hand).
-- SHOULD show the group's question as visible text above it too. Checked by: review (by hand).
+- MUST NOT have an agreement checked in advance. Checked by: manual (review by hand).
+- SHOULD show the group's question as visible text above it too. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

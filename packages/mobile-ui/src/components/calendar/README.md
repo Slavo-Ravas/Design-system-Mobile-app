@@ -4,7 +4,7 @@ import: "import { Calendar, TimePresets } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "17179:197284"
 aliases: month, booking, availability, date range, time slots
-spec-version: 2
+spec-version: 3
 ---
 
 # Calendar
@@ -50,29 +50,44 @@ Variants: none.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of mode: single, range.
-- `single` — one day.
-- `range` — the first and the last day.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `single` | One day. | none |
+| `range` | The first and the last day. | `range-calendar`, `range-calendar-3-columns` |
 
 Allowed values of numberOfMonths: 1, 2, 3.
-- `1` — one month. The usual choice.
-- `2` — two months under each other.
-- `3` — three months under each other.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `1` | One month. The usual choice. | none |
+| `2` | Two months under each other. | none |
+| `3` | Three months under each other. | `range-calendar-3-columns` |
 
 Allowed values of weekStartsOn: 0, 1, 6.
-- `0` — Sunday.
-- `1` — Monday.
-- `6` — Saturday.
+
+| Value | Meaning |
+|---|---|
+| `0` | Sunday. |
+| `1` | Monday. |
+| `6` | Saturday. |
 
 Allowed values of Figma Type: month-and-year-selector, basic, range-calendar, range-calendar-3-columns, persian.
-- `month-and-year-selector` — `monthAndYearSelector`.
-- `basic` — no prop.
-- `range-calendar` — `mode="range"`.
-- `range-calendar-3-columns` — `mode="range"` with `numberOfMonths={3}`, under each other.
-- `persian` — not built.
+
+| Figma value | In code |
+|---|---|
+| `month-and-year-selector` | `monthAndYearSelector`. |
+| `basic` | No prop. |
+| `range-calendar` | `mode="range"`. |
+| `range-calendar-3-columns` | `mode="range"` with `numberOfMonths={3}`, under each other. |
+| `persian` | Not built. |
 
 Allowed values of Figma Mobile: false, true.
-- `false` — the wide version for browsers, not built.
-- `true` — how it looks in the app.
+
+| Figma value | In code |
+|---|---|
+| `false` | The wide version for browsers, not built. |
+| `true` | How it looks in the app. |
 
 Do NOT use: `selected`, `onSelect`, `month`, `disabled`, `minDate`, `"multiple"` — they don't exist.
 
@@ -88,13 +103,16 @@ Do NOT use: `selected`, `onSelect`, `month`, `disabled`, `minDate`, `"multiple"`
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of Figma State: default, hover, selected.
-- `default` — no prop.
-- `hover` — does not exist on a phone.
-- `selected` — the time in `value`.
+
+| Figma value | In code |
+|---|---|
+| `default` | No prop. |
+| `hover` | Does not exist on a phone. |
+| `selected` | The time in `value`. |
 
 ## Invalid combinations
-- A `Date` in `value` with `mode="range"` — MUST NOT be used together: a range is `{ from, to }`.
-- `numberOfMonths` above 1 with `monthAndYearSelector` — MUST NOT be used together: only the first month gets the selectors.
+- A `Date` in `value` with `mode="range"` — MUST NOT be used together: a range is `{ from, to }`. Checked by: manual (review by hand).
+- `numberOfMonths` above 1 with `monthAndYearSelector` — MUST NOT be used together: only the first month gets the selectors. Checked by: manual (review by hand).
 
 ## Behavior
 - In a range the first press is the start, the second the end. A third press, or one before the start, starts again.
@@ -107,8 +125,8 @@ Allowed values of Figma State: default, hover, selected.
 - Times are at least 48 high.
 
 ## Accessibility
-- MUST name `TimePresets` with `accessibilityLabel`. Checked by: TypeScript.
-- MUST pass `locale`, so the names of days are read in the language of the app. Checked by: review (by hand).
+- MUST name `TimePresets` with `accessibilityLabel`. Checked by: automated (TypeScript, in `npm run check`).
+- MUST pass `locale`, so the names of days are read in the language of the app. Checked by: manual (review by hand).
 - Screen readers read the whole date, its `extraText` and whether it is selected or cannot be chosen.
 
 ## Keyboard and system input
@@ -116,6 +134,26 @@ Allowed values of Figma State: default, hover, selected.
 |---|---|
 | Double tap (VoiceOver, TalkBack) | On a day: chooses it. On the arrows: shows the previous or next month. On a time preset: chooses it. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and chooses that day or preset. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.background` | `bg-background` | Canvas of a screen and of the bars, sheets and tables that sit on it. |
+| `color.primary` | `bg-primary`, `border-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
+| `color.primary-foreground` | `text-primary-foreground` | Text and icons on a primary fill. |
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.accent` | `bg-accent` | Pressed or picked state of rows, chips, toggles and days, and the Skeleton. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `color.input` | `border-input` | Outline of form controls and of the outline Button. |
+| `color.field` | `bg-field` | Background inside form controls and the outline Button. |
+| `text.xs` | `text-xs` | Badges, tab labels under icons, raised field labels, captions in charts. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `radius.md` | `rounded-md` | Default controls: buttons, fields, toggles, toasts, images, Skeleton. |
+| `radius.lg` | `rounded-lg` | Boxes: Tabs, boxed Radio and Switch rows, Calendar, Chart Card, Code block. |
+| `shadow.sm` | `shadow-sm` | Slightly raised surfaces: Card, Calendar, active tab, Slider thumb. |
+| `size.control` | `min-h-control` | Smallest visible height of fields, selects and medium text buttons. |
 
 ## Content
 - `extraText`: at most about five characters, such as "45 €".
@@ -133,8 +171,8 @@ Allowed values of Figma State: default, hover, selected.
 ```
 
 ## Agent rules
-- MUST take `weekStartsOn` and `locale` from the app, not from the defaults. Checked by: review (by hand).
-- SHOULD show the chosen date in words near the button that confirms it. Checked by: review (by hand).
+- MUST take `weekStartsOn` and `locale` from the app, not from the defaults. Checked by: manual (review by hand).
+- SHOULD show the chosen date in words near the button that confirms it. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

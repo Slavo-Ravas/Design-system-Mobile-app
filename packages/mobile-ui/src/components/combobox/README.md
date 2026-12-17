@@ -4,7 +4,7 @@ import: "import { Combobox } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "430:4114"
 aliases: searchable select, autocomplete, multi select, country picker, people picker
-spec-version: 2
+spec-version: 3
 ---
 
 # Combobox
@@ -50,20 +50,26 @@ Variants: none.
 One option: `{ value, label, icon?, avatar?, disabled? }`.
 
 Allowed values of Figma Type: default, with-group-label.
-- `default` — a list of options.
-- `with-group-label` — groups of options, each with a label.
+
+| Figma value | In code |
+|---|---|
+| `default` | A list of options. |
+| `with-group-label` | Groups of options, each with a label. |
 
 Allowed values of Figma State: default, hover, focus, disabled, pressed.
-- `default` — no prop.
-- `hover` — does not exist on a phone.
-- `focus` — no prop, the code handles it.
-- `disabled` — the `disabled` prop.
-- `pressed` — no prop, the code handles it.
+
+| Figma value | In code |
+|---|---|
+| `default` | No prop. |
+| `hover` | Does not exist on a phone. |
+| `focus` | No prop, the code handles it. |
+| `disabled` | The `disabled` prop. |
+| `pressed` | No prop, the code handles it. |
 
 Do NOT use: `onSearch`, `loading`, `creatable`, `label` — they don't exist.
 
 ## Invalid combinations
-- `value` as a text with `multiple` — MUST NOT be used together: with `multiple` it is a list.
+- `value` as a text with `multiple` — MUST NOT be used together: with `multiple` it is a list. Checked by: manual (review by hand).
 
 ## Behavior
 - A single choice closes the sheet. With `multiple` it stays open until people close it with the cross.
@@ -75,8 +81,8 @@ Do NOT use: `onSearch`, `loading`, `creatable`, `label` — they don't exist.
 - The box is at least 48 high, and so are the options.
 
 ## Accessibility
-- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
-- MUST translate `searchPlaceholder`, `emptyText` and `closeLabel`. Checked by: review (by hand).
+- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: assisted (screen-reader check `scripts/a11y-check.mjs`, then review by hand).
+- MUST translate `searchPlaceholder`, `emptyText` and `closeLabel`. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 | Key or input | What it does |
@@ -86,6 +92,17 @@ Do NOT use: `onSearch`, `loading`, `creatable`, `label` — they don't exist.
 | Double tap an option | Chooses it. Without `multiple` it also closes the keyboard and the sheet; with `multiple` it adds or removes it and the sheet stays open. |
 | Android Back, VoiceOver escape (two-finger Z), drag down, tap outside | Closes the sheet and clears the search. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens the sheet. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.field` | `text-field` | Background inside form controls and the outline Button. |
+| `font.sans-medium` | `font-sans-medium` | Medium weight: labels, buttons, small text. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `size.control` | `min-h-control` | Smallest visible height of fields, selects and medium text buttons. |
 
 ## Content
 - The placeholder says what to choose: "Choose a city".
@@ -107,8 +124,8 @@ Do NOT use: `onSearch`, `loading`, `creatable`, `label` — they don't exist.
 ```
 
 ## Agent rules
-- MUST NOT use it for fewer than about six options. Checked by: review (by hand).
-- SHOULD put the most common options first, then the rest by the alphabet. Checked by: review (by hand).
+- MUST NOT use it for fewer than about six options. Checked by: manual (review by hand).
+- SHOULD put the most common options first, then the rest by the alphabet. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

@@ -41,7 +41,11 @@ export function notInSystem(spec) {
 /** Components a spec describes, from its `import` line. */
 export const partsOf = (spec) => spec.meta.import.match(/\{([^}]*)\}/)[1].split(',').map((part) => part.trim());
 
-/** Tables and "Allowed values" lists of "Variants & props", by component. A line with only `Name` starts the next one. */
+/**
+ * Props tables and "Allowed values" tables of "Variants & props", by component. A line with only `Name` starts the
+ * next one. A list is the line "Allowed values of <prop>: a, b." and a table under it with one row per value: code
+ * values (| Value | Meaning | Figma value |) or Figma values (| Figma value | In code |).
+ */
 export function readProps(spec) {
   const components = new Map();
   const start = (name) => components.set(name, { rows: new Map(), lists: new Map() }).get(name);
@@ -51,14 +55,22 @@ export function readProps(spec) {
     const name = line.match(/^`([A-Z]\w+)`$/)?.[1];
     const row = line.match(/^\| `(\w+)` \| `(.*?)` \|/);
     const head = line.match(/^Allowed values of (Figma )?([^:]+): (.+)\.$/);
-    const value = line.match(/^- `([^`]+)` — .+/)?.[1];
+    const value = line.match(/^\| `([^`]+)` \| (.+?) \|(?: (.+) \|)?$/);
+    if (head) {
+      list = { inline: head[3].split(', '), values: [], meanings: [], figma: [] };
+      current.lists.set((head[1] ?? '') + head[2], list);
+      continue;
+    }
+    if (list && (line === '' || /^\| (Value|Figma value) \|/.test(line) || /^\|---/.test(line))) continue;
+    if (list && value) {
+      list.values.push(value[1]);
+      list.meanings.push(value[2]);
+      list.figma.push(value[3] && value[3] !== 'none' ? [...value[3].matchAll(/`([^`]+)`/g)].map((m) => m[1]) : []);
+      continue;
+    }
+    list = undefined;
     if (name) current = start(name);
     else if (row) current.rows.set(row[1], row[2].replace(/\\\|/g, '|'));
-    if (head) {
-      list = { inline: head[3].split(', '), values: [] };
-      current.lists.set((head[1] ?? '') + head[2], list);
-    } else if (value && list) list.values.push(value);
-    else list = undefined;
   }
   return components;
 }

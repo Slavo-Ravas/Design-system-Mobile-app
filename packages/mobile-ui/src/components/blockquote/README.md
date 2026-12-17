@@ -4,7 +4,7 @@ import: "import { Blockquote } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "26:245"
 aliases: quote, quotation, testimonial
-spec-version: 2
+spec-version: 3
 ---
 
 # Blockquote
@@ -43,10 +43,17 @@ None.
 - It is not pressed.
 
 ## Accessibility
-- SHOULD have its author in a text next to it, because screen readers do not say that it is a quotation. Checked by: review (by hand).
+- SHOULD have its author in a text next to it, because screen readers do not say that it is a quotation. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 Takes no keyboard input: it is not focusable and has no action.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
 
 ## Content
 - One to three sentences. The author is written under it with `Text variant="muted"`.
@@ -63,7 +70,7 @@ Takes no keyboard input: it is not focusable and has no action.
 ```
 
 ## Agent rules
-- MUST NOT be used to make ordinary text stand out. Checked by: review (by hand).
+- MUST NOT be used to make ordinary text stand out. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

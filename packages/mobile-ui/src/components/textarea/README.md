@@ -4,7 +4,7 @@ import: "import { Textarea } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "183:74"
 aliases: multiline input, message, note, comment
-spec-version: 2
+spec-version: 3
 ---
 
 # Textarea
@@ -38,19 +38,25 @@ Variants: none.
 It also takes the props of `TextInput`, such as `value`, `onChangeText` and `maxLength`.
 
 Allowed values of Figma State: default, filled, active, disabled, error.
-- `default` — no prop.
-- `filled` — a `value`.
-- `active` — no prop, the code handles it while typing.
-- `disabled` — the `disabled` prop.
-- `error` — `errorText` of the `Field` around it.
+
+| Figma value | In code |
+|---|---|
+| `default` | No prop. |
+| `filled` | A `value`. |
+| `active` | No prop, the code handles it while typing. |
+| `disabled` | The `disabled` prop. |
+| `error` | `errorText` of the `Field` around it. |
 
 Allowed values of Figma Type: textarea.
-- `textarea` — the version with addons: `topAddon`, `bottomAddon`.
+
+| Figma value | In code |
+|---|---|
+| `textarea` | The version with addons: `topAddon`, `bottomAddon`. |
 
 Do NOT use: `resize`, `autoResize`, `leftAddon`, `rightAddon` — they don't exist.
 
 ## Invalid combinations
-- `disabled` with `error` — MUST NOT be used together: people cannot fix a field they cannot change.
+- `disabled` with `error` — MUST NOT be used together: people cannot fix a field they cannot change. Checked by: manual (review by hand).
 
 ## Behavior
 - It grows with the text. Limit it with `className="max-h-40"`, then it scrolls inside.
@@ -60,7 +66,7 @@ Do NOT use: `resize`, `autoResize`, `leftAddon`, `rightAddon` — they don't exi
 - A press anywhere in the box starts typing, except on a button in an addon.
 
 ## Accessibility
-- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
+- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: assisted (screen-reader check `scripts/a11y-check.mjs`, then review by hand).
 
 ## Keyboard and system input
 | Key or input | What it does |
@@ -69,6 +75,13 @@ Do NOT use: `resize`, `autoResize`, `leftAddon`, `rightAddon` — they don't exi
 | Return (on-screen keyboard) | Adds a new line. It does not submit; the screen has a button for that. |
 | Tap on the field or its label area | Focuses the input and opens the keyboard. |
 | Inside a `BottomSheet` | The sheet rises above the keyboard and returns when the keyboard closes. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.field` | `text-field` | Background inside form controls and the outline Button. |
 
 ## Content
 - The placeholder is an example of a good answer. A limit of length belongs in `description`.
@@ -87,8 +100,8 @@ Do NOT use: `resize`, `autoResize`, `leftAddon`, `rightAddon` — they don't exi
 ```
 
 ## Agent rules
-- MUST stay visible above the keyboard, in a screen that scrolls. Checked by: review (by hand).
-- SHOULD set `max-h-40` or similar, so a long text does not push the button away. Checked by: review (by hand).
+- MUST stay visible above the keyboard, in a screen that scrolls. Checked by: manual (review by hand).
+- SHOULD set `max-h-40` or similar, so a long text does not push the button away. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

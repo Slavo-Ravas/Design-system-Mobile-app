@@ -4,7 +4,7 @@ import: "import { Empty } from '@vacuumlabs/mobile-ui'"
 group: Feedback
 figma-node: "18672:2962"
 aliases: empty state, no results, no data, blank slate
-spec-version: 2
+spec-version: 3
 ---
 
 # Empty
@@ -39,7 +39,7 @@ Variants: none.
 Do NOT use: `action`, `image`, `buttonText`, `illustration` — they don't exist.
 
 ## Invalid combinations
-- `icon` with `media` — MUST NOT be used together: only `media` would be shown.
+- `icon` with `media` — MUST NOT be used together: only `media` would be shown. Checked by: manual (review by hand).
 
 ## Behavior
 - It does not fill the screen. The screen puts it in the middle of the free space.
@@ -49,10 +49,22 @@ Do NOT use: `action`, `image`, `buttonText`, `illustration` — they don't exist
 
 ## Accessibility
 - The title is read as a heading. The icon is skipped.
-- SHOULD be announced after a search, because the change is easy to miss: `AccessibilityInfo.announceForAccessibility`. Checked by: review (by hand).
+- SHOULD be announced after a search, because the change is easy to miss: `AccessibilityInfo.announceForAccessibility`. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 Takes no keyboard input: it is not focusable and has no action. Its buttons or input keep their own input.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.muted` | `bg-muted` | Quiet areas that are not the action: track of Tabs and Slider, background of images, avatars and icons, table footer, active tab in Bottom Navigation. |
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `font.sans-medium` | `font-sans-medium` | Medium weight: labels, buttons, small text. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `text.lg` | `text-lg` | Title of an empty state and emphasized paragraphs. |
+| `radius.lg` | `rounded-lg` | Boxes: Tabs, boxed Radio and Switch rows, Calendar, Chart Card, Code block. |
 
 ## Content
 - Title: what is missing, "No expenses yet". Description: one sentence on how to change it.
@@ -72,8 +84,8 @@ Takes no keyboard input: it is not focusable and has no action. Its buttons or i
 ```
 
 ## Agent rules
-- MUST be handled for every list and every search. Checked by: review (by hand).
-- SHOULD offer one next step. After filtering it is "Clear filters". Checked by: review (by hand).
+- MUST be handled for every list and every search. Checked by: manual (review by hand).
+- SHOULD offer one next step. After filtering it is "Clear filters". Checked by: manual (review by hand).
 
 ## Related
 Use instead:

@@ -4,7 +4,7 @@ import: "import { List } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "26:281"
 aliases: bullets, bullet points, numbered list, ordered list
-spec-version: 2
+spec-version: 3
 ---
 
 # List
@@ -52,6 +52,11 @@ None.
 ## Keyboard and system input
 Takes no keyboard input: it is not focusable and has no action.
 
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+No tokens of its own: it takes its look from the components inside it or from the screen.
+
 ## Content
 - Two to seven points, all starting the same way, such as with a verb.
 
@@ -68,7 +73,7 @@ Takes no keyboard input: it is not focusable and has no action.
 ```
 
 ## Agent rules
-- MUST NOT be used for anything people press. Checked by: review (by hand).
+- MUST NOT be used for anything people press. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

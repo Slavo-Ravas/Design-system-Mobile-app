@@ -4,7 +4,7 @@ import: "import { Pagination } from '@vacuumlabs/mobile-ui'"
 group: Navigation
 figma-node: "208:1701"
 aliases: pages, page numbers, next page
-spec-version: 2
+spec-version: 3
 ---
 
 # Pagination
@@ -42,7 +42,7 @@ Variants: none.
 Do NOT use: `total`, `currentPage`, `pageSize`, `siblingCount` — they don't exist.
 
 ## Invalid combinations
-- `Pagination` with loading while scrolling — MUST NOT be used together: nobody would know where a page ends.
+- `Pagination` with loading while scrolling — MUST NOT be used together: nobody would know where a page ends. Checked by: manual (review by hand).
 
 ## Behavior
 - Pages are counted from 1. Previous is off on the first page, Next on the last one.
@@ -53,7 +53,7 @@ Do NOT use: `total`, `currentPage`, `pageSize`, `siblingCount` — they don't ex
 - The buttons look 36 high and have a touch area 48 high. They are 4 points apart, so it does not grow to the sides.
 
 ## Accessibility
-- MUST translate `previousLabel`, `nextLabel` and `formatPage`. Checked by: review (by hand).
+- MUST translate `previousLabel`, `nextLabel` and `formatPage`. Checked by: manual (review by hand).
 - Screen readers read "Page 2 of 10, button, selected".
 
 ## Keyboard and system input
@@ -61,6 +61,18 @@ Do NOT use: `total`, `currentPage`, `pageSize`, `siblingCount` — they don't ex
 |---|---|
 | Double tap (VoiceOver, TalkBack) | On a number: opens that page. On Previous or Next: the page before or after. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens that page. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.accent` | `bg-accent` | Pressed or picked state of rows, chips, toggles and days, and the Skeleton. |
+| `color.input` | `border-input` | Outline of form controls and of the outline Button. |
+| `color.field` | `bg-field` | Background inside form controls and the outline Button. |
+| `color.focus-ring` | `ring-focus-ring` | Ring around the control that has keyboard focus. |
+| `radius.md` | `rounded-md` | Default controls: buttons, fields, toggles, toasts, images, Skeleton. |
+| `shadow.xs` | `shadow-xs` | Form controls and outline buttons that sit on the screen. |
 
 ## Content
 - Only numbers. With `showLabels` one word at each side.
@@ -76,8 +88,8 @@ Do NOT use: `total`, `currentPage`, `pageSize`, `siblingCount` — they don't ex
 ```
 
 ## Agent rules
-- MUST NOT use it under an ordinary list. Checked by: review (by hand).
-- SHOULD scroll to the top after the page changes. Checked by: review (by hand).
+- MUST NOT use it under an ordinary list. Checked by: manual (review by hand).
+- SHOULD scroll to the top after the page changes. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

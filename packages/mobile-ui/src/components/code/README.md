@@ -4,7 +4,7 @@ import: "import { Code, InlineCode } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "40:330"
 aliases: code block, snippet, monospace, command
-spec-version: 2
+spec-version: 3
 ---
 
 # Code
@@ -53,10 +53,25 @@ None.
 - It is not pressed. For copying add a `Button`.
 
 ## Accessibility
-- SHOULD have a heading or a text that says what the code is. Checked by: review (by hand).
+- SHOULD have a heading or a text that says what the code is. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 Takes no keyboard input: it is not focusable and has no action. Long lines scroll sideways with a swipe.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.muted` | `bg-muted` | Quiet areas that are not the action: track of Tabs and Slider, background of images, avatars and icons, table footer, active tab in Bottom Navigation. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `color.code` | `bg-code` | Dark background of a Code block, the same in both themes. |
+| `color.code-foreground` | `text-code-foreground` | Text in a Code block. |
+| `font.mono` | `font-mono` | Code and Inline Code only. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `text.base` | `text-base` | Body text for reading, card titles, large buttons. |
+| `radius.sm` | `rounded-sm` | Small parts inside something larger: icon tile of an Item, option rows, Inline Code. |
+| `radius.lg` | `rounded-lg` | Boxes: Tabs, boxed Radio and Switch rows, Calendar, Chart Card, Code block. |
 
 ## Content
 - Only the code, without the `$` sign before a command.
@@ -74,7 +89,7 @@ Takes no keyboard input: it is not focusable and has no action. Long lines scrol
 ```
 
 ## Agent rules
-- MUST NOT be used for amounts, dates or names. Checked by: review (by hand).
+- MUST NOT be used for amounts, dates or names. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

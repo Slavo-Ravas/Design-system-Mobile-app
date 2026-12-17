@@ -4,7 +4,7 @@ import: "import { Chip } from '@vacuumlabs/mobile-ui'"
 group: Actions
 figma-node: "21034:1080"
 aliases: filter, filter chip, tag filter, pill
-spec-version: 2
+spec-version: 3
 ---
 
 # Chip
@@ -42,17 +42,23 @@ Variants: primary, secondary.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of variant: primary, secondary.
-- `primary` — gray, filled with the primary color when selected. The usual choice.
-- `secondary` — plain, gray when selected. For a second, quieter row of filters.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `primary` | Gray, filled with the primary color when selected. The usual choice. | `primary` |
+| `secondary` | Plain, gray when selected. For a second, quieter row of filters. | `secondary` |
 
 Allowed values of Figma Selected: false, true.
-- `false` — no prop.
-- `true` — the `selected` prop.
+
+| Figma value | In code |
+|---|---|
+| `false` | No prop. |
+| `true` | The `selected` prop. |
 
 Do NOT use: `active`, `checked`, `onRemove`, `size`, `"outline"`, `"default"` — they don't exist.
 
 ## Invalid combinations
-- `primary` and `secondary` chips in one row — MUST NOT be used together: the difference would look like a state.
+- `primary` and `secondary` chips in one row — MUST NOT be used together: the difference would look like a state. Checked by: manual (review by hand).
 
 ## Behavior
 - It does not keep its state. The screen passes `selected` and changes it in `onSelectedChange`.
@@ -62,7 +68,7 @@ Do NOT use: `active`, `checked`, `onRemove`, `size`, `"outline"`, `"default"` �
 - It is 32 high and its touch area reaches 8 points past each edge. Keep at least 8 points between chips.
 
 ## Accessibility
-- MUST give a chip with only an icon an `accessibilityLabel`. Checked by: TypeScript.
+- MUST give a chip with only an icon an `accessibilityLabel`. Checked by: automated (TypeScript, in `npm run check`).
 - VoiceOver and TalkBack read the label and whether it is on.
 
 ## Keyboard and system input
@@ -70,6 +76,20 @@ Do NOT use: `active`, `checked`, `onRemove`, `size`, `"outline"`, `"default"` �
 |---|---|
 | Double tap (VoiceOver, TalkBack) | Calls `onPress`, usually turns the filter on or off. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.background` | `bg-background` | Canvas of a screen and of the bars, sheets and tables that sit on it. |
+| `color.foreground` | `text-foreground` | Default color of text and icons. |
+| `color.primary` | `bg-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
+| `color.primary-foreground` | `text-primary-foreground` | Text and icons on a primary fill. |
+| `color.accent` | `bg-accent` | Pressed or picked state of rows, chips, toggles and days, and the Skeleton. |
+| `color.focus-ring` | `ring-focus-ring` | Ring around the control that has keyboard focus. |
+| `font.sans-medium` | `font-sans-medium` | Medium weight: labels, buttons, small text. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
 
 ## Content
 - One or two words that say what stays in the list: "Unpaid", not "Show unpaid only".
@@ -89,8 +109,8 @@ Do NOT use: `active`, `checked`, `onRemove`, `size`, `"outline"`, `"default"` �
 ```
 
 ## Agent rules
-- MUST pass `selected` and `onSelectedChange` together, or the chip never looks turned on. Checked by: review (by hand).
-- SHOULD show the number of results or an `Empty` after filtering, so people see what the filter did. Checked by: review (by hand).
+- MUST pass `selected` and `onSelectedChange` together, or the chip never looks turned on. Checked by: manual (review by hand).
+- SHOULD show the number of results or an `Empty` after filtering, so people see what the filter did. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

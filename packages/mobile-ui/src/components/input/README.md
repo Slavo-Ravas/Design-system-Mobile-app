@@ -4,7 +4,7 @@ import: "import { Input, InputAddonButton, InputCheck } from '@vacuumlabs/mobile
 group: Forms
 figma-node: "18672:226415"
 aliases: text field, text input, email, password, number, addon, prefix, suffix
-spec-version: 2
+spec-version: 3
 ---
 
 # Input
@@ -42,11 +42,14 @@ Variants: none.
 It also takes the props of `TextInput`, such as `value`, `onChangeText`, `placeholder`, `keyboardType` and `secureTextEntry`. Not `editable`, `multiline` and `placeholderTextColor`.
 
 Allowed values of Figma State: default, active, filled, disabled, error.
-- `default` — no prop.
-- `active` — no prop, the code handles it while typing.
-- `filled` — a `value`.
-- `disabled` — the `disabled` prop.
-- `error` — `errorText` of the `Field` around it.
+
+| Figma value | In code |
+|---|---|
+| `default` | No prop. |
+| `active` | No prop, the code handles it while typing. |
+| `filled` | A `value`. |
+| `disabled` | The `disabled` prop. |
+| `error` | `errorText` of the `Field` around it. |
 
 Do NOT use: `type`, `label`, `onValueChange`, `size`, `icon` — they don't exist.
 
@@ -62,21 +65,27 @@ Do NOT use: `type`, `label`, `onValueChange`, `size`, `icon` — they don't exis
 | `accessibilityLabel` | `string` | none | none | Required without `buttonText` |
 
 Allowed values of variant: secondary, outline, ghost.
-- `secondary` — filled with the quiet color.
-- `outline` — with a border.
-- `ghost` — without a background, best for an icon.
+
+| Value | Meaning |
+|---|---|
+| `secondary` | Filled with the quiet color. |
+| `outline` | With a border. |
+| `ghost` | Without a background, best for an icon. |
 
 Allowed values of Figma State: default, pressed, disabled.
-- `default` — no prop.
-- `pressed` — no prop, the code handles it.
-- `disabled` — the `disabled` prop.
+
+| Figma value | In code |
+|---|---|
+| `default` | No prop. |
+| `pressed` | No prop, the code handles it. |
+| `disabled` | The `disabled` prop. |
 
 `InputCheck`
 
 It has no props. Screen readers skip it.
 
 ## Invalid combinations
-- `disabled` with `error` — MUST NOT be used together: people cannot fix a field they cannot change.
+- `disabled` with `error` — MUST NOT be used together: people cannot fix a field they cannot change. Checked by: manual (review by hand).
 
 ## Behavior
 - At least 48 high. It grows with large system text.
@@ -88,10 +97,10 @@ It has no props. Screen readers skip it.
 - `InputAddonButton` has a touch area 12 points larger on each side. Put at most one on each side.
 
 ## Accessibility
-- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
-- MUST give an addon button without text an `accessibilityLabel`, such as "Show password". Checked by: TypeScript.
-- SHOULD set `autoComplete` and `textContentType`, so the phone offers saved data. Checked by: review (by hand).
-- SHOULD say "valid" in words too when `InputCheck` matters, because it is not read. Checked by: review (by hand).
+- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: assisted (screen-reader check `scripts/a11y-check.mjs`, then review by hand).
+- MUST give an addon button without text an `accessibilityLabel`, such as "Show password". Checked by: automated (TypeScript, in `npm run check`).
+- SHOULD set `autoComplete` and `textContentType`, so the phone offers saved data. Checked by: manual (review by hand).
+- SHOULD say "valid" in words too when `InputCheck` matters, because it is not read. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 | Key or input | What it does |
@@ -102,6 +111,31 @@ It has no props. Screen readers skip it.
 | Inside a `BottomSheet` | The sheet rises above the keyboard and returns when the keyboard closes. |
 | Double tap (VoiceOver, TalkBack) | On `InputAddonButton`: calls its `onPress`. `InputCheck` takes no input. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and focuses the input or presses the addon button. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.foreground` | `text-foreground` | Default color of text and icons. |
+| `color.primary` | `border-primary`, `text-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
+| `color.secondary` | `bg-secondary` | Fill of controls of lower importance: secondary Button and Badge. |
+| `color.secondary-foreground` | `text-secondary-foreground` | Text and icons on a secondary fill. |
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.destructive` | `border-destructive`, `text-destructive` | Error as text, icon or border: error text of a field, its border, Error Alert. For a filled red button or badge use destructive-fill. |
+| `color.input` | `border-input` | Outline of form controls and of the outline Button. |
+| `color.success` | `bg-success` | Something went well: Success Badge, text and border of the Success Alert. White text on it has low contrast, so never small essential text. |
+| `color.success-foreground` | `text-success-foreground` | Text on a success fill and the pale background of the Success Alert. |
+| `color.field` | `bg-field`, `text-field` | Background inside form controls and the outline Button. |
+| `color.focus-ring` | `ring-focus-ring` | Ring around the control that has keyboard focus. |
+| `font.sans` | `font-sans` | Regular weight: body text and text typed into fields. |
+| `font.sans-medium` | `font-sans-medium` | Medium weight: labels, buttons, small text. |
+| `text.xs` | `text-xs` | Badges, tab labels under icons, raised field labels, captions in charts. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `radius.sm` | `rounded-sm` | Small parts inside something larger: icon tile of an Item, option rows, Inline Code. |
+| `radius.md` | `rounded-md` | Default controls: buttons, fields, toggles, toasts, images, Skeleton. |
+| `shadow.xs` | `shadow-xs` | Form controls and outline buttons that sit on the screen. |
+| `size.control` | `min-h-control` | Smallest visible height of fields, selects and medium text buttons. |
 
 ## Content
 - The placeholder is an example, "name@company.com", not an instruction.
@@ -129,9 +163,9 @@ It has no props. Screen readers skip it.
 ```
 
 ## Agent rules
-- MUST set `keyboardType`, and `autoCapitalize="none"` for emails and codes. Checked by: review (by hand).
-- SHOULD set `returnKeyType="next"` and move to the next field in `onSubmitEditing`. Checked by: review (by hand).
-- SHOULD NOT put more than one button in an input. Checked by: review (by hand).
+- MUST set `keyboardType`, and `autoCapitalize="none"` for emails and codes. Checked by: manual (review by hand).
+- SHOULD set `returnKeyType="next"` and move to the next field in `onSubmitEditing`. Checked by: manual (review by hand).
+- SHOULD NOT put more than one button in an input. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

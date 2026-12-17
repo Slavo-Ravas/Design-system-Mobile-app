@@ -4,7 +4,7 @@ import: "import { Divider } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "118:2690"
 aliases: separator, line, hr, rule
-spec-version: 2
+spec-version: 3
 ---
 
 # Divider
@@ -33,13 +33,16 @@ Variants: none.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of orientation: horizontal, vertical.
-- `horizontal` — between things under each other.
-- `vertical` — between things in a row. The row needs a height.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `horizontal` | Between things under each other. | `horizontal` |
+| `vertical` | Between things in a row. The row needs a height. | `vertical` |
 
 Do NOT use: `color`, `thickness`, `label`, `inset` — they don't exist.
 
 ## Invalid combinations
-- A `Divider` around a `Card` — MUST NOT be used together: the card has its own border.
+- A `Divider` around a `Card` — MUST NOT be used together: the card has its own border. Checked by: manual (review by hand).
 
 ## Behavior
 - It fills the width or the height of its parent.
@@ -48,10 +51,17 @@ Do NOT use: `color`, `thickness`, `label`, `inset` — they don't exist.
 - It is not pressed.
 
 ## Accessibility
-- MUST stay hidden from screen readers. Checked by: test `divider.test.tsx`.
+- MUST stay hidden from screen readers. Checked by: automated (test `divider.test.tsx`, in `npm run check`).
 
 ## Keyboard and system input
 Takes no keyboard input: it is not focusable and has no action.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.border` | `bg-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
 
 ## Content
 - None.
@@ -72,8 +82,8 @@ Takes no keyboard input: it is not focusable and has no action.
 ```
 
 ## Agent rules
-- SHOULD try more space or a heading first. Checked by: review (by hand).
-- SHOULD NOT be after the last thing. Checked by: review (by hand).
+- SHOULD try more space or a heading first. Checked by: manual (review by hand).
+- SHOULD NOT be after the last thing. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

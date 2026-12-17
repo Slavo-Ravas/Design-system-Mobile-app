@@ -4,7 +4,7 @@ import: "import { Select } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "345:11530"
 aliases: dropdown, picker, option list, drop-down menu
-spec-version: 2
+spec-version: 3
 ---
 
 # Select
@@ -47,17 +47,20 @@ Variants: none. The look follows from `value`, `error` and `disabled`.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of Figma State: default, active, filled, filled-active, disabled.
-- `default` — nothing is chosen, the placeholder shows.
-- `active` — the sheet is open, the code handles it.
-- `filled` — `value` is set.
-- `filled-active` — `value` is set and the sheet is open.
-- `disabled` — the `disabled` prop.
+
+| Figma value | In code |
+|---|---|
+| `default` | Nothing is chosen, the placeholder shows. |
+| `active` | The sheet is open, the code handles it. |
+| `filled` | `value` is set. |
+| `filled-active` | `value` is set and the sheet is open. |
+| `disabled` | The `disabled` prop. |
 
 Do NOT use: `children`, `defaultValue`, `onChange`, `label`, `open`, `multiple`, `searchable` — they don't exist.
 
 ## Invalid combinations
-- `error` inside a `Field` — MUST NOT be used together: the field turns red without saying why. Give the Field `errorText`.
-- Groups and single options in one `options` — MUST NOT be used together: it is either a list of options or a list of groups.
+- `error` inside a `Field` — MUST NOT be used together: the field turns red without saying why. Give the Field `errorText`. Checked by: manual (review by hand).
+- Groups and single options in one `options` — MUST NOT be used together: it is either a list of options or a list of groups. Checked by: manual (review by hand).
 
 ## Behavior
 - A press hides the keyboard and opens a `BottomSheet`. A small menu under the field is a web pattern.
@@ -69,8 +72,8 @@ Do NOT use: `children`, `defaultValue`, `onChange`, `label`, `open`, `multiple`,
 - The field and every option are at least 48 high.
 
 ## Accessibility
-- MUST have a name: a `Field` with a `label`, or `title`. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
-- MUST translate `closeLabel` in an app that is not in English. Checked by: review (by hand).
+- MUST have a name: a `Field` with a `label`, or `title`. Checked by: assisted (screen-reader check `scripts/a11y-check.mjs`, then review by hand).
+- MUST translate `closeLabel` in an app that is not in English. Checked by: manual (review by hand).
 - VoiceOver and TalkBack read the name, the chosen option and whether the sheet is open. Options are read as radio buttons.
 
 ## Keyboard and system input
@@ -80,6 +83,16 @@ Do NOT use: `children`, `defaultValue`, `onChange`, `label`, `open`, `multiple`,
 | Double tap an option | Chooses it and closes the sheet. |
 | Android Back, VoiceOver escape (two-finger Z), drag down, tap outside | Closes the sheet without a change. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens the sheet. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.field` | `text-field` | Background inside form controls and the outline Button. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `size.control` | `min-h-control` | Smallest visible height of fields, selects and medium text buttons. |
 
 ## Content
 - Placeholder: "Choose" or "Choose a category". It never replaces the label.
@@ -101,10 +114,10 @@ Do NOT use: `children`, `defaultValue`, `onChange`, `label`, `open`, `multiple`,
 ```
 
 ## Agent rules
-- MUST put a Select of a form inside a `Field`. Checked by: review (by hand).
-- MUST pass options as data, never as children. Checked by: TypeScript.
-- SHOULD NOT use it for fewer than five options. Checked by: review (by hand).
-- MUST NOT build an own menu from `BottomSheet` and rows for choosing a value. Checked by: review (by hand).
+- MUST put a Select of a form inside a `Field`. Checked by: manual (review by hand).
+- MUST pass options as data, never as children. Checked by: automated (TypeScript, in `npm run check`).
+- SHOULD NOT use it for fewer than five options. Checked by: manual (review by hand).
+- MUST NOT build an own menu from `BottomSheet` and rows for choosing a value. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

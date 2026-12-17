@@ -4,7 +4,7 @@ import: "import { Spinner } from '@vacuumlabs/mobile-ui'"
 group: Feedback
 figma-node: "18665:25956"
 aliases: loader, loading, activity indicator
-spec-version: 2
+spec-version: 3
 ---
 
 # Spinner
@@ -37,22 +37,28 @@ Sizes: 3, 4, 5, 6, 8.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of size: 3, 4, 5, 6, 8.
-- `3` — 12 points.
-- `4` — 16 points, next to small text.
-- `5` — 20 points.
-- `6` — 24 points, the usual size.
-- `8` — 32 points, alone in the middle of a screen.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `3` | 12 points. | `3` |
+| `4` | 16 points, next to small text. | `4` |
+| `5` | 20 points. | `5` |
+| `6` | 24 points, the usual size. | `6` |
+| `8` | 32 points, alone in the middle of a screen. | `8` |
 
 Allowed values of Figma Spin Degree (for animation): 0, 90, 180, 270.
-- `0` — only for the animation in Figma.
-- `90` — only for the animation in Figma.
-- `180` — only for the animation in Figma.
-- `270` — only for the animation in Figma.
+
+| Figma value | In code |
+|---|---|
+| `0` | Only for the animation in Figma. |
+| `90` | Only for the animation in Figma. |
+| `180` | Only for the animation in Figma. |
+| `270` | Only for the animation in Figma. |
 
 Do NOT use: `color`, `"small"`, `"large"`, `animating` — they don't exist.
 
 ## Invalid combinations
-- `Spinner` with `Skeleton` on one screen — MUST NOT be used together: two signs for one waiting.
+- `Spinner` with `Skeleton` on one screen — MUST NOT be used together: two signs for one waiting. Checked by: manual (review by hand).
 
 ## Behavior
 - With reduced motion it fades instead of turning.
@@ -62,11 +68,16 @@ Do NOT use: `color`, `"small"`, `"large"`, `animating` — they don't exist.
 - It is not pressed.
 
 ## Accessibility
-- MUST have an `accessibilityLabel` when nothing around it says that it is busy. Checked by: review (by hand).
+- MUST have an `accessibilityLabel` when nothing around it says that it is busy. Checked by: manual (review by hand).
 - Without a label screen readers skip it. That is right inside a control that already says it is busy.
 
 ## Keyboard and system input
 Takes no keyboard input: it is not focusable and has no action. Screen readers hear that something is loading.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+No tokens of its own: it takes its look from the components inside it or from the screen.
 
 ## Content
 - No text, or one line under it for waits over a few seconds: "Checking the payment".
@@ -83,8 +94,8 @@ Takes no keyboard input: it is not focusable and has no action. Screen readers h
 ```
 
 ## Agent rules
-- MUST be replaced by `Alert` when the waiting ends with a failure. Checked by: review (by hand).
-- SHOULD NOT cover a whole screen that already has content. Checked by: review (by hand).
+- MUST be replaced by `Alert` when the waiting ends with a failure. Checked by: manual (review by hand).
+- SHOULD NOT cover a whole screen that already has content. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

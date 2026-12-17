@@ -4,7 +4,7 @@ import: "import { FloatingButton } from '@vacuumlabs/mobile-ui'"
 group: Actions
 figma-node: "20937:20966"
 aliases: FAB, floating action button, compose button, add button
-spec-version: 2
+spec-version: 3
 ---
 
 # FloatingButton
@@ -40,19 +40,25 @@ Variants: none.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of Figma Variant: with-label, icon.
-- `with-label` — `buttonText`.
-- `icon` — `leftIcon` and `accessibilityLabel`, no `buttonText`.
+
+| Figma value | In code |
+|---|---|
+| `with-label` | `buttonText`. |
+| `icon` | `leftIcon` and `accessibilityLabel`, no `buttonText`. |
 
 Allowed values of Figma State: default, pressed, disabled.
-- `default` — no prop.
-- `pressed` — no prop, the code handles it.
-- `disabled` — the `disabled` prop.
+
+| Figma value | In code |
+|---|---|
+| `default` | No prop. |
+| `pressed` | No prop, the code handles it. |
+| `disabled` | The `disabled` prop. |
 
 Do NOT use: `icon`, `position`, `loading`, `size`, `variant` — they don't exist.
 
 ## Invalid combinations
-- Two floating buttons on one screen — MUST NOT be used together: then neither is the most important action.
-- A floating button with a fixed `Button` at the bottom — MUST NOT be used together: they cover each other.
+- Two floating buttons on one screen — MUST NOT be used together: then neither is the most important action. Checked by: manual (review by hand).
+- A floating button with a fixed `Button` at the bottom — MUST NOT be used together: they cover each other. Checked by: manual (review by hand).
 
 ## Behavior
 - It does not place itself. The screen does it with `className="absolute right-4 bottom-4"`, above the bottom navigation.
@@ -62,14 +68,27 @@ Do NOT use: `icon`, `position`, `loading`, `size`, `variant` — they don't exis
 - The icon alone is 56 × 56, with a label it is at least 48 high.
 
 ## Accessibility
-- MUST give a button without text an `accessibilityLabel`, such as "New expense". Checked by: TypeScript.
-- SHOULD come after the content in the code, so it does not interrupt the reading order. Checked by: review (by hand).
+- MUST give a button without text an `accessibilityLabel`, such as "New expense". Checked by: automated (TypeScript, in `npm run check`).
+- SHOULD come after the content in the code, so it does not interrupt the reading order. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 | Key or input | What it does |
 |---|---|
 | Double tap (VoiceOver, TalkBack) | Calls `onPress`. |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.primary` | `bg-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
+| `color.primary-foreground` | `text-primary-foreground` | Text and icons on a primary fill. |
+| `color.focus-ring` | `ring-focus-ring` | Ring around the control that has keyboard focus. |
+| `font.sans-medium` | `font-sans-medium` | Medium weight: labels, buttons, small text. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `shadow.lg` | `shadow-lg` | Things that float: Floating Button, chart tooltip, Switch thumb. |
+| `size.control` | `min-h-control` | Smallest visible height of fields, selects and medium text buttons. |
 
 ## Content
 - One or two words, a verb or "New" with a noun: "New expense".
@@ -87,9 +106,9 @@ Do NOT use: `icon`, `position`, `loading`, `size`, `variant` — they don't exis
 ```
 
 ## Agent rules
-- MUST have at most one on a screen. Checked by: review (by hand).
-- MUST leave space under the last row of the content for it. Checked by: review (by hand).
-- SHOULD NOT be on a screen with a form. Checked by: review (by hand).
+- MUST have at most one on a screen. Checked by: manual (review by hand).
+- MUST leave space under the last row of the content for it. Checked by: manual (review by hand).
+- SHOULD NOT be on a screen with a form. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

@@ -5,7 +5,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-import { notInSystem, partsOf, PKG, readSpecs } from './specs.mjs';
+import { notInSystem, partsOf, PKG, readProps, readSpecs } from './specs.mjs';
 
 const OUT = `${PKG}docs/components.json`;
 const bullets = (text = '') => text.split('\n').filter((l) => l.startsWith('- ')).map((l) => l.slice(2));
@@ -13,51 +13,51 @@ const cells = (line) => line.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim()
 const code = (cell) => cell.replace(/^`(.*)`$/, '$1');
 const id = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** Props, and the allowed values with what each is for, of every component a spec describes. */
+/** Props, and the allowed values with what each is for and its Figma value, of every component a spec describes. */
 function parts(spec) {
+  const lists = readProps(spec);
   const out = [];
   let current;
-  let list;
   const start = (name) => out.push((current = { name, props: [], traits: [], figmaTraits: [] }));
   start(spec.meta.name);
   for (const line of spec.sections['Variants & props'].split('\n')) {
     const name = line.match(/^`([A-Z]\w+)`$/)?.[1];
-    const head = line.match(/^Allowed values of (Figma )?([^:]+): (.+)\.$/);
-    const value = line.match(/^- `([^`]+)` — (.+)$/);
-    if (name) {
-      if (name !== current.name) start(name);
-    } else if (/^\| `\w+` \|/.test(line)) {
-      const [prop, type, fallback, figma, notes] = cells(line);
+    if (name && name !== current.name) start(name);
+    const row = cells(line);
+    if (row.length === 5 && /^`\w+`$/.test(row[0]) && /^`.*`$/.test(row[1])) {
+      const [prop, type, fallback, figma, notes] = row;
       current.props.push({ name: code(prop), type: code(type), default: fallback === 'required' ? null : code(fallback), required: fallback === 'required', figma: figma === 'none' ? null : figma, notes: notes || null });
     }
-    if (head) {
-      list = { kind: 'enum', [head[1] ? 'figmaProperty' : 'prop']: head[2], values: [] };
-      (head[1] ? current.figmaTraits : current.traits).push(list);
-    } else if (value && list) list.values.push({ id: value[1], description: value[2] });
-    else list = undefined;
+  }
+  for (const part of out) {
+    for (const [key, list] of lists.get(part.name)?.lists ?? []) {
+      const figma = key.startsWith('Figma ');
+      const values = list.values.map((value, i) => ({ id: value, description: list.meanings[i], ...(figma ? {} : { figma: list.figma[i] }) }));
+      (figma ? part.figmaTraits : part.traits).push({ kind: 'enum', [figma ? 'figmaProperty' : 'prop']: figma ? key.slice(6) : key, values });
+    }
   }
   const forbidden = spec.sections['Variants & props'].match(/^Do NOT use: (.+?) — they don't exist\.$/m)?.[1];
   if (forbidden) out[0].doesNotExist = [...forbidden.matchAll(/`"?([^`"]+)"?`/g)].map((m) => m[1]);
   return out.filter((part) => part.props.length || part.name === spec.meta.name);
 }
 
-/** Rules with their strength and what checks them. */
+/** Rules with their strength and what checks them (DSDS `level`, `checkedBy` and `checks`). */
 function guidelines(spec) {
   const out = [];
+  const add = (section, level, text, check) => {
+    const [, checkedBy = 'manual', how = ''] = check.match(/^(automated|assisted|manual) \((.+)\)$/) ?? [];
+    const checks = [...how.matchAll(/`([^`]+)`/g)].map((m) => m[1]).filter((c) => c !== 'npm run check').concat(/TypeScript/.test(how) ? ['TypeScript'] : []);
+    out.push({ id: `${id(spec.meta.name)}-${out.length + 1}`, section, level, text, checkedBy, checks, how });
+  };
   for (const section of ['Accessibility', 'Agent rules']) {
     for (const rule of bullets(spec.sections[section])) {
       const level = rule.match(/^(MUST NOT|MUST|SHOULD NOT|SHOULD|MAY) /)?.[1];
-      if (!level) continue;
-      const check = rule.match(/ Checked by: (.+)\.$/)?.[1] ?? '';
-      const automated = /TypeScript|test `|lint|check-specs/.test(check);
-      const checkedBy = automated ? 'automated' : /a11y-check/.test(check) ? 'assisted' : 'manual';
-      const checks = [...check.matchAll(/`([^`]+)`/g)].map((m) => m[1]).concat(/TypeScript/.test(check) ? ['TypeScript'] : []);
-      out.push({ id: `${id(spec.meta.name)}-${out.length + 1}`, section: section === 'Agent rules' ? 'usage' : 'accessibility', level, text: rule.replace(/ Checked by: .+$/, ''), checkedBy, checks, checkedByText: check });
+      if (level) add(section === 'Agent rules' ? 'usage' : 'accessibility', level, rule.replace(/ Checked by: .+$/, ''), rule.match(/ Checked by: (.+)\.$/)?.[1] ?? '');
     }
   }
   for (const rule of bullets(spec.sections['Invalid combinations'])) {
-    const [combo, why] = rule.split(' — MUST NOT be used together: ');
-    if (why) out.push({ id: `${id(spec.meta.name)}-${out.length + 1}`, section: 'combination', level: 'MUST NOT', text: `${combo}: ${why}`, checkedBy: 'manual', checks: [], checkedByText: 'review (by hand)' });
+    const [combo, rest] = rule.split(' — MUST NOT be used together: ');
+    if (rest) add('combination', 'MUST NOT', `${combo}: ${rest.replace(/ Checked by: .+$/, '')}`, rest.match(/ Checked by: (.+)\.$/)?.[1] ?? '');
   }
   return out;
 }
@@ -70,33 +70,44 @@ function keyboard(spec) {
   return { context: 'keyboard', takesInput: keys.length > 0, note: note || null, keys };
 }
 
-/** Token classes the component's code uses, from tokens/tokens.json. */
+/** Tokens of tokens/tokens.json: name, class and purpose. */
 const TOKENS = (() => {
-  const names = new Map();
+  const list = [];
   (function walk(node, path) {
     for (const [key, value] of Object.entries(node)) {
-      if (key.startsWith('$') || typeof value !== 'object') continue;
-      if ('$value' in value) {
-        const cls = value.$extensions?.['com.vacuumlabs.mobile-ui']?.class;
-        if (cls) names.set(cls.replace(/^(bg|text|border|ring)-/, ''), { token: path.concat(key).join('.'), color: path[0] === 'color', cls });
-      } else walk(value, path.concat(key));
+      if (key.startsWith('$') || typeof value !== 'object' || Array.isArray(value)) continue;
+      const cls = value.$extensions?.['com.vacuumlabs.mobile-ui']?.class;
+      if (cls) list.push({ token: path.concat(key).join('.'), cls, color: path[0] === 'color', purpose: value.$description ?? '' });
+      else walk(value, path.concat(key));
     }
   })(JSON.parse(readFileSync(`${PKG}tokens/tokens.json`, 'utf8')), []);
-  return names;
+  return list;
 })();
-function tokensOf(folder) {
+
+/** Tokens the component's code uses, with the class as written there. */
+export function tokensOf(folder) {
   const dir = `${PKG}src/components/${folder}`;
   const source = readdirSync(dir)
     .filter((f) => f.endsWith('.tsx') && !/\.(test|stories)\.tsx$/.test(f))
     .map((f) => readFileSync(`${dir}/${f}`, 'utf8'))
     .join('\n');
-  const used = new Set();
   const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  for (const [name, { cls, color }] of TOKENS) {
-    const pattern = color ? `(?:bg|text|border|ring|fill|stroke)-${escape(name)}` : escape(cls);
-    for (const [match] of source.matchAll(new RegExp(`(?<![\\w-])${pattern}(?![\\w-])`, 'g'))) used.add(match);
+  const used = new Map();
+  for (const { token, cls, color, purpose } of TOKENS) {
+    const pattern = color ? `(?:bg|text|border|ring|fill|stroke)-${escape(cls.replace(/^(bg|text|border|ring)-/, ''))}` : escape(cls);
+    const classes = [...new Set([...source.matchAll(new RegExp(`(?<![\\w-])${pattern}(?![\\w-])`, 'g'))].map((m) => m[0]))].sort();
+    if (classes.length) used.set(token, { token, classes, purpose });
   }
-  return [...used].sort();
+  return [...used.values()];
+}
+
+/** The "Tokens used" section of a spec, made from the code. */
+export function tokensSection(folder) {
+  const tokens = tokensOf(folder);
+  const intro = 'Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).';
+  if (!tokens.length) return `${intro}\n\nNo tokens of its own: it takes its look from the components inside it or from the screen.`;
+  const rows = tokens.map(({ token, classes, purpose }) => `| \`${token}\` | ${classes.map((c) => `\`${c}\``).join(', ')} | ${purpose} |`);
+  return `${intro}\n\n| Token | Class in code | Purpose |\n|---|---|---|\n${rows.join('\n')}`;
 }
 
 export function buildComponentsJson() {
@@ -124,7 +135,7 @@ export function buildComponentsJson() {
         alternatives: [...related.matchAll(/^- Use (\w+) instead when (.+?)\.?$/gm)].map(([, name, when]) => ({ rel: 'alternatives', component: name, when })),
         notInSystem: notInSystem(spec),
       },
-      tokens: tokensOf(spec.folder),
+      tokens: tokensOf(spec.folder).map(({ token, classes }) => ({ token, classes, source: `packages/mobile-ui/tokens/tokens.json#${token}` })),
     };
   });
   const entries = specs.flatMap((spec) => [...new Set([spec.meta.name, ...partsOf(spec)])]);
@@ -179,7 +190,19 @@ export function buildLlms() {
 export const componentsJsonIsCurrent = () =>
   existsSync(OUT) && readFileSync(OUT, 'utf8') === buildComponentsJson() && existsSync(LLMS) && readFileSync(LLMS, 'utf8') === buildLlms();
 
+/** Writes "## Tokens used" into every spec, just before "## Content". */
+function writeTokenSections() {
+  for (const { folder, path } of readSpecs().specs) {
+    const file = PKG + path;
+    const text = readFileSync(file, 'utf8');
+    const section = `## Tokens used\n${tokensSection(folder)}\n\n`;
+    const next = /\n## Tokens used\n/.test(text) ? text.replace(/## Tokens used\n[\s\S]*?\n(?=## )/, section) : text.replace('\n## Content\n', `\n${section}## Content\n`);
+    if (next !== text) writeFileSync(file, next);
+  }
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  writeTokenSections();
   writeFileSync(OUT, buildComponentsJson());
   writeFileSync(LLMS, buildLlms());
 }

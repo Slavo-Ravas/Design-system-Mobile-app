@@ -4,7 +4,7 @@ import: "import { Avatar, AvatarGroup } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "17100:29935"
 aliases: profile picture, user photo, initials, people
-spec-version: 2
+spec-version: 3
 ---
 
 # Avatar
@@ -37,15 +37,21 @@ Sizes: 5, 6, 8, 10, 12.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of size: 5, 6, 8, 10, 12.
-- `5` — 20 points, next to small text.
-- `6` — 24 points.
-- `8` — 32 points, in dense rows.
-- `10` — 40 points, in rows.
-- `12` — 48 points, the usual size.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `5` | 20 points, next to small text. | `5` |
+| `6` | 24 points. | `6` |
+| `8` | 32 points, in dense rows. | `8` |
+| `10` | 40 points, in rows. | `10` |
+| `12` | 48 points, the usual size. | `12` |
 
 Allowed values of Figma Type: image, fallback.
-- `image` — `source`.
-- `fallback` — no `source`, or one that does not load.
+
+| Figma value | In code |
+|---|---|
+| `image` | `source`. |
+| `fallback` | No `source`, or one that does not load. |
 
 Do NOT use: `name`, `src`, `shape`, `status`, `onPress`, `"large"` — they don't exist.
 
@@ -59,14 +65,17 @@ Do NOT use: `name`, `src`, `shape`, `status`, `onPress`, `"large"` — they don'
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of size: 5, 6, 8, 10, 12.
-- `5` — 20 points.
-- `6` — 24 points.
-- `8` — 32 points.
-- `10` — 40 points.
-- `12` — 48 points.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `5` | 20 points. | `5` |
+| `6` | 24 points. | `6` |
+| `8` | 32 points. | `8` |
+| `10` | 40 points. | `10` |
+| `12` | 48 points. | `12` |
 
 ## Invalid combinations
-- `accessibilityLabel` with the same name written next to it — MUST NOT be used together: the name would be read twice.
+- `accessibilityLabel` with the same name written next to it — MUST NOT be used together: the name would be read twice. Checked by: manual (review by hand).
 
 ## Behavior
 - Initials appear without a picture or when it fails to load.
@@ -77,11 +86,21 @@ Allowed values of size: 5, 6, 8, 10, 12.
 - It is not pressed. Put it in an `Item` with `onPress`.
 
 ## Accessibility
-- MUST have an `accessibilityLabel` when the name is not written next to it. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
-- MUST be skipped without a label. Checked by: test `avatar.test.tsx`.
+- MUST have an `accessibilityLabel` when the name is not written next to it. Checked by: assisted (screen-reader check `scripts/a11y-check.mjs`, then review by hand).
+- MUST be skipped without a label. Checked by: automated (test `avatar.test.tsx`, in `npm run check`).
 
 ## Keyboard and system input
 Takes no keyboard input: it is not focusable and has no action.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.background` | `border-background` | Canvas of a screen and of the bars, sheets and tables that sit on it. |
+| `color.muted` | `bg-muted` | Quiet areas that are not the action: track of Tabs and Slider, background of images, avatars and icons, table footer, active tab in Bottom Navigation. |
+| `text.xs` | `text-xs` | Badges, tab labels under icons, raised field labels, captions in charts. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
 
 ## Content
 - `fallbackText`: one or two capital letters.
@@ -99,8 +118,8 @@ Takes no keyboard input: it is not focusable and has no action.
 ```
 
 ## Agent rules
-- MUST always have a `fallbackText`. Checked by: TypeScript.
-- SHOULD use one size in one list. Checked by: review (by hand).
+- MUST always have a `fallbackText`. Checked by: automated (TypeScript, in `npm run check`).
+- SHOULD use one size in one list. Checked by: manual (review by hand).
 
 ## Related
 Not in this system: `AvatarImage`, `AvatarFallback`, `UserPicture`, `ProfilePicture`, `UserAvatar` — use `source` and `fallbackText` of `Avatar`.

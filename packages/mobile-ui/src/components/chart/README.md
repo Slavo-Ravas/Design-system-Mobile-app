@@ -5,7 +5,7 @@ group: Charts
 figma-node: "449:7503"
 aliases: graph, plot, bar, line, area, pie, donut, radar, gauge, statistics
 family: true
-spec-version: 2
+spec-version: 3
 ---
 
 # Charts
@@ -61,19 +61,25 @@ Do NOT use: `x`, `xKey`, `config`, `colors`, `"#ff0000"` — they don't exist.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of orientation: vertical, horizontal.
-- `vertical` — columns. Up to about seven items.
-- `horizontal` — rows, for long names and more items.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `vertical` | Columns. Up to about seven items. | none |
+| `horizontal` | Rows, for long names and more items. | `horizontal`, `custom-label`, `mixed` |
 
 Allowed values of Figma Type: basic, multiple, label, stacked, negative, active, horizontal, custom-label, mixed.
-- `basic` — one entry in `series`.
-- `multiple` — more entries in `series`.
-- `label` — `showValues`.
-- `stacked` — `stacked`.
-- `negative` — numbers below zero in `data`.
-- `active` — `activeIndex`.
-- `horizontal` — `orientation="horizontal"`.
-- `custom-label` — `orientation="horizontal"` with `showValues` and `labelsInside`.
-- `mixed` — `orientation="horizontal"` with `colorByItem`.
+
+| Figma value | In code |
+|---|---|
+| `basic` | One entry in `series`. |
+| `multiple` | More entries in `series`. |
+| `label` | `showValues`. |
+| `stacked` | `stacked`. |
+| `negative` | Numbers below zero in `data`. |
+| `active` | `activeIndex`. |
+| `horizontal` | `orientation="horizontal"`. |
+| `custom-label` | `orientation="horizontal"` with `showValues` and `labelsInside`. |
+| `mixed` | `orientation="horizontal"` with `colorByItem`. |
 
 `LineChart`
 
@@ -95,18 +101,24 @@ Allowed values of Figma Type: basic, multiple, label, stacked, negative, active,
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of curve: smooth, linear, step.
-- `smooth` — rounded, the default.
-- `linear` — straight lines between the values.
-- `step` — steps, for values that change at once, such as a price.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `smooth` | Rounded, the default. | none |
+| `linear` | Straight lines between the values. | `linear` |
+| `step` | Steps, for values that change at once, such as a price. | `step` |
 
 Allowed values of Figma Type: basic, linear, step, multiple, dots, dots-colors, label.
-- `basic` — one entry in `series`.
-- `linear` — `curve="linear"`.
-- `step` — `curve="step"`.
-- `multiple` — more entries in `series`.
-- `dots` — `showDots`.
-- `dots-colors` — `colorByItem`.
-- `label` — `showValues`.
+
+| Figma value | In code |
+|---|---|
+| `basic` | One entry in `series`. |
+| `linear` | `curve="linear"`. |
+| `step` | `curve="step"`. |
+| `multiple` | More entries in `series`. |
+| `dots` | `showDots`. |
+| `dots-colors` | `colorByItem`. |
+| `label` | `showValues`. |
 
 `AreaChart`
 
@@ -127,23 +139,35 @@ Allowed values of Figma Type: basic, linear, step, multiple, dots, dots-colors, 
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of curve: smooth, linear, step.
-- `smooth` — rounded, the default.
-- `linear` — straight lines between the values.
-- `step` — steps.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `smooth` | Rounded, the default. | none |
+| `linear` | Straight lines between the values. | `linear` |
+| `step` | Steps. | `step` |
 
 Allowed values of stacked: expanded.
-- `expanded` — shares of 100 %. `stacked` alone puts the series on top of each other.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `expanded` | Shares of 100 %. `stacked` alone puts the series on top of each other. | `stacked-expanded` |
 
 Allowed values of Figma Type: basic, linear, step, stacked, stacked-expanded.
-- `basic` — one entry in `series`.
-- `linear` — `curve="linear"`.
-- `step` — `curve="step"`.
-- `stacked` — `stacked`.
-- `stacked-expanded` — `stacked="expanded"`.
+
+| Figma value | In code |
+|---|---|
+| `basic` | One entry in `series`. |
+| `linear` | `curve="linear"`. |
+| `step` | `curve="step"`. |
+| `stacked` | `stacked`. |
+| `stacked-expanded` | `stacked="expanded"`. |
 
 Allowed values of Figma Gradient: false, true.
-- `false` — no prop.
-- `true` — the `gradient` prop.
+
+| Figma value | In code |
+|---|---|
+| `false` | No prop. |
+| `true` | The `gradient` prop. |
 
 `PieChart`
 
@@ -164,19 +188,28 @@ Allowed values of Figma Gradient: false, true.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of variant: pie, donut.
-- `pie` — a full circle.
-- `donut` — with a hole, where `centerText` fits.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `pie` | A full circle. | none |
+| `donut` | With a hole, where `centerText` fits. | `stacked`, `active` |
 
 Allowed values of labels: none, inside, outside.
-- `none` — only the legend.
-- `inside` — names in the slices.
-- `outside` — names in the slices and values around them. A donut has only the values.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `none` | Only the legend. | none |
+| `inside` | Names in the slices. | none |
+| `outside` | Names in the slices and values around them. A donut has only the values. | `label` |
 
 Allowed values of Figma Type: basic, label, stacked, active.
-- `basic` — no prop.
-- `label` — `labels="outside"`.
-- `stacked` — `variant="donut"` with `innerData`.
-- `active` — `variant="donut"` with `activeIndex`.
+
+| Figma value | In code |
+|---|---|
+| `basic` | No prop. |
+| `label` | `labels="outside"`. |
+| `stacked` | `variant="donut"` with `innerData`. |
+| `active` | `variant="donut"` with `activeIndex`. |
 
 `RadarChart`
 
@@ -198,20 +231,26 @@ Allowed values of Figma Type: basic, label, stacked, active.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of grid: polygon, circle, none.
-- `polygon` — straight lines, the default.
-- `circle` — circles.
-- `none` — no grid.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `polygon` | Straight lines, the default. | none |
+| `circle` | Circles. | `grid-circle`, `no-lines`, `grid-circle-filled` |
+| `none` | No grid. | none |
 
 Allowed values of Figma Type: basic, dots, multiple, lines-only, grid-custom, grid-filled, grid-circle, no-lines, grid-circle-filled.
-- `basic` — one entry in `series`.
-- `dots` — `showDots`.
-- `multiple` — more entries in `series`.
-- `lines-only` — `filled={false}`.
-- `grid-custom` — only the outer line of the grid. Not built, the nearest is `showAxes={false}`.
-- `grid-filled` — `gridFilled`.
-- `grid-circle` — `grid="circle"` with `showDots`.
-- `no-lines` — `grid="circle"` with `showAxes={false}` and `showDots`.
-- `grid-circle-filled` — `grid="circle"` with `gridFilled`.
+
+| Figma value | In code |
+|---|---|
+| `basic` | One entry in `series`. |
+| `dots` | `showDots`. |
+| `multiple` | More entries in `series`. |
+| `lines-only` | `filled={false}`. |
+| `grid-custom` | Only the outer line of the grid. Not built, the nearest is `showAxes={false}`. |
+| `grid-filled` | `gridFilled`. |
+| `grid-circle` | `grid="circle"` with `showDots`. |
+| `no-lines` | `grid="circle"` with `showAxes={false}` and `showDots`. |
+| `grid-circle-filled` | `grid="circle"` with `gridFilled`. |
 
 `RadialChart`
 
@@ -233,12 +272,15 @@ Allowed values of Figma Type: basic, dots, multiple, lines-only, grid-custom, gr
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of Figma Type: basic, grid, label, text, shape, stacked.
-- `basic` — one ring for each item.
-- `grid` — `showGrid`.
-- `label` — `showLabels`.
-- `text` — one item with `max` and `centerText`.
-- `shape` — one item with `max`, `thickness={24}` and `centerText`.
-- `stacked` — `stacked` with `centerText`.
+
+| Figma value | In code |
+|---|---|
+| `basic` | One ring for each item. |
+| `grid` | `showGrid`. |
+| `label` | `showLabels`. |
+| `text` | One item with `max` and `centerText`. |
+| `shape` | One item with `max`, `thickness={24}` and `centerText`. |
+| `stacked` | `stacked` with `centerText`. |
 
 `ChartCard`
 
@@ -269,10 +311,10 @@ Allowed values of Figma Type: basic, grid, label, text, shape, stacked.
 | `className` | `string` | none | none | Position in the layout only |
 
 ## Invalid combinations
-- `colorByItem` with more entries in `series` — MUST NOT be used together: a color would mean two things.
-- `labelsInside` with `orientation="vertical"` — MUST NOT be used together: the names fit only into rows.
-- `centerText` with `variant="pie"` or with `innerData` — MUST NOT be used together: there is no hole for it, so it is not shown.
-- A filled `RadarChart` with more entries in `series` that could cover each other — MUST NOT be used together: the second one is solid. Use `filled={false}`.
+- `colorByItem` with more entries in `series` — MUST NOT be used together: a color would mean two things. Checked by: manual (review by hand).
+- `labelsInside` with `orientation="vertical"` — MUST NOT be used together: the names fit only into rows. Checked by: manual (review by hand).
+- `centerText` with `variant="pie"` or with `innerData` — MUST NOT be used together: there is no hole for it, so it is not shown. Checked by: manual (review by hand).
+- A filled `RadarChart` with more entries in `series` that could cover each other — MUST NOT be used together: the second one is solid. Use `filled={false}`. Checked by: manual (review by hand).
 
 ## Behavior
 - Tapping a bar, line or area chart shows exact values. Charts draw the legend and the tooltip by themselves. `ChartLegend` and `ChartTooltip` alone are for drawings of your own.
@@ -284,9 +326,9 @@ Allowed values of Figma Type: basic, grid, label, text, shape, stacked.
 - A place in a chart can be narrower than 48, so nothing important may depend on tapping it.
 
 ## Accessibility
-- MUST have an `accessibilityLabel` that says what the chart shows. Screen readers read it with all values as one item. Checked by: TypeScript.
-- MUST NOT rely on color alone. Keep the legend or the labels. Checked by: review (by hand).
-- SHOULD say the main finding in words in `footerText`. Checked by: review (by hand).
+- MUST have an `accessibilityLabel` that says what the chart shows. Screen readers read it with all values as one item. Checked by: automated (TypeScript, in `npm run check`).
+- MUST NOT rely on color alone. Keep the legend or the labels. Checked by: manual (review by hand).
+- SHOULD say the main finding in words in `footerText`. Checked by: manual (review by hand).
 
 ## Keyboard and system input
 | Key or input | What it does |
@@ -294,6 +336,36 @@ Allowed values of Figma Type: basic, grid, label, text, shape, stacked.
 | Tap a slice of `PieChart` | Calls `onActiveIndexChange` with its index. Screen readers read every value in the label instead. |
 
 Charts are not focusable: screen readers read every value in the label. Only a `PieChart` with `onActiveIndexChange` takes taps.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.background` | `bg-background` | Canvas of a screen and of the bars, sheets and tables that sit on it. |
+| `color.popover` | `bg-popover` | Surface of small floating layers: toasts and chart tooltips. A Bottom Sheet uses background. |
+| `color.popover-foreground` | `text-popover-foreground` | Text and icons in toasts and chart tooltips. |
+| `color.muted-foreground` | `text-muted-foreground` | Supporting text: descriptions, help text, placeholders, dates, inactive tabs. |
+| `color.border` | `bg-border`, `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `color.chart-1` | `border-chart-1` | First data series in a chart. |
+| `color.chart-2` | `border-chart-2` | Second data series in a chart. |
+| `color.chart-3` | `border-chart-3` | Third data series in a chart. |
+| `color.chart-4` | `border-chart-4` | Fourth data series in a chart. |
+| `color.chart-5` | `border-chart-5` | Fifth data series in a chart. |
+| `color.destructive-foreground` | `text-destructive-foreground` | Text and icons on destructive-fill. |
+| `font.sans-medium` | `font-sans-medium` | Medium weight: labels, buttons, small text. |
+| `font.sans-semibold` | `font-sans-semibold` | SemiBold weight: headings h2 to h4, card titles, badges. |
+| `font.sans-bold` | `font-sans-bold` | Bold weight: h1, the large title of a Top Bar, big numbers in charts. |
+| `text.xs` | `text-xs` | Badges, tab labels under icons, raised field labels, captions in charts. |
+| `text.sm` | `text-sm` | Default interface text: labels, buttons, fields, list rows, help text. |
+| `text.base` | `text-base` | Body text for reading, card titles, large buttons. |
+| `text.2xl` | `text-2xl` | Heading of a section (h3). |
+| `text.3xl` | `text-3xl` | Heading of a screen (h2) and numbers in charts. |
+| `text.4xl` | `text-4xl` | The largest heading (h1) and the main number in a chart. |
+| `radius.xs` | `rounded-xs` | Color squares in a chart legend. |
+| `radius.md` | `rounded-md` | Default controls: buttons, fields, toggles, toasts, images, Skeleton. |
+| `radius.lg` | `rounded-lg` | Boxes: Tabs, boxed Radio and Switch rows, Calendar, Chart Card, Code block. |
+| `shadow.lg` | `shadow-lg` | Things that float: Floating Button, chart tooltip, Switch thumb. |
 
 ## Content
 - Title: what is measured. `footerText`: what follows from it, "Up by 5.2 % this month".
@@ -318,9 +390,9 @@ Charts are not focusable: screen readers read every value in the label. Only a `
 ```
 
 ## Agent rules
-- MUST pick the chart by the question it answers, as in "When to use". Checked by: review (by hand).
-- MUST put every chart in a `ChartCard` or under its own heading. Checked by: review (by hand).
-- SHOULD have at most three series, and at most five slices with the rest as "Other". Checked by: review (by hand).
+- MUST pick the chart by the question it answers, as in "When to use". Checked by: manual (review by hand).
+- MUST put every chart in a `ChartCard` or under its own heading. Checked by: manual (review by hand).
+- SHOULD have at most three series, and at most five slices with the rest as "Other". Checked by: manual (review by hand).
 
 ## Related
 Use instead:

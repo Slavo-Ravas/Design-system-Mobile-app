@@ -4,7 +4,7 @@ import: "import { Icon } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: none
 aliases: lucide, symbol, glyph, pictogram
-spec-version: 2
+spec-version: 3
 ---
 
 # Icon
@@ -38,7 +38,7 @@ It also takes the props of a Lucide icon, such as `strokeWidth`. Not `size` and 
 Do NOT use: `name`, `source`, `library` — they don't exist.
 
 ## Invalid combinations
-- `Icon` with a margin in `className` — MUST NOT be used together: it does nothing. Put the icon in a `View`.
+- `Icon` with a margin in `className` — MUST NOT be used together: it does nothing. Put the icon in a `View`. Checked by: manual (review by hand).
 
 ## Behavior
 - Names in Figma match Lucide: `Icon / Send` is `Send`.
@@ -48,11 +48,19 @@ Do NOT use: `name`, `source`, `library` — they don't exist.
 - It is not pressed.
 
 ## Accessibility
-- MUST NOT be the only place of an information, because screen readers skip it. Checked by: review (by hand).
-- MUST stay hidden from screen readers. Checked by: test `icon.test.tsx`.
+- MUST NOT be the only place of an information, because screen readers skip it. Checked by: manual (review by hand).
+- MUST stay hidden from screen readers. Checked by: automated (test `icon.test.tsx`, in `npm run check`).
 
 ## Keyboard and system input
 Takes no keyboard input: it is not focusable and has no action.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.foreground` | `text-foreground` | Default color of text and icons. |
+| `color.primary` | `text-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
 
 ## Content
 - One meaning for each icon in the whole app.
@@ -70,9 +78,9 @@ Takes no keyboard input: it is not focusable and has no action.
 ```
 
 ## Agent rules
-- MUST import the icon from `lucide-react-native`. Checked by: review (by hand).
-- MUST check that the icon exists in Lucide before using it. Checked by: TypeScript.
-- SHOULD use `size-4` next to small text, `size-5` in rows and `size-6` alone. Checked by: review (by hand).
+- MUST import the icon from `lucide-react-native`. Checked by: manual (review by hand).
+- MUST check that the icon exists in Lucide before using it. Checked by: automated (TypeScript, in `npm run check`).
+- SHOULD use `size-4` next to small text, `size-5` in rows and `size-6` alone. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

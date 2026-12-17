@@ -4,7 +4,7 @@ import: "import { Progress } from '@vacuumlabs/mobile-ui'"
 group: Feedback
 figma-node: "296:4740"
 aliases: progress bar, upload, percentage, steps
-spec-version: 2
+spec-version: 3
 ---
 
 # Progress
@@ -35,16 +35,19 @@ Variants: none.
 | `className` | `string` | none | none | Position in the layout only |
 
 Allowed values of Figma Percent: 100%, 75%, 50%, 25%, 0%.
-- `100%` — `percent={100}`.
-- `75%` — `percent={75}`.
-- `50%` — `percent={50}`.
-- `25%` — `percent={25}`.
-- `0%` — `percent={0}`.
+
+| Figma value | In code |
+|---|---|
+| `100%` | `percent={100}`. |
+| `75%` | `percent={75}`. |
+| `50%` | `percent={50}`. |
+| `25%` | `percent={25}`. |
+| `0%` | `percent={0}`. |
 
 Do NOT use: `value`, `max`, `indeterminate`, `label`, `color` — they don't exist.
 
 ## Invalid combinations
-- `Progress` with a `Spinner` for the same thing — MUST NOT be used together: one of them is enough.
+- `Progress` with a `Spinner` for the same thing — MUST NOT be used together: one of them is enough. Checked by: manual (review by hand).
 
 ## Behavior
 - `percent` can be any number. It is kept between 0 and 100.
@@ -54,11 +57,18 @@ Do NOT use: `value`, `max`, `indeterminate`, `label`, `color` — they don't exi
 - It is not pressed.
 
 ## Accessibility
-- MUST have an `accessibilityLabel` that says what is being done. Checked by: TypeScript.
-- MUST be read with its percentage. Checked by: test `progress.test.tsx`.
+- MUST have an `accessibilityLabel` that says what is being done. Checked by: automated (TypeScript, in `npm run check`).
+- MUST be read with its percentage. Checked by: automated (test `progress.test.tsx`, in `npm run check`).
 
 ## Keyboard and system input
 Takes no keyboard input: it is not focusable and has no action. Screen readers read its value.
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.primary` | `bg-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
 
 ## Content
 - Write the number or the step next to it when it matters: "3 of 5 photos".
@@ -75,8 +85,8 @@ Takes no keyboard input: it is not focusable and has no action. Screen readers r
 ```
 
 ## Agent rules
-- MUST show real progress only. Checked by: review (by hand).
-- SHOULD offer Cancel for work longer than about 10 seconds. Checked by: review (by hand).
+- MUST show real progress only. Checked by: manual (review by hand).
+- SHOULD offer Cancel for work longer than about 10 seconds. Checked by: manual (review by hand).
 
 ## Related
 Use instead:

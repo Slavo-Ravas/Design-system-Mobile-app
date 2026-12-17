@@ -4,7 +4,7 @@ import: "import { RadioButton, RadioGroup } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "65:326"
 aliases: radio, single choice, option
-spec-version: 2
+spec-version: 3
 ---
 
 # RadioButton
@@ -43,20 +43,32 @@ Variants: none.
 It also takes `testID`, `onFocus`, `onBlur` and `accessibilityHint`.
 
 Allowed values of controlPosition: left, right.
-- `left` — before the label. The usual place.
-- `right` — after the label, when the texts should line up.
+
+| Value | Meaning | Figma value |
+|---|---|---|
+| `left` | Before the label. The usual place. | `left` |
+| `right` | After the label, when the texts should line up. | `right` |
 
 Allowed values of Figma Active: false, true.
-- `false` — its `value` is not the `value` of the group.
-- `true` — its `value` is the `value` of the group.
+
+| Figma value | In code |
+|---|---|
+| `false` | Its `value` is not the `value` of the group. |
+| `true` | Its `value` is the `value` of the group. |
 
 Allowed values of Figma Box: false, true.
-- `false` — no prop.
-- `true` — the `box` prop.
+
+| Figma value | In code |
+|---|---|
+| `false` | No prop. |
+| `true` | The `box` prop. |
 
 Allowed values of Figma Control: left, right.
-- `left` — `controlPosition="left"`.
-- `right` — `controlPosition="right"`.
+
+| Figma value | In code |
+|---|---|
+| `left` | `controlPosition="left"`. |
+| `right` | `controlPosition="right"`. |
 
 Do NOT use: `checked`, `onPress`, `name`, `selected` — they don't exist.
 
@@ -72,8 +84,8 @@ Do NOT use: `checked`, `onPress`, `name`, `selected` — they don't exist.
 | `className` | `string` | none | none | Position in the layout only |
 
 ## Invalid combinations
-- `RadioButton` without a `RadioGroup` around it — MUST NOT be used together: it throws an error.
-- `description` without `label` — MUST NOT be used together: the description would not be shown.
+- `RadioButton` without a `RadioGroup` around it — MUST NOT be used together: it throws an error. Checked by: manual (review by hand).
+- `description` without `label` — MUST NOT be used together: the description would not be shown. Checked by: manual (review by hand).
 
 ## Behavior
 - The group knows which option is chosen. A single option has no state of its own.
@@ -83,8 +95,8 @@ Do NOT use: `checked`, `onPress`, `name`, `selected` — they don't exist.
 - The whole row can be pressed, not only the circle. `RadioGroup` sets the space between rows.
 
 ## Accessibility
-- MUST name the group with `accessibilityLabel`. Checked by: TypeScript.
-- MUST have a `label` or an `accessibilityLabel` on every option. Checked by: TypeScript.
+- MUST name the group with `accessibilityLabel`. Checked by: automated (TypeScript, in `npm run check`).
+- MUST have a `label` or an `accessibilityLabel` on every option. Checked by: automated (TypeScript, in `npm run check`).
 - Screen readers read the label, "radio button" and whether it is chosen.
 
 ## Keyboard and system input
@@ -92,6 +104,17 @@ Do NOT use: `checked`, `onPress`, `name`, `selected` — they don't exist.
 |---|---|
 | Double tap (VoiceOver, TalkBack) | Chooses that option (`onValueChange`). |
 | Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and chooses that option. The component adds no keys of its own. |
+
+## Tokens used
+Made from the code by `npm run build:docs`. Names are paths in [tokens.json](../../../tokens/tokens.json) (W3C DTCG); every token with its values is in [tokens.md](../../../docs/tokens.md).
+
+| Token | Class in code | Purpose |
+|---|---|---|
+| `color.primary` | `bg-primary` | The one main action and the chosen state: default Button, Floating Button, checked Checkbox, Radio and Switch, active tab, border of a focused field. |
+| `color.border` | `border-border` | Dividing lines and outlines of things that are not form controls: Divider, Card, Table, Accordion, bars. |
+| `color.field` | `bg-field` | Background inside form controls and the outline Button. |
+| `radius.lg` | `rounded-lg` | Boxes: Tabs, boxed Radio and Switch rows, Calendar, Chart Card, Code block. |
+| `shadow.xs` | `shadow-xs` | Form controls and outline buttons that sit on the screen. |
 
 ## Content
 - Options of the same kind and about the same length. Put the explanation in `description`.
@@ -111,8 +134,8 @@ Do NOT use: `checked`, `onPress`, `name`, `selected` — they don't exist.
 ```
 
 ## Agent rules
-- MUST be inside a `RadioGroup`. Checked by: review (by hand).
-- SHOULD have the most common option chosen in advance, unless the choice costs money or gives consent. Checked by: review (by hand).
+- MUST be inside a `RadioGroup`. Checked by: manual (review by hand).
+- SHOULD have the most common option chosen in advance, unless the choice costs money or gives consent. Checked by: manual (review by hand).
 
 ## Related
 Use instead:
