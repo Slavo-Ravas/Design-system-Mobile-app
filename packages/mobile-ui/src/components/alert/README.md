@@ -1,16 +1,91 @@
+---
+name: Alert
+import: "import { Alert } from '@vacuumlabs/mobile-ui'"
+group: Feedback
+figma-node: "26:160"
+aliases: banner, warning, error message, notice, inline message, callout
+spec-version: 1
+---
+
 # Alert
 
-A message that stays in the page.
+## Purpose
+A message that stays on the screen until its reason is gone.
 
-**Use it for** results, warnings and errors that concern the whole screen or a section.
-**Do not use it for** an error of one field (`errorText` of Field) or a decision (Bottom Sheet).
+## When to use
+- A failed request, a warning or a result that concerns the whole screen or a section.
 
+## When NOT to use
+- An error of one field → `errorText` of `Field`.
+- Confirming what just happened → `toast()`.
+- A decision people must make → `BottomSheet`.
+- Nothing to show → `Empty`.
+
+## Anatomy
+`icon, title and description, [button]`.
+
+## Variants & props
+Variants: default, success, warning, error, info.
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `variant` | `'default' \| 'success' \| 'warning' \| 'error' \| 'info'` | `'default'` | Variant | |
+| `title` | `string` | none | Title | |
+| `description` | `string` | none | Description | |
+| `icon` | `LucideIcon \| false` | none | Icon + Icon Name | Each variant has its own icon. Pass another one, or `false` for none. |
+| `buttonText` | `string` | none | Button | One action, such as "Try again" |
+| `onButtonPress` | `() => void` | none | none | |
+| `className` | `string` | none | none | Position in the layout only |
+
+Allowed values of variant: default, success, warning, error, info.
+- `default` — neutral information.
+- `success` — something worked and the result stays important.
+- `warning` — something may go wrong.
+- `error` — something failed.
+- `info` — a tip or a change people should know about.
+
+Do NOT use: `children`, `onClose`, `message`, `"destructive"`, `"danger"` — they don't exist.
+
+## Invalid combinations
+- Two alerts of different variants above each other — MUST NOT be used together: show the more serious one.
+
+## Behavior
+- It has no cross. The screen removes it when the reason is gone.
+- Each variant has its own icon.
+- It is not the system dialog. `Alert.alert()` is imported from `react-native`, under another name.
+
+## Touch
+- Its button is a small `Button` with a touch area of 48.
+
+## Accessibility
+- MUST say the kind of message in words too, because the color alone is not read. Checked by: review (by hand).
+- TalkBack reads a new alert by itself. On iOS call `AccessibilityInfo.announceForAccessibility` when it appears after an action.
+- Text on `success`, `warning` and `info` is below the contrast minimum, as in Figma. Keep it short and repeat what is essential elsewhere.
+
+## Content
+- Title: what happened. Description: what to do next. No "Oops" and no error codes.
+
+## Examples
+### Correct
 ```tsx
 <Alert variant="error" title="Payment failed" description="Check the card and try again." />
-<Alert title="Email archived" buttonText="Undo" onButtonPress={undo} />
+<Alert variant="error" title="Expenses did not load" buttonText="Try again" onButtonPress={refetch} />
+```
+### Incorrect
+```tsx
+<Alert variant="success" title="Saved" />                 // WHY: a short confirmation is a toast()
+<Alert variant="error" title="Enter your email" />        // WHY: an error of one field is errorText of Field
 ```
 
-## Good to know
-- Each variant has an icon. Pass another one in `icon`, or `icon={false}`.
-- TalkBack reads a new Alert by itself. On iOS call `AccessibilityInfo.announceForAccessibility` if it appears after an action.
-- Text on `success`, `warning` and `info` has low contrast, as in Figma.
+## Agent rules
+- MUST offer a way out when a request failed, usually `buttonText="Try again"`. Checked by: review (by hand).
+- MUST be placed above the content it concerns. Checked by: review (by hand).
+- SHOULD have at most one on a screen.
+
+## Related
+Use instead:
+- Use Field instead when the problem is in one field.
+- Use Empty instead when nothing failed, there is only nothing to show.
+- Use BottomSheet instead when people must decide before they continue.
+
+Not in this system: `Banner`, `AlertTitle`, `AlertDescription`, `InlineMessage`, `Callout` — use `Alert` with `title` and `description`.

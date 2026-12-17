@@ -1,12 +1,15 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 import expo from 'eslint-config-expo/flat.js';
 
+import mobileUi from './packages/mobile-ui/eslint/index.js';
+
 export default defineConfig([
-  globalIgnores(['**/node_modules', '**/.expo', '**/dist', 'apps/mobile/ios', 'apps/mobile/android', '**/storybook.requires.ts', '**/uniwind-types.d.ts', '**/*.figma.ts']),
+  globalIgnores(['**/node_modules', '**/.expo', '**/dist', 'apps/mobile/ios', 'apps/mobile/android', '**/storybook.requires.ts', '**/uniwind-types.d.ts', '**/*.figma.ts', '**/*.template.js']),
   expo,
   {
     // The library holds tokens and UI only, and takes every value from the tokens.
     files: ['packages/mobile-ui/src/**/*.{ts,tsx}'],
+    ignores: ['packages/mobile-ui/src/eslint-plugin.test.ts'],
     rules: {
       'no-restricted-imports': ['error', {
         patterns: [
@@ -24,4 +27,6 @@ export default defineConfig([
       ],
     },
   },
+  // Rules for apps. An app in another repository imports them from '@vacuumlabs/mobile-ui/eslint'.
+  ...mobileUi.configs.recommended.map((config) => ({ ...config, files: ['apps/**/src/**/*.{ts,tsx}'] })),
 ]);

@@ -1,22 +1,108 @@
+---
+name: Carousel
+import: "import { Carousel, CarouselItem } from '@vacuumlabs/mobile-ui'"
+group: Content
+figma-node: "241:1368"
+aliases: gallery, slider, swipe, photos, slideshow
+spec-version: 1
+---
+
 # Carousel
 
+## Purpose
 Pictures or cards people swipe through.
 
-**Use it for** photos of one thing, a few equal suggestions.
-**Do not use it for** important content: many people never swipe. Use a list.
+## When to use
+- Photos of one thing, a few equal suggestions.
 
+## When NOT to use
+- Important content, because many people never swipe → `Item` rows or `Card`.
+- Dozens of pictures → FlashList in the app.
+
+## Anatomy
+The slides, under them the arrows and the position between them.
+
+## Variants & props
+Variants: none.
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `children` | `ReactNode` | required | none | CarouselItems. |
+| `itemsPerView` | `1 \| 2 \| 3` | `1` | Breakpoint | How many slides are visible at once. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Orientation | |
+| `height` | `number` | `320` | none | Height of the window. Needed only for a vertical carousel. |
+| `showButtons` | `boolean` | `true` | none | Arrows under the slides. Swiping works with or without them. |
+| `formatPosition` | `(current: number, total: number) => string` | "Slide 1 of 3" | none | Text under the slides. Return an empty text to hide it. Translate it |
+| `previousLabel` | `string` | `'Previous slide'` | none | Read by screen readers. Translate it |
+| `nextLabel` | `string` | `'Next slide'` | none | Read by screen readers. Translate it |
+| `className` | `string` | none | none | Position in the layout only |
+
+Allowed values of itemsPerView: 1, 2, 3.
+- `1` — one slide. The usual choice.
+- `2` — two slides.
+- `3` — three small slides.
+
+Allowed values of orientation: horizontal, vertical.
+- `horizontal` — swiped to the sides.
+- `vertical` — swiped up and down, needs `height`.
+
+Allowed values of Figma Breakpoint: lg, md, sm.
+- `lg` — `itemsPerView={3}`.
+- `md` — `itemsPerView={2}`.
+- `sm` — `itemsPerView={1}`.
+
+Do NOT use: `autoPlay`, `loop`, `data`, `renderItem`, `interval` — they don't exist.
+
+`CarouselItem`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `children` | `ReactNode` | required | none | One slide |
+| `className` | `string` | none | none | Position in the layout only |
+
+## Invalid combinations
+- `orientation="vertical"` on a screen that scrolls — MUST NOT be used together: the finger would not know what to move.
+- `showButtons={false}` with an empty position — MUST NOT be used together: nothing would say there is more.
+
+## Behavior
+- A swipe moves by one slide and stops on it.
+- It does not move by itself.
+- The arrows are under the slides, not beside them, so the pictures use the full width.
+- It draws all slides at once.
+
+## Touch
+- The arrows have a touch area of 48.
+
+## Accessibility
+- MUST keep the arrows, or offer another way to move, because swiping does not work with a screen reader on. Checked by: review (by hand).
+- MUST translate `formatPosition`, `previousLabel` and `nextLabel`. Checked by: review (by hand).
+- The new position is announced.
+
+## Content
+- Every slide makes sense alone.
+
+## Examples
+### Correct
 ```tsx
 <Carousel itemsPerView={2}>
   {photos.map((photo) => (
     <CarouselItem key={photo.id}>
-      <Image source={photo.source} className="aspect-square" />
+      <Image source={photo.source} accessibilityLabel={photo.description} className="aspect-square" />
     </CarouselItem>
   ))}
 </Carousel>
 ```
+### Incorrect
+```tsx
+<Carousel autoPlay>{offers}</Carousel>     // WHY: there is no autoPlay, people would not finish reading
+```
 
-The Breakpoint property in Figma is for browsers. Here it is `itemsPerView`.
+## Agent rules
+- MUST NOT hide anything people need in a later slide. Checked by: review (by hand).
+- SHOULD have at most about ten slides.
 
-The arrows are under the pictures, not beside them, so the pictures can use the full width. Screen reader users need the arrows or another way to move, so do not hide them without a reason.
+## Related
+Use instead:
+- Use ScrollArea instead when it is a row of small things such as chips.
 
-It renders all items at once. For dozens of photos use FlashList in the app.
+Not in this system: `Slideshow`, `Swiper`, `CarouselContent`, `CarouselNext` — use `Carousel` with `CarouselItem`.

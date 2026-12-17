@@ -1,22 +1,112 @@
+---
+name: Switch
+import: "import { Switch, SwitchGroup } from '@vacuumlabs/mobile-ui'"
+group: Forms
+figma-node: "60:450"
+aliases: toggle, on off, setting, preference
+spec-version: 1
+---
+
 # Switch
 
-Turns a setting on or off. It takes effect immediately.
+## Purpose
+Turns a setting on or off at once. `SwitchGroup` names several that belong together.
 
-**Use it for** settings such as notifications or dark mode.
-**Do not use it for** a choice that is confirmed later with a button (Checkbox).
+## When to use
+- Settings, such as notifications or dark mode.
 
-```tsx
-<Switch label="Dark mode" checked={dark} onCheckedChange={setDark} controlPosition="right" />
-```
+## When NOT to use
+- An answer that is sent with a form → `Checkbox`.
+- One of several options → `RadioButton`.
+- A filter above a list → `Chip`.
 
-It looks the same on iOS and Android. With reduced motion the thumb jumps instead of sliding.
+## Anatomy
+A track with a thumb, a label and a description, all one touch target. `box` puts them in a frame.
 
-## SwitchGroup
+## Variants & props
+Variants: none.
 
-Switches that belong together, with a name for screen readers.
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `checked` | `boolean` | required | Active | |
+| `onCheckedChange` | `(checked: boolean) => void` | required | none | Gets the new state |
+| `label` | `string` | none | Show Label + Label | Leave out only when the text is elsewhere |
+| `description` | `string` | none | Show Description + Description | |
+| `box` | `boolean` | none | Type=Box | Puts the whole row in a bordered box that is highlighted when on. |
+| `controlPosition` | `'left' \| 'right'` | none | Toggle | Side of the control. |
+| `disabled` | `boolean` | none | none | |
+| `accessibilityLabel` | `string` | none | none | Required without `label` |
+| `className` | `string` | none | none | Position in the layout only |
 
+It also takes `testID`, `onFocus`, `onBlur` and `accessibilityHint`.
+
+Allowed values of controlPosition: left, right.
+- `left` — before the label.
+- `right` — after the label, as in the settings of the phone.
+
+Allowed values of Figma Active: Off, On.
+- `Off` — no prop.
+- `On` — the `checked` prop.
+
+Allowed values of Figma Type: Default, Box.
+- `Default` — no prop.
+- `Box` — the `box` prop.
+
+Allowed values of Figma Toggle: Left, Right.
+- `Left` — `controlPosition="left"`.
+- `Right` — `controlPosition="right"`.
+
+Do NOT use: `value`, `onValueChange`, `size`, `loading` — they don't exist.
+
+`SwitchGroup`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `accessibilityLabel` | `string` | required | none | What the settings have in common |
+| `children` | `ReactNode` | required | Switch 1 to Switch 6 | Switches |
+| `className` | `string` | none | none | Position in the layout only |
+
+## Invalid combinations
+- A switch with a Save button — MUST NOT be used together: a switch applies at once. Use `Checkbox`.
+- `description` without `label` — MUST NOT be used together: the description would not be shown.
+
+## Behavior
+- It does not keep its state. The screen passes `checked` and changes it in `onCheckedChange`.
+- Change it at once, and return it back with a `toast()` when saving fails.
+- With reduced motion the thumb moves without animation.
+
+## Touch
+- The whole row can be pressed, not only the track. `SwitchGroup` sets the space between rows.
+
+## Accessibility
+- MUST have a `label` or an `accessibilityLabel`. Checked by: TypeScript.
+- MUST name a group with `accessibilityLabel`. Checked by: TypeScript.
+- Screen readers read the label, "switch" and whether it is on. The description is read as a hint.
+
+## Content
+- Name the thing, not the action: "Notifications", not "Turn on notifications".
+
+## Examples
+### Correct
 ```tsx
 <SwitchGroup accessibilityLabel="Notifications">
-  <Switch label="E-mail" checked={email} onCheckedChange={setEmail} />
+  <Switch label="Payments" description="When money arrives" controlPosition="right" checked={payments} onCheckedChange={setPayments} />
+  <Switch label="News" controlPosition="right" checked={news} onCheckedChange={setNews} />
 </SwitchGroup>
 ```
+### Incorrect
+```tsx
+<Switch value={dark} onValueChange={setDark} />             // WHY: that is React Native; here it is checked and onCheckedChange, with a label
+<Switch label="I agree with the terms" />                   // WHY: consent is sent with the form, use Checkbox
+```
+
+## Agent rules
+- MUST apply the change at once, without a Save button. Checked by: review (by hand).
+- SHOULD use `controlPosition="right"` in a list of settings.
+
+## Related
+Use instead:
+- Use Checkbox instead when the answer is sent with a form.
+- Use Toggle instead when it is a button in a toolbar.
+
+Not in this system: `SwitchItem`, `SettingsRow` — use `Switch` with `label` and `description`.

@@ -1,19 +1,118 @@
+---
+name: ButtonGroup
+import: "import { ButtonGroup, InputButtonGroup } from '@vacuumlabs/mobile-ui'"
+group: Actions
+figma-node: "18672:224279"
+aliases: joined buttons, split button, stepper, input with a button
+spec-version: 1
+---
+
 # ButtonGroup
 
-Short related actions joined together. `InputButtonGroup` joins a button with an input.
+## Purpose
+Joins two to four short, related actions into one strip. `InputButtonGroup` joins an input with a button.
 
-**Use it for** two to four actions of the same importance.
-**Do not use it for** choosing a value (ToggleGroup), switching content (Tabs) or the main action of a screen (Button).
+## When to use
+- A pair of opposite steps, such as minus and plus.
+- An input with one action that uses its text, such as a discount code with "Apply" (`InputButtonGroup`).
 
+## When NOT to use
+- The main action of a screen → `Button`.
+- Choosing one of a few values → `ToggleGroup`.
+- Switching parts of a screen → `Tabs`.
+- Unit or symbol next to an input → `Input` with an addon.
+
+## Anatomy
+`ButtonGroup`: two or more segments with text, an icon or both. `InputButtonGroup`: `[startButton] input [endButton]`.
+
+## Variants & props
+Variants: outline, default, secondary.
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `buttons` | `GroupButton[]` | required | Button 1 to Button 6 | From left to right, or from top to bottom |
+| `variant` | `'outline' \| 'default' \| 'secondary'` | `'outline'` | Variant | |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Orientation | |
+| `className` | `string` | none | none | Position in the layout only |
+
+One button: `{ onPress, buttonText?, icon?, disabled?, accessibilityLabel? }`. With only an `icon` the `accessibilityLabel` is required.
+
+Allowed values of variant: outline, default, secondary.
+- `outline` — segments with a border. The usual choice.
+- `default` — filled with the primary color.
+- `secondary` — filled with the quiet color.
+
+Allowed values of orientation: horizontal, vertical.
+- `horizontal` — next to each other.
+- `vertical` — under each other.
+
+Do NOT use: `children`, `size`, `"ghost"`, `"destructive"` — they don't exist.
+
+`InputButtonGroup`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `disabled` | `boolean` | none | none | |
+| `error` | `boolean` | none | none | Red border. Inside a Field use its `errorText` instead. |
+| `ref` | `Ref<InputRef>` | none | none | |
+| `leftAddon` | `ReactNode` | none | none | An Icon or a short Text before the value, such as a search icon or "€". |
+| `rightAddon` | `ReactNode` | none | none | An Icon, a short Text or a small icon Button after the value. |
+| `startButton` | `GroupButton` | none | ButtonGroup Placement=Start | |
+| `endButton` | `GroupButton` | none | ButtonGroup Placement=End | |
+| `className` | `string` | none | none | Position in the layout only |
+
+It also takes the props of `TextInput`, such as `value` and `onChangeText`. `startButton` and `endButton` have the same shape as one button of `ButtonGroup`.
+
+Allowed values of Figma ButtonGroup Placement: Both, Start, End.
+- `Both` — `startButton` and `endButton`.
+- `Start` — only `startButton`.
+- `End` — only `endButton`.
+
+## Invalid combinations
+- More than four segments — MUST NOT be used together: they do not fit the width of a phone.
+
+## Behavior
+- Every segment is at least 48 high and grows with large system text.
+- `disabled` belongs to one segment, not to the whole group.
+- This is a web pattern, kept because it is in Figma. On a phone one `Button` is usually clearer.
+
+## Touch
+- Segments are 48 high and touch each other, so there is no larger touch area around them.
+
+## Accessibility
+- MUST give a segment with only an icon an `accessibilityLabel`, such as "Add one". Checked by: TypeScript.
+- VoiceOver and TalkBack read every segment as its own button.
+
+## Content
+- One word for each segment, all of the same kind: verbs with verbs.
+
+## Examples
+### Correct
 ```tsx
 <ButtonGroup
   buttons={[
-    { buttonText: 'Reply', onPress: reply },
-    { icon: Plus, accessibilityLabel: 'More', onPress: more },
+    { icon: Minus, accessibilityLabel: 'Remove one', onPress: remove, disabled: count === 0 },
+    { icon: Plus, accessibilityLabel: 'Add one', onPress: add },
   ]}
 />
+<InputButtonGroup placeholder="Discount code" value={code} onChangeText={setCode} endButton={{ buttonText: 'Apply', onPress: apply }} />
+```
+### Incorrect
+```tsx
+<ButtonGroup><Button buttonText="Yes" /></ButtonGroup>       // WHY: there are no children; pass `buttons`
+<ButtonGroup buttons={[{ buttonText: 'Day' }, { buttonText: 'Week' }]} />  // WHY: choosing a value is ToggleGroup, which says what is chosen
 ```
 
-**This is rather a web pattern.** On a phone it takes a whole row fast. Think first about one Button and the rest in a BottomSheet.
+## Agent rules
+- MUST NOT use it for choosing a value, because it does not say which one is chosen. Checked by: review (by hand).
+- SHOULD prefer one `Button`, and propose the group only when the actions are a pair.
 
-Every button is 48 high. With long texts use `orientation="vertical"`.
+## Related
+Use instead:
+- Use Button instead when there is one action or one is more important than the others.
+- Use ToggleGroup instead when one of the options stays chosen.
+- Use Tabs instead when the options switch what is under them.
+
+Not in this system: `SplitButton`, `ButtonBar` — use `Button`, with more choices in a `BottomSheet`.
+
+Works with: `Field`, which gives `InputButtonGroup` its label and error.

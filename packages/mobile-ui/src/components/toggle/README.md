@@ -1,18 +1,124 @@
+---
+name: Toggle
+import: "import { Toggle, ToggleGroup } from '@vacuumlabs/mobile-ui'"
+group: Actions
+figma-node: "124:27"
+aliases: toggle button, formatting button, on off button, option buttons
+spec-version: 1
+---
+
 # Toggle
 
-A button that stays pressed. `ToggleGroup` joins several.
+## Purpose
+A button that stays pressed. `ToggleGroup` joins several and keeps one or more of them on.
 
-**Use it for** Bold in an editor, a view of a map, day or week.
-**Do not use it for** settings (Switch), forms (Checkbox) or filters (Chip).
+## When to use
+- Turning on a way of showing things, such as bold text or a grid.
+- `ToggleGroup`: one of two to four short values that change the view at once, such as Day, Week, Month.
 
+## When NOT to use
+- A setting of the app → `Switch`.
+- An answer in a form → `RadioButton` or `Checkbox`.
+- Filters above a list → `Chip`.
+- Parts of one screen → `Tabs`.
+
+## Anatomy
+`[icon] toggleText`. `ToggleGroup` is a row of them without gaps.
+
+## Variants & props
+Variants: default, outline.
+Sizes: sm, default, lg.
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `pressed` | `boolean` | required | none | Whether it is on. Figma calls this State=Pressed. |
+| `onPressedChange` | `(pressed: boolean) => void` | required | none | Gets the new state |
+| `toggleText` | `string` | none | Show Text + Toggle Text | Leave out for an icon alone |
+| `icon` | `LucideIcon` | none | Show Icon + Icon | |
+| `variant` | `'default' \| 'outline'` | `'default'` | Variant | |
+| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Size | |
+| `disabled` | `boolean` | `false` | State=Disabled | |
+| `accessibilityLabel` | `string` | none | none | Required without `toggleText` |
+| `className` | `string` | none | none | Position in the layout only |
+
+Allowed values of variant: default, outline.
+- `default` — no border until it is on.
+- `outline` — always with a border.
+
+Allowed values of size: sm, default, lg.
+- `sm` — 32 high, for toolbars.
+- `default` — 36 high, the usual size.
+- `lg` — 40 high, for a toggle that stands alone.
+
+Allowed values of Figma State: Default, Pressed, Disabled.
+- `Default` — no prop.
+- `Pressed` — the `pressed` prop.
+- `Disabled` — the `disabled` prop.
+
+Do NOT use: `value`, `checked`, `selected`, `children`, `"medium"` — they don't exist.
+
+`ToggleGroup`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `onValueChange` | `(value: string) => void \| (value: string[]) => void` | required | none | Gets the new value, or the new list with `multiple` |
+| `options` | `Option[]` | required | Toggle 1 to Toggle Last | Two to four |
+| `accessibilityLabel` | `string` | required | none | Says what is being chosen, such as "Period" |
+| `multiple` | `boolean` | `false` | none | Any number of options can be on |
+| `value` | `string \| string[]` | none | none | One value, or a list of values with `multiple` |
+| `width` | `'hug' \| 'fill'` | `'hug'` | Width | `fill` shares the whole width, `hug` is as wide as its content. |
+| `className` | `string` | none | none | Position in the layout only |
+
+One option: `{ value, toggleText?, icon?, disabled?, accessibilityLabel? }`. Without `toggleText` the `accessibilityLabel` is required.
+
+Allowed values of width: hug, fill.
+- `hug` — as wide as its options.
+- `fill` — the full width, shared equally.
+
+## Invalid combinations
+- `value` as a text with `multiple` — MUST NOT be used together: with `multiple` it is a list.
+
+## Behavior
+- It does not keep its state. The screen passes `pressed` or `value`.
+- A group without `multiple` always keeps exactly one option on. Pressing the one that is on changes nothing.
+
+## Touch
+- Every size gets a touch area of 48. Leave space around a toggle that stands alone.
+
+## Accessibility
+- MUST give an icon alone an `accessibilityLabel`. Checked by: TypeScript.
+- MUST name the group with `accessibilityLabel`. Checked by: TypeScript.
+- MUST NOT change the label with the state, such as "Bold on". The state is read by itself. Checked by: review (by hand).
+
+## Content
+- One short word, or an icon everybody knows.
+
+## Examples
+### Correct
 ```tsx
 <Toggle icon={Bold} accessibilityLabel="Bold" pressed={bold} onPressedChange={setBold} />
 <ToggleGroup
-  accessibilityLabel="View"
-  options={[{ value: 'day', toggleText: 'Day' }, { value: 'week', toggleText: 'Week' }]}
-  value={view}
-  onValueChange={setView}
+  accessibilityLabel="Period"
+  width="fill"
+  options={[{ value: 'week', toggleText: 'Week' }, { value: 'month', toggleText: 'Month' }]}
+  value={period}
+  onValueChange={setPeriod}
 />
 ```
+### Incorrect
+```tsx
+<Toggle toggleText="Notifications" pressed={on} onPressedChange={setOn} />  // WHY: a setting is a Switch
+<ToggleGroup options={months} value={month} onValueChange={setMonth} />     // WHY: twelve options do not fit, use Select
+```
 
-With `multiple` any number can be on, otherwise exactly one. `width="fill"` shares the whole row. State Pressed in Figma is the prop `pressed`.
+## Agent rules
+- MUST NOT use it for settings or answers in a form. Checked by: review (by hand).
+- SHOULD have at most four options in a group.
+
+## Related
+Use instead:
+- Use Switch instead when it is a setting that applies at once.
+- Use Tabs instead when each option has its own content.
+- Use Select instead when there are five options or more.
+
+Not in this system: `ToggleButton`, `ToggleGroupItem` — use `Toggle`, or `options` of `ToggleGroup`.

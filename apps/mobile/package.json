@@ -8,6 +8,7 @@
     "ios": "sh ../../scripts/with-mobile-tools.sh expo run:ios",
     "android": "sh ../../scripts/with-mobile-tools.sh expo run:android",
     "storybook": "STORYBOOK_ENABLED=true expo start --dev-client",
+    "storybook:list": "sb-rn-get-stories --config-path .rnstorybook",
     "typecheck": "tsc --noEmit",
     "test": "jest"
   },

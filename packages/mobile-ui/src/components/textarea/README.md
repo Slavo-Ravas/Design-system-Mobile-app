@@ -1,25 +1,89 @@
+---
+name: Textarea
+import: "import { Textarea } from '@vacuumlabs/mobile-ui'"
+group: Forms
+figma-node: "183:74"
+aliases: multiline input, message, note, comment
+spec-version: 1
+---
+
 # Textarea
 
-Text with more than one line.
+## Purpose
+Text of more than one line, such as a note or a message.
 
-**Use it for** messages, notes and descriptions.
-**Do not use it for** short values such as a name (Input).
+## When to use
+- Notes, comments, messages, reasons.
 
+## When NOT to use
+- One line → `Input`.
+
+## Anatomy
+`[topAddon]`, the text, `[bottomAddon]`. Addons are rows with an icon, a text or small buttons.
+
+## Variants & props
+Variants: none.
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `disabled` | `boolean` | none | State=Disabled | |
+| `error` | `boolean` | none | State=Error | Only the look. Inside a `Field` it is set by `errorText` |
+| `ref` | `Ref<InputRef>` | none | none | |
+| `topAddon` | `ReactNode` | none | Addon (block-start) | A row above the text |
+| `bottomAddon` | `ReactNode` | none | Addon (block-end) | A row under the text, for example a counter or Send |
+| `className` | `string` | none | none | Position in the layout only |
+
+It also takes the props of `TextInput`, such as `value`, `onChangeText` and `maxLength`.
+
+Allowed values of Figma State: Default, Filled, Active, Disabled, Error.
+- `Default` — no prop.
+- `Filled` — a `value`.
+- `Active` — no prop, the code handles it while typing.
+- `Disabled` — the `disabled` prop.
+- `Error` — `errorText` of the `Field` around it.
+
+Allowed values of Figma Type: Textarea.
+- `Textarea` — the version with addons: `topAddon`, `bottomAddon`.
+
+Do NOT use: `resize`, `autoResize`, `leftAddon`, `rightAddon` — they don't exist.
+
+## Invalid combinations
+- `disabled` with `error` — MUST NOT be used together: people cannot fix a field they cannot change.
+
+## Behavior
+- It grows with the text. Limit it with `className="max-h-40"`, then it scrolls inside.
+- Return makes a new line. It does not send the form.
+
+## Touch
+- A press anywhere in the box starts typing, except on a button in an addon.
+
+## Accessibility
+- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: review (by hand).
+
+## Content
+- The placeholder is an example of a good answer. A limit of length belongs in `description`.
+
+## Examples
+### Correct
 ```tsx
-<Field label="Message">
-  <Textarea value={message} onChangeText={setMessage} maxLength={500} />
+<Field label="Note" description="At most 200 characters.">
+  <Textarea value={note} onChangeText={setNote} maxLength={200} className="max-h-40" />
 </Field>
 ```
-
-It grows with the text. Give it `className="max-h-40"` to make it scroll inside instead.
-
-## Addons
-
-`topAddon` and `bottomAddon` are rows inside the frame, for example a counter and a Send button.
-
+### Incorrect
 ```tsx
-<Textarea
-  accessibilityLabel="Message"
-  bottomAddon={<Text variant="muted">{text.length}/280</Text>}
-/>
+<Input multiline />                  // WHY: Input is always one line
+<Textarea placeholder="Note" />      // WHY: no Field, so it has no name once people start typing
 ```
+
+## Agent rules
+- MUST stay visible above the keyboard, in a screen that scrolls. Checked by: review (by hand).
+- SHOULD set `max-h-40` or similar, so a long text does not push the button away.
+
+## Related
+Use instead:
+- Use Input instead when the answer is a few words.
+
+Not in this system: `TextArea`, `MultilineInput`, `RichTextEditor` — use `Textarea`.
+
+Works with: `Field`, `InputAddonButton`.

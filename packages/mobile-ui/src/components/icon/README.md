@@ -1,13 +1,76 @@
+---
+name: Icon
+import: "import { Icon } from '@vacuumlabs/mobile-ui'"
+group: Content
+figma-node: none
+aliases: lucide, symbol, glyph, pictogram
+spec-version: 1
+---
+
 # Icon
 
+## Purpose
 Draws a Lucide icon in a token color.
 
-**Use it** inside components and next to text.
-**Do not use it** as something to press. Use `Button` with `version="icon"`.
+## When to use
+- Next to text or inside another component's free place, such as `leftAddon`.
 
+## When NOT to use
+- Something to press → `Button` with `version="icon"`.
+- A logo, flag or payment card → [icon sets](../../icon-sets/README.md).
+- A component that takes an icon as a prop → pass `Send`, not `<Icon as={Send} />`.
+
+## Anatomy
+Only the icon.
+
+## Variants & props
+Variants: none.
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `as` | `LucideIcon` | required | none | The Lucide icon to draw, for example `as={Check}`. |
+| `className` | `string` | none | none | Size and color, such as `size-4 text-primary`. Without it 24 points in the color of text |
+
+It also takes the props of a Lucide icon, such as `strokeWidth`. Not `size` and `color`.
+
+Do NOT use: `name`, `source`, `library` — they don't exist.
+
+## Invalid combinations
+- `Icon` with a margin in `className` — MUST NOT be used together: it does nothing. Put the icon in a `View`.
+
+## Behavior
+- Names in Figma match Lucide: `Icon / Send` is `Send`.
+- Inside components such as `Button` it takes their color and size.
+
+## Touch
+- It is not pressed.
+
+## Accessibility
+- MUST NOT be the only place of an information, because screen readers skip it. Checked by: review (by hand).
+- MUST stay hidden from screen readers. Checked by: test `icon.test.tsx`.
+
+## Content
+- One meaning for each icon in the whole app.
+
+## Examples
+### Correct
 ```tsx
 <Icon as={Check} className="size-4 text-primary" />
+<Button buttonText="Send" leftIcon={Send} onPress={send} />
+```
+### Incorrect
+```tsx
+<Icon name="check" size={16} color="#0a0" />                 // WHY: use as={Check} and token classes
+<Pressable onPress={remove}><Icon as={Trash2} /></Pressable> // WHY: no name and a small touch area, use Button version="icon"
 ```
 
-Screen readers skip icons. If an icon carries meaning on its own, put that meaning in nearby text.
-Figma names match Lucide: `Icon / Send` is `Send`.
+## Agent rules
+- MUST import the icon from `lucide-react-native`. Checked by: review (by hand).
+- MUST check that the icon exists in Lucide before using it. Checked by: TypeScript.
+- SHOULD use `size-4` next to small text, `size-5` in rows and `size-6` alone.
+
+## Related
+Use instead:
+- Use Button instead when it can be pressed.
+
+Not in this system: `SvgIcon`, `IconSymbol`, `MaterialIcons`, `Ionicons` — use `Icon` with a Lucide icon.

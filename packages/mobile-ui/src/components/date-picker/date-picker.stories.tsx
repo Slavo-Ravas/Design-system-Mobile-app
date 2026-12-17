@@ -31,6 +31,13 @@ export const Time: Story = {
   },
 };
 
+export const TimeEveryQuarter: Story = {
+  render: function Render() {
+    const [time, setTime] = useState<string>();
+    return <TimePicker title="Time" minuteInterval={15} value={time} onValueChange={setTime} />;
+  },
+};
+
 export const States: Story = {
   render: () => (
     <View className="gap-4">

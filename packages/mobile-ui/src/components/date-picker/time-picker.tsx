@@ -8,13 +8,14 @@ import { Button } from '../button/button';
 import { useField } from '../field/field-context';
 import { PickerTrigger, type PickerTriggerProps } from './picker-trigger';
 
-export type TimePickerProps = PickerTriggerProps & {
+export type TimePickerProps = Omit<PickerTriggerProps, 'iconPosition'> & {
   /** Hours and minutes, for example `09:30`. */
   value?: string;
   onValueChange: (value: string) => void;
   /** Title of the sheet on iOS. Inside a Field its label is used. */
   title?: string;
   is24Hour?: boolean;
+  /** Minutes that can be chosen. The clock on Android moves to the nearest one by itself. */
   minuteInterval?: 1 | 5 | 10 | 15 | 30;
   /** Translate them. */
   doneLabel?: string;
@@ -56,6 +57,7 @@ export function TimePicker({
       mode: 'time',
       value: toDate(value),
       is24Hour,
+      minuteInterval,
       onValueChange: (_event, date) => onValueChange(toText(date)),
     });
   };

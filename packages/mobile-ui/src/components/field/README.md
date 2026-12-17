@@ -1,25 +1,105 @@
+---
+name: Field
+import: "import { Field, FieldSeparator } from '@vacuumlabs/mobile-ui'"
+group: Forms
+figma-node: "18684:15220"
+aliases: form field, label, helper text, error message, validation
+spec-version: 1
+---
+
 # Field
 
-A label, help and error around one Input, Textarea or Select.
+## Purpose
+Gives a form control its label, help and error, on screen and for screen readers. `FieldSeparator` divides a form.
 
-**Use it for** every control in a form.
-**Do not use it for** Checkbox, RadioButton and Switch. They have their own `label` and `description`.
+## When to use
+- Around every input, select, combobox, date or time picker in a form.
+- `FieldSeparator`: between two ways to do the same thing, such as signing in with email or with Google.
 
+## When NOT to use
+- Around a checkbox, radio or switch, which have their own label → `Checkbox`, `RadioButton`, `Switch`.
+- A problem of the whole form → `Alert`.
+
+## Anatomy
+Label with an optional link on the right, the control, then the description or the error.
+
+## Variants & props
+Variants: none.
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `children` | `ReactNode` | required | Input Type | One control |
+| `label` | `string` | none | Label + Label Text | |
+| `description` | `string` | none | Description + Helper Text | Help under the control. Hidden while there is an error. |
+| `errorText` | `string` | none | Data Invalid=True | What is wrong and how to fix it. Turns the field red. |
+| `disabled` | `boolean` | `false` | none | |
+| `linkText` | `string` | none | Link + Link Text | A link on the right of the label, such as "Forgot your password?". |
+| `onLinkPress` | `() => void` | none | none | Give it together with `linkText` |
+| `className` | `string` | none | none | Position in the layout only |
+
+Allowed values of Figma Data Invalid: False, True.
+- `False` — no `errorText`.
+- `True` — `errorText`.
+
+Do NOT use: `error`, `helperText`, `required`, `hint`, `name` — they don't exist.
+
+`FieldSeparator`
+
+| Prop | Type | Default | Figma | Notes |
+|---|---|---|---|---|
+| `text` | `string` | none | Show Text + Text | |
+| `className` | `string` | none | none | Position in the layout only |
+
+## Invalid combinations
+- `label` with an `accessibilityLabel` on the control inside — MUST NOT be used together: the two names would differ.
+- `Field` around `InputComplex` with a `label` on both — MUST NOT be used together: `InputComplex` has its label inside.
+
+## Behavior
+- The control inside gets the label, description, error and `disabled` from the field. Do not repeat them.
+- `errorText` takes the place of `description`, so the form does not get longer twice. The error is announced when it appears.
+- It does not check anything. The app decides when to show an error.
+
+## Touch
+- The control has its own touch area. The link has a larger one around its text.
+
+## Accessibility
+- MUST give every field a `label`. A placeholder disappears while typing and is not a label. Checked by: review (by hand).
+- MUST write the problem in `errorText`, not only color the control with `error`. Checked by: review (by hand).
+- The link is read as a link.
+
+## Content
+- Label: one to three words, a noun, without a colon: "Work email".
+- Error: say what to do: "Enter an email with @", not "Invalid value".
+- Mark the optional fields, "Phone (optional)", when most are required.
+
+## Examples
+### Correct
 ```tsx
-<Field label="Password" description="At least 8 characters." errorText={error} linkText="Forgot your password?" onLinkPress={reset}>
-  <Input secureTextEntry />
+<Field label="Email" description="We send the receipt here." errorText={emailError}>
+  <Input value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" autoComplete="email" />
 </Field>
+<Field label="Password" linkText="Forgot it?" onLinkPress={reset}>
+  <Input value={password} onChangeText={setPassword} secureTextEntry />
+</Field>
+<FieldSeparator text="or" />
 ```
-
-## Good to know
-- The control takes its name, hint, red border and `disabled` from the Field. Do not repeat them.
-- `errorText` replaces `description` and is read aloud when it appears. Say how to fix the problem, not only that there is one.
-- Checking the values belongs in the app, for example with TanStack Form.
-
-## FieldSeparator
-
-A line between groups of fields, with optional text such as "or continue with".
-
+### Incorrect
 ```tsx
-<FieldSeparator text="or continue with" />
+<Input placeholder="Email" />                                   // WHY: the only name disappears while typing
+<Field label="Email" error="Wrong"><Input /></Field>            // WHY: the prop is errorText
+<Field label="Terms"><Checkbox label="I agree" /></Field>       // WHY: Checkbox has its own label
 ```
+
+## Agent rules
+- MUST put every text input, select and picker of a form in a `Field`. Checked by: review (by hand).
+- MUST show the error after leaving the field or sending the form, never while typing the first characters. Checked by: review (by hand).
+- SHOULD keep the same space between all fields of a form.
+
+## Related
+Use instead:
+- Use InputComplex instead when the label has to be inside the input.
+- Use Alert instead when the problem is not about one field.
+
+Not in this system: `FormField`, `FormItem`, `FormMessage`, `Label`, `HelperText`, `Tooltip` — use `Field` with `label`, `description` and `errorText`.
+
+Works with: `Input`, `InputOTP`, `Textarea`, `Select`, `Combobox`, `DatePicker`, `TimePicker`. `Slider` can be inside too, but it takes neither the name nor `disabled` from the field.
