@@ -30,6 +30,8 @@ The owner wants to use the terminal as little as possible. Run commands yourself
 | `docs/design-rules/default.md` | The design rules every new screen follows, with IDs such as `L-05` |
 | `docs/screen-recipes.md` | Six kinds of screen: what they are built from, their code and their frames on the Figma page `Templates` |
 | `docs/figma-guidelines/` | Guideline files for the Figma agent. `components.md` is generated; a person uploads them (see its README) |
+| `packages/mobile-ui/docs/figma-check-baseline.json` | What the Figma file already had when last checked, so `scripts/figma-check.mjs` reports only new problems. Generated |
+| `.claude/skills/` | Skills: step-by-step work with Figma and screens (see Skills below) |
 
 Navigation, data fetching and shared app state belong in the app, never in the library.
 
@@ -87,7 +89,7 @@ Web patterns kept because they are in Figma: `Table`, `Pagination`, vertical `Sc
 
 `apps/mobile/src/app/compare/` has screens that show components the way their Figma pages do (`button`, `form`, `controls`, `display`, `navigation`, `sheet`, `content`, `actions`, `inputs`, `calendar`, `charts`, `icons`), for checking by eye. Open one with `?theme=light` or `?theme=dark`, scroll with `&y=800`.
 
-`compare/measure` draws 147 specimens at their Figma size and sends real positions, sizes, colors and fonts to `apps/mobile/scripts/figma-compare`. After changing a component run `node apps/mobile/scripts/figma-compare/recv.mjs` in the background, then `bash apps/mobile/scripts/figma-compare/run.sh ios light` (also `android`, `dark`). Remaining differences must be listed in `FIGMA-FIXES.md`. Looking at screenshots is not enough.
+`compare/measure` draws 147 specimens at their Figma size and sends real positions, sizes, colors and fonts to `apps/mobile/scripts/figma-compare`. After changing a component run `node apps/mobile/scripts/figma-compare/recv.mjs` in the background, then `bash apps/mobile/scripts/figma-compare/run.sh ios light` (also `android`, `dark`). Remaining differences must be listed in `FIGMA-FIXES.md`. Looking at screenshots is not enough. The Figma side is `figma-compare/figma.json`; after a change in Figma refresh it with `node apps/mobile/scripts/figma-compare/figma-read.mjs script <ids>` (run with `use_figma`) and `… save <file>`, which lists what changed.
 
 ## The sample app
 A small tracker of company expenses. Everything is made up and kept in memory, there is no server and sign-in accepts any email and a password of 8 characters.
@@ -104,6 +106,18 @@ A small tracker of company expenses. Everything is made up and kept in memory, t
 - Open a screen that has a form as a normal screen, not as a native modal. A native modal covers toasts and bottom sheets.
 - The "No connection" switch in Settings makes every request fail, for checking error states.
 - A list where new rows come to the top needs `maintainVisibleContentPosition={{ disabled: true }}`, otherwise FlashList hides them.
+
+## Skills
+Each is in `.claude/skills/<name>/SKILL.md`. Use the one that fits the request.
+| Skill | When |
+|---|---|
+| `check-figma` | Before syncing: what in the designer's Figma changes would break the link to code. Reads only |
+| `sync-from-figma` | Bring tokens, changed components and new components from Figma into the code |
+| `add-component` | Build one new library component from Figma |
+| `figma-to-screen` | Build app screens from Figma frames or a description |
+| `screen-to-figma` | Draw app screens into Figma from library instances (needs a yes) |
+| `ui-design-flow` | From a Jira ticket or brief to a prototype in five phases, with the designer approving each |
+| `design-rules` | Check a screen against the rules, add or change a rule |
 
 ## Building a screen
 Start from the closest recipe in `docs/screen-recipes.md` and follow `docs/design-rules/default.md`. When a request breaks a rule, follow the request and name the rule.
