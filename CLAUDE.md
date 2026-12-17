@@ -27,6 +27,9 @@ The owner wants to use the terminal as little as possible. Run commands yourself
 | `apps/mobile` | Expo Router app, TanStack Query and Form, Zustand, Storybook config |
 | `FIGMA-FIXES.md` | What to fix in Figma, and every difference between Figma and code |
 | `docs/figma-changes.md` | Every change written into Figma, before and after |
+| `docs/design-rules/default.md` | The design rules every new screen follows, with IDs such as `L-05` |
+| `docs/screen-recipes.md` | Six kinds of screen: what they are built from, their code and their frames on the Figma page `Templates` |
+| `docs/figma-guidelines/` | Guideline files for the Figma agent. `components.md` is generated; a person uploads them (see its README) |
 
 Navigation, data fetching and shared app state belong in the app, never in the library.
 
@@ -37,7 +40,7 @@ Navigation, data fetching and shared app state belong in the app, never in the l
 | `npm run ios` / `npm run android` | Build and open the development app. Expo Go is not used |
 | `npm run storybook` | Component catalog, opened in the same development app |
 | `npm run check` | Lint, types, tokens, specs and tests together. GitHub runs the same. Run it before every commit |
-| `npm run build:docs` | Rebuilds `docs/components.md` and `docs/figma-descriptions.json` after a spec changes |
+| `npm run build:docs` | Rebuilds `docs/components.md`, `docs/figma-descriptions.json` and `docs/figma-guidelines/components.md` after a spec changes |
 | `npm run build:icons` | Rebuilds the icon sets from `packages/mobile-ui/assets/figma` |
 | `npm run build:theme` | Rebuilds `src/theme.css`, `tokens/tokens.json` and `docs/tokens.md` from the Figma snapshot. Never edit those by hand |
 
@@ -103,6 +106,7 @@ A small tracker of company expenses. Everything is made up and kept in memory, t
 - A list where new rows come to the top needs `maintainVisibleContentPosition={{ disabled: true }}`, otherwise FlashList hides them.
 
 ## Building a screen
+Start from the closest recipe in `docs/screen-recipes.md` and follow `docs/design-rules/default.md`. When a request breaks a rule, follow the request and name the rule.
 1. Look for a component in the library first. Do not restyle one to imitate another.
 2. Import from `@vacuumlabs/mobile-ui`, not from deep paths. Only the large icon sets have their own: `/flags`, `/payment-icons`, `/crypto-icons`, `/brand-icons`, `/store-badges`.
 3. Style with token classes such as `bg-background` and `text-muted-foreground`. The same class works in light and dark.

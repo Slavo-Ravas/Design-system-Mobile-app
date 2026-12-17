@@ -5,6 +5,8 @@ import ts from 'typescript';
 
 import { indexIsCurrent } from './build-components-index.mjs';
 import { buildDescriptions, descriptionsAreCurrent } from './figma-docs.mjs';
+import { parseRules, unknownRuleIds } from './design-rules.mjs';
+import { guidelineProblems } from './figma-guidelines.mjs';
 import { notInSystem, partsOf, PKG, readSpecs } from './specs.mjs';
 
 const SECTIONS = [
@@ -244,11 +246,17 @@ for (const [name, symbol] of exported) {
   if (source && ts.isFunctionDeclaration(source) && source.getSourceFile().fileName.includes('/src/components/') && !covered.has(name)) problems.push(`${name} has no spec`);
 }
 problems.push(...buildDescriptions().problems);
+problems.push(...parseRules().problems);
+for (const file of ['docs/screen-recipes.md', 'docs/figma-guidelines/layout.md']) {
+  const unknown = unknownRuleIds(readFileSync(`${PKG}../../${file}`, 'utf8'));
+  if (unknown.length) problems.push(`${file} names rules that do not exist: ${unknown.join(', ')}`);
+}
 if (!problems.length && !indexIsCurrent()) problems.push('docs/components.md is out of date. Run `npm run build:docs`.');
 if (!problems.length && !descriptionsAreCurrent()) problems.push('docs/figma-descriptions.json is out of date. Run `npm run build:docs`.');
+if (!problems.length) problems.push(...guidelineProblems());
 
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log(`${specs.length} specs of ${covered.size} components match the code and Figma.`);
+console.log(`${specs.length} specs of ${covered.size} components match the code and Figma. ${parseRules().rules.length} design rules, Figma guidelines up to date.`);

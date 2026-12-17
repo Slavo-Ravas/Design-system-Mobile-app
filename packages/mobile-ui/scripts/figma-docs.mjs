@@ -39,7 +39,7 @@ const lower = (text) => {
 };
 
 /** Code Connect templates: node, component and import path. */
-function templates(dir) {
+export function templates(dir) {
   return readdirSync(`${PKG}${dir}`, { recursive: true })
     .filter((file) => String(file).endsWith('.figma.ts'))
     .sort()

@@ -106,3 +106,28 @@ The owner published Code Connect (82 templates, checked in Dev Mode on Button an
 - Sets outside the library list still have capitalised values, such as the pagination items (`Variant=Previous`,
   `State=Default`) and `17375:198042` (`Type=Default/Secondary`). They are not in `docs/figma-components.json`.
 - `Version=ico-button` of Button keeps the typo of the original (`Ico button`). Renaming it to `icon` is in `FIGMA-FIXES.md`.
+
+## 2026-12-17 · Phase 4: Templates page
+Restore point "Before AI readiness phase 4 (Templates page)" (version 2433886073727573740), result "AI readiness phase 4:
+Templates page" (version 2433880666930924094).
+
+Before: no page `Templates`. After: a new page `Templates` (`22883:2`) right after `Intro`, with six sections, one per
+recipe in `docs/screen-recipes.md`. Nothing else in the file changed.
+
+| Section | Frames |
+| --- | --- |
+| 1. Sign-in | Default, Error, Default / Dark |
+| 2. Overview | Default, Loading, Empty, Error, Default / Dark |
+| 3. List | Default, Loading, Empty, Error, Default / Dark |
+| 4. Detail | Default, Rejected, Loading, Default / Dark |
+| 5. Form | Default, Error, Default / Dark |
+| 6. Settings | Default, Default / Dark |
+
+- 22 frames of 375 × 812, 344 library instances. Checked after writing: no drawn shapes or text outside instances, and
+  every frame fill is bound to a `3. Mode` variable. Gaps and paddings are bound to `spacing/*`.
+- A dark copy only switches the `3. Mode` mode to Dark and uses the dark `iOS Status-bar` variant.
+- Compositions, named so in the layer name: the expense row (`Item` + amount + `Badge`, as `ExpenseRow` in the app),
+  the facts of Detail (three `Item`s and `Divider`s, because hiding the extra rows of an `ItemGroup` instance failed),
+  and the switches of Settings (`Switch`es in a column instead of `Switch Group`).
+- The chart card of Overview hides the documentation header ("Chart / View docs") of `_Chart / Card`.
+- Inputs are 36 high here as in the library; the code draws them 48 (`FIGMA-FIXES.md`).
