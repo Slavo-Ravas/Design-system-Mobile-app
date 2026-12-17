@@ -19,3 +19,6 @@ apps/mobile/android/
 .claude/settings.local.json
 apps/mobile/.rnstorybook/storybook.requires.ts
 apps/mobile/scripts/figma-compare/out/
+
+# Results of agent evals
+evals/results/

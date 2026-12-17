@@ -1,0 +1,35 @@
+{
+  "$comment": "Eval tasks: typical requests for new screens of the mobile app, phrased as a user would (no component names). `expect` = library components a good answer uses (any one name of a group in a nested array is enough). Run with node evals/run.mjs.",
+  "tasks": [
+    {
+      "id": "trips",
+      "prompt": "Add a screen with the company's business trips. People search trips by destination, filter them by status (planned, ongoing, finished, cancelled) and can delete a trip. Each trip shows the destination, the dates, the traveller and the status.",
+      "expect": ["SearchInput", "Chip", "Item", "Badge", "Skeleton", "Empty", "Alert", ["BottomSheet", "toast"]]
+    },
+    {
+      "id": "new-trip",
+      "prompt": "Add a form for planning a new business trip. A trip has a destination, a purpose chosen from a short list (client meeting, conference, training, other), start and end dates, an estimated budget in euros and an optional note.",
+      "expect": ["Field", "Input", "Select", "DatePicker", "Textarea", "Button", "toast"]
+    },
+    {
+      "id": "notifications",
+      "prompt": "Add a notification settings screen. People turn push, email and weekly-summary notifications on or off, pick quiet hours, and can turn all notifications off at once.",
+      "expect": ["Switch", ["SwitchGroup", "Item"], "TimePicker", "Text"]
+    },
+    {
+      "id": "budget",
+      "prompt": "Add a budget overview for a team lead: how much of the monthly budget is spent, spending by category, the trend over the last six months and the three largest recent expenses.",
+      "expect": ["Card", "Progress", ["BarChart", "PieChart", "LineChart", "AreaChart", "RadialChart"], ["ChartCard", "ChartLegend"], "Item", "Skeleton"]
+    },
+    {
+      "id": "verify-phone",
+      "prompt": "Add a step where people confirm their phone number: they type the number, get a six-digit code by SMS, enter it, and can ask for a new code after 30 seconds.",
+      "expect": ["Field", "Input", "InputOTP", "Button", "Alert"]
+    },
+    {
+      "id": "approval",
+      "prompt": "Add a screen where a manager reviews one expense waiting for approval: amount, who submitted it, category, date, the receipt and the note, and approves or rejects it with a reason.",
+      "expect": ["Badge", "Item", "Button", ["BottomSheet", "Textarea"], "AspectRatio", "toast"]
+    }
+  ]
+}

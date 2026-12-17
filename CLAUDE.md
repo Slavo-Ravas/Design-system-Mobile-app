@@ -32,6 +32,7 @@ The owner wants to use the terminal as little as possible. Run commands yourself
 | `docs/figma-guidelines/` | Guideline files for the Figma agent. `components.md` is generated; a person uploads them (see its README) |
 | `packages/mobile-ui/docs/figma-check-baseline.json` | What the Figma file already had when last checked, so `scripts/figma-check.mjs` reports only new problems. Generated |
 | `.claude/skills/` | Skills: step-by-step work with Figma and screens (see Skills below) |
+| `evals/` | Agent evals: six typical screen requests run with Claude Code and scored (see its README). Each run costs an agent session |
 
 Navigation, data fetching and shared app state belong in the app, never in the library.
 
