@@ -1,8 +1,11 @@
 // Reads and checks the design rules. docs/design-rules/default.md holds the base template's rules; a project may
 // have its own in docs/design-rules/project.md (written with the design-rules skill). `designRules.source` in
 // project.config.json picks the set that applies.
-//   node scripts/design-rules.mjs            prints every rule that applies: ID, set by, title
-//   node scripts/design-rules.mjs --missing  prints the default rules project.md does not have yet
+//   node scripts/design-rules.mjs              prints every rule that applies: ID, set by, title
+//   node scripts/design-rules.mjs --active     prints which file applies
+//   node scripts/design-rules.mjs --checklist  prints every rule ID a set must decide (the default rules)
+//   node scripts/design-rules.mjs --missing    prints the default rules project.md does not have yet
+//   node scripts/design-rules.mjs --check      checks the rules that apply (also part of npm run check)
 // `npm run check` fails when a rule is malformed or project.md lacks a default rule (it may change it, not skip it).
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -73,14 +76,26 @@ export function unknownRuleIds(text) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const line = (rule) => `${rule.id}\t${rule['Set by']}\t${rule.title}`;
   if (process.argv.includes('--missing')) {
-    for (const rule of missingRules()) console.log(`${rule.id}\t${rule['Set by']}\t${rule.title}`);
+    for (const rule of missingRules()) console.log(line(rule));
+  } else if (process.argv.includes('--active')) {
+    console.log(activeRules());
+  } else if (process.argv.includes('--checklist')) {
+    for (const rule of parseRules(DEFAULT_RULES).rules) console.log(line(rule));
+  } else if (process.argv.includes('--check')) {
+    const { rules, problems } = checkRules();
+    if (problems.length) {
+      console.error(problems.join('\n'));
+      process.exit(1);
+    }
+    console.log(`OK: ${rules.length} design rules in ${activeRules()}`);
   } else {
     const { rules, problems } = checkRules();
     if (problems.length) {
       console.error(problems.join('\n'));
       process.exit(1);
     }
-    for (const rule of rules) console.log(`${rule.id}\t${rule['Set by']}\t${rule.title}`);
+    for (const rule of rules) console.log(line(rule));
   }
 }
