@@ -1,9 +1,9 @@
 ---
-name: screen-to-figma
-description: Draw screens of the mobile app into the Figma file from library instances only — 375 × 812 frames, auto layout, spacing and colour variables, each state as its own frame and a dark copy — so the designer can continue in Figma. Writes to Figma only after the owner's yes. Use when the designer says "put this screen into Figma", "redraw the prototype in Figma", "I want to continue in Figma".
+name: prototype-to-figma
+description: Redraw screens of a prototype in the mobile app into the project's Figma file from library instances only — 375 × 812 frames, auto layout, spacing and colour variables, each state as its own frame and a dark copy — so the designer can continue in Figma. Writes to Figma only after the owner's yes. Use when the designer says "redraw the prototype in Figma", "put this screen into Figma", "I want to continue in Figma".
 ---
 
-# Screens in the app → Figma, linked to the library
+# Prototype in the app → Figma, linked to the library
 
 Every element in the frame is an instance of a library component or an auto layout frame bound to variables, never a
 drawn copy. The Figma page `Templates` (`22883:2`) is the example to follow: open it before you start.
@@ -17,7 +17,7 @@ drawn copy. The Figma page `Templates` (`22883:2`) is the example to follow: ope
 - Draw on a new page named after the task, or the page the designer names. Never change library components.
 
 ## 1. Read each screen
-For every screen run `node apps/mobile/scripts/screen-inventory.mjs <screen.tsx>`. It prints the tree from the code:
+For every screen run `node scripts/screen-inventory.mjs <screen.tsx>`. It prints the tree from the code:
 each library component with its props, its Figma node and the Code Connect template that maps the props to Figma
 properties, the layout views (row or column, gaps and padding in px) and the app's own parts (`ExpenseRow`), each once.
 The `Screen` wrapper is a top bar, content with `gap-6 px-4 pt-4 pb-8` and the footer. The inventory shows every

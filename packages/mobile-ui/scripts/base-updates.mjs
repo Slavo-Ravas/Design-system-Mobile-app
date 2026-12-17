@@ -32,6 +32,7 @@ export const OURS = [
   `${PKG}/tokens/figma-variables.json`,
   `${PKG}/src/theme.css`,
   `${PKG}/docs/figma-check-baseline.json`,
+  `${PKG}/docs/figma-fingerprints.json`,
   'apps/mobile/scripts/figma-compare/figma.json',
 ];
 /** Generated from other files: take the base's, then regenerate (project.mjs puts the project's values back into
@@ -41,6 +42,7 @@ export const GENERATED = [
   `${PKG}/figma.config.json`,
   `${PKG}/docs/components.md`,
   `${PKG}/docs/figma-descriptions.json`,
+  `${PKG}/docs/figma-nodes.json`,
   `${PKG}/docs/tokens.md`,
   `${PKG}/tokens/tokens.json`,
   'docs/figma-guidelines/components.md',

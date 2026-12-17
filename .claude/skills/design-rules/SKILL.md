@@ -13,12 +13,12 @@ there is one, the code that shows it. Talk to the designer in plain words.
 
 `node packages/mobile-ui/scripts/design-rules.mjs` prints every rule that applies (ID, set by, title); `--missing`
 prints the default rules `project.md` hasn't decided yet. `npm run check` fails when a
-rule is malformed, or when `docs/screen-recipes.md` or `docs/figma-guidelines/layout.md` names an ID that doesn't
+rule is malformed, or when `DESIGN_SYSTEM.md` or `docs/figma-guidelines/layout.md` names an ID that doesn't
 exist.
 
 ## Checking a screen against the rules
-Used by figma-to-screen, ui-design-flow and on request.
-1. Pick the recipe of `docs/screen-recipes.md` closest to the screen.
+Used by figma-to-prototype, ui-design-flow and on request.
+1. Pick the recipe (R-01…R-06, group R of the rules) closest to the screen.
 2. A screen in the app: open it on the simulator, screenshot it, read its code. A Figma frame: `get_screenshot`,
    `get_design_context`, `get_metadata`.
 3. Go group by group: Principles (P), Layout (L), Spacing (S), Typography (T), Colour and shape (C), Touch and sizes
@@ -34,11 +34,11 @@ Used by figma-to-screen, ui-design-flow and on request.
 2. Write it in the file that applies, in the format at the top of `default.md`: `### X-NN Title`, then `- **Rule:**`, `- **Set by:**`,
    `- **Source:**` (the screen file, or the decision and where it is written), `- **Code:**` (optional, a path in
    `apps/mobile`).
-3. If it changes how a recipe looks, update `docs/screen-recipes.md` (IDs in brackets) and the screen in the app.
+3. If it changes how a recipe looks, update its R rule and the template screen in the app.
 4. Update `docs/figma-guidelines/layout.md` (or the file it belongs to) so the Figma agent knows it, then
    `npm run check` (size limit and IDs). A person uploads the changed guideline files in Figma
    (`docs/figma-guidelines/README.md`).
-5. If the Templates page no longer matches, offer **screen-to-figma** to redraw the affected frames (with a yes).
+5. If the Templates page no longer matches, offer **prototype-to-figma** to redraw the affected frames (with a yes).
 6. Commit locally: "Design rules: …".
 
 ## A project's own rules
@@ -51,7 +51,7 @@ from them instead of the base's defaults.
    designer's decision as the source. Keep every ID, even for a rule the project does not use: then its rule says
    "Not used in this project" and why.
 3. Ask the designer what the templates don't show (`AskUserQuestion`, at most 4 at once).
-4. Update `docs/screen-recipes.md` and `docs/figma-guidelines/layout.md` and `behavior.md` to the project's values,
+4. Update the recipes (group R), `docs/templates.md` and `docs/figma-guidelines/layout.md` and `behavior.md` to the project's values,
    then `npm run check`.
 5. After an update from the base: `node packages/mobile-ui/scripts/design-rules.mjs --missing` lists the new
    default rules, and `git diff ORIG_HEAD -- docs/design-rules/default.md` the changed ones. Decide each with the

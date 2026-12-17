@@ -1,14 +1,14 @@
 ---
-name: figma-to-screen
-description: Build working screens of the mobile app from Figma frames or from a written description, only from library components and tokens, with every state (loading, empty, error), the design rules and a check on the iOS and Android simulators in light and dark. Use when the designer shares Figma screens and says "build this screen", "make it clickable", "turn this into the app", or describes a screen to add.
+name: figma-to-prototype
+description: Turn screens a designer drew in Figma (or a written description of screens) into a clickable prototype in the mobile app, built only from @vacuumlabs/mobile-ui components and tokens, with every state (loading, empty, error), the design rules and a check on the iOS and Android simulators in light and dark. Use when the designer shares Figma screen links and asks to "make it clickable", "build a prototype", "code these screens", "code the templates", or describes screens to prototype.
 ---
 
-# Figma screens → screens in the app
+# Figma screens → a clickable prototype in the app
 
 The result is real screens in `apps/mobile` that use the library as it is. Talk to the designer in plain words; code,
 routes and UI text are in English. Work on a branch named after the task (`git switch -c <name>`).
 
-Read first: `CLAUDE.md` (The sample app, Building a screen), `docs/screen-recipes.md`, the design rules (`docs/design-rules/default.md`, or `project.md` when `project.config.json` says so)
+Read first: `DESIGN_SYSTEM.md` (how to build a prototype, which component, how screens behave), the design rules (`docs/design-rules/default.md`, or `project.md` when `project.config.json` says so)
 (the rules print as a list with `node packages/mobile-ui/scripts/design-rules.mjs`), `packages/mobile-ui/docs/components.md`.
 
 ## 1. Understand what to build
@@ -21,7 +21,7 @@ Read first: `CLAUDE.md` (The sample app, Building a screen), `docs/screen-recipe
 
 ## 2. Map Figma to code
 - Every instance → its library component (the spec `README.md` gives the props). Never restyle one component to look
-  like another; a missing component is a proposal for the library (add-component), not a copy in the app.
+  like another; a missing component is a proposal for the library (sync-from-figma, new components), not a copy in the app.
 - Hand-drawn parts: find the component that does it; if none, say so and propose it.
 - Spacing, colour and type come from token classes (`docs/tokens.md`), following the rules (S-01 steps, T-…, C-…).
   A value in Figma that is not a token is a question for the designer, not a hard-coded number.
@@ -52,5 +52,5 @@ Read first: `CLAUDE.md` (The sample app, Building a screen), `docs/screen-recipe
 
 ## 5. Hand over
 What was built, the screenshots, which states exist and how to reach them, exceptions to the rules, and what the
-library is missing. Commit locally; the designer pushes in GitHub Desktop (**Push origin**). Offer **screen-to-figma**
+library is missing. Commit locally; the designer pushes in GitHub Desktop (**Push origin**). Offer **prototype-to-figma**
 to draw the screens back into Figma. End with one line **Next step: …**.

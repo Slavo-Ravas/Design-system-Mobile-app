@@ -48,7 +48,7 @@ What it lists under **MERGE BY HAND** is yours:
   `spec-version` above both sides'.
 - `tokens/token-purposes.json`: keep the project's sentences, add the base's new keys.
 - Scripts, skills, `CLAUDE.md`: take the base's unless the project changed them on purpose.
-- Design rules: `default.md` is the base's, take it. `project.md`, `docs/screen-recipes.md` and the hand-written
+- Design rules: `default.md` is the base's, take it. `project.md`, `docs/templates.md` and the hand-written
   `docs/figma-guidelines/` files of a project with its own rules are the project's: keep them.
 - `FIGMA-FIXES.md`, `PLAN.md`: keep both sides' entries.
 

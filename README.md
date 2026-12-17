@@ -24,7 +24,8 @@ in plain words and it does the technical work. **Agents:** [CLAUDE.md](CLAUDE.md
 | `apps/mobile` | The sample app, the component catalog and the screens that are measured against Figma |
 | `project.config.json` | Which project this copy is: name, Figma file, repository, app name and IDs |
 | `docs/design-rules/` | The design rules every new screen follows |
-| `docs/screen-recipes.md` | Six kinds of screen and what they are built from |
+| `DESIGN_SYSTEM.md` | How to build a prototype: which component, how screens behave, the screen recipes |
+| `docs/templates.md` | Checklist for the screen templates in Figma, from which the design rules come |
 | `docs/figma-guidelines/` | Guidelines for Figma's AI, uploaded by hand |
 | `docs/figma-changes.md` | Every change written into Figma, before and after |
 | `FIGMA-FIXES.md` | Differences between Figma and code, and what to fix in Figma |

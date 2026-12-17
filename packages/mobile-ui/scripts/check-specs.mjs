@@ -6,6 +6,8 @@ import ts from 'typescript';
 import { indexIsCurrent } from './build-components-index.mjs';
 import { buildDescriptions, descriptionsAreCurrent } from './figma-docs.mjs';
 import { checkRules, unknownRuleIds } from './design-rules.mjs';
+import { fingerprintProblems } from './figma-fingerprints.mjs';
+import { nodesAreCurrent } from './figma-nodes.mjs';
 import { guidelineProblems } from './figma-guidelines.mjs';
 import { notInSystem, partsOf, PKG, readSpecs } from './specs.mjs';
 
@@ -247,10 +249,12 @@ for (const [name, symbol] of exported) {
 }
 problems.push(...buildDescriptions().problems);
 problems.push(...checkRules().problems);
-for (const file of ['docs/screen-recipes.md', 'docs/figma-guidelines/layout.md']) {
+for (const file of ['DESIGN_SYSTEM.md', 'docs/templates.md', 'docs/figma-guidelines/layout.md']) {
   const unknown = unknownRuleIds(readFileSync(`${PKG}../../${file}`, 'utf8'));
   if (unknown.length) problems.push(`${file} names rules that do not exist: ${unknown.join(', ')}`);
 }
+if (!problems.length && !nodesAreCurrent()) problems.push('docs/figma-nodes.json is out of date. Run `npm run build:docs`.');
+if (!problems.length) problems.push(...fingerprintProblems());
 if (!problems.length && !indexIsCurrent()) problems.push('docs/components.md is out of date. Run `npm run build:docs`.');
 if (!problems.length && !descriptionsAreCurrent()) problems.push('docs/figma-descriptions.json is out of date. Run `npm run build:docs`.');
 if (!problems.length) problems.push(...guidelineProblems());

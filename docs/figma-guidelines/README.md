@@ -6,7 +6,7 @@ Guideline files for the Figma agent. Figma gives them to its AI automatically wh
 | File | Source |
 | --- | --- |
 | `overview.md`, `behavior.md`, `tokens.md`, `anti-patterns.md` | written by hand, from `CLAUDE.md`, the specs and `packages/mobile-ui/docs/tokens.md` |
-| `layout.md` | written by hand, condensed from `docs/design-rules/default.md` and `docs/screen-recipes.md` (rule IDs in brackets) |
+| `layout.md` | written by hand, condensed from `docs/design-rules/default.md` with its screen recipes (rule IDs in brackets) |
 | `components.md` | **generated** from the specs and `packages/mobile-ui/docs/figma-components.json` by `npm run build:docs`. Do not edit it |
 
 ## Updating

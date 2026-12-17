@@ -34,7 +34,7 @@ Group it for the designer, most serious first, each item with its link:
 | `FIX X – … is not a variable` | A raw colour, padding, gap or radius. Code has no equivalent. | Bind the right variable (`base/*` colour, `spacing/*`, `radius/*`). A colour that doesn't exist yet first becomes a variable. |
 | `FIX X – text … has no text style` | Text with its own font settings. | Apply a text style. |
 | `FIX X – variant value … is not lowercase` | Breaks the prop value in code and in Code Connect. | Rename (`Large` → `large`, `Yes`/`No` → `true`/`false`, words joined with `-`). |
-| `NEW X on page …` | A component with no code yet. | Nothing; sync-from-figma builds it with the add-component skill. |
+| `NEW X on page …` | A component with no code yet. | Nothing; sync-from-figma builds it (step 5, new components). |
 
 A long list for one component usually has one cause (a detached instance, a pasted frame). Say so instead of listing
 every line. Don't fix anything in Figma yourself unless the owner says yes; then save a version first and log each

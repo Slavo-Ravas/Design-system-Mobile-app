@@ -1,8 +1,8 @@
 // Lists what a screen is built from, read from its code: every library component with its props, its Figma
 // component and the Code Connect template that maps props to Figma properties, the layout views (direction, gap and
 // padding in px) and the app's own parts (ExpenseRow), each listed once with their own inventory.
-// The screen-to-figma skill builds the Figma frame from it; design-rules and reviews use it too.
-//   node apps/mobile/scripts/screen-inventory.mjs <screen.tsx>   e.g. "apps/mobile/src/app/(tabs)/index.tsx"
+// The prototype-to-figma skill builds the Figma frame from it; design-rules and reviews use it too.
+//   node scripts/screen-inventory.mjs <screen.tsx>   e.g. "apps/mobile/src/app/(tabs)/index.tsx"
 // It reads code, not the running app: a list drawn with map() shows its row once, and conditions show every branch
 // (marked "if …"). Take a screenshot of each state for what is actually on screen.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LIB = join(ROOT, 'packages/mobile-ui/src');
 
 /** Component name → Figma node and Code Connect template, from the *.figma.ts files. */
@@ -145,7 +145,7 @@ function inventory(path, seen, queue) {
 
 const target = process.argv[2];
 if (!target || !existsSync(target)) {
-  console.error('Use: node apps/mobile/scripts/screen-inventory.mjs <screen.tsx>');
+  console.error('Use: node scripts/screen-inventory.mjs <screen.tsx>');
   process.exit(1);
 }
 const seen = new Set();

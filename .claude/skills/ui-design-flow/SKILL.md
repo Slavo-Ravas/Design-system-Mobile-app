@@ -8,8 +8,8 @@ description: Take a mobile assignment (a Jira ticket or a written brief) to a cl
 Claude does the volume (reading, research, variants, code); the designer makes the calls. Five phases, **one at a
 time**, each ending at a checkpoint. Talk in the designer's language; files, routes and UI text are in English.
 
-Build only with what the repository has: the library, `docs/screen-recipes.md`, the design rules (`docs/design-rules/default.md`, or `project.md` when `project.config.json` says so) and
-the skills figma-to-screen and screen-to-figma. If something is truly missing, say so instead of building it.
+Build only with what the repository has: the library, `DESIGN_SYSTEM.md`, the design rules with their screen recipes (`docs/design-rules/default.md`, or `project.md` when `project.config.json` says so) and
+the skills figma-to-prototype and prototype-to-figma. If something is truly missing, say so instead of building it.
 
 ## Files of an assignment
 **Name** = the Jira key and title in lowercase kebab-case (`orb-142-trip-report`); without a ticket, 2–4 English words.
@@ -69,12 +69,12 @@ status.
 7. `04-variants.md`: per screen a table (principle, pros, cons, link), your recommendation and why.
 
 ✋ Show the screenshots and links. The designer picks one variant per screen or a combination. Offer
-**screen-to-figma** to compare the variants in Figma.
+**prototype-to-figma** to compare the variants in Figma.
 
 ## Phase 5 — Prototype
 1. Keep the chosen variants, delete the others and `?variant`. Write the commit that still has them into
    `04-variants.md`.
-2. Finish with steps 3–4 of **figma-to-screen**: every state and scenario from `03-user-flow.md`, validation, the
+2. Finish with steps 3–4 of **figma-to-prototype**: every state and scenario from `03-user-flow.md`, validation, the
    edge cases, the acceptance criteria, confirmations of destructive actions, toasts, copy; by the design rules.
 3. `states.tsx` lists every state: title, one line on what it shows, how it comes up in real use. A link opens the
    state directly (`?state=`, or `?demo=` for states that normally need a tap, such as an open sheet).
@@ -86,7 +86,7 @@ status.
 
 ✋ Hand over: what was built, the states screen, what isn't covered, compositions that could become components. Then
 git in plain words: pushed or not (GitHub Desktop → **Publish branch** / **Push origin**), pull request or not
-(**Create Pull Request**). Ask whether to draw the prototype in Figma with **screen-to-figma** (every state, on a
+(**Create Pull Request**). Ask whether to draw the prototype in Figma with **prototype-to-figma** (every state, on a
 page named after the assignment).
 
 ## Rules

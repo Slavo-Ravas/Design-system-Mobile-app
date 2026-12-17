@@ -2,7 +2,7 @@
 
 The design rules every new mobile screen follows, so screens stay consistent without guessing.
 They come from the screens of the sample app (`apps/mobile/src/app`), the component specs and the owner's decisions
-recorded in `PLAN.md`. The same screens are drawn on the Figma page `Templates` (see `docs/screen-recipes.md`).
+recorded in `PLAN.md`. The same screens are drawn on the Figma page `Templates`; the recipes (R) put the rules together per kind of screen.
 
 **Format** (`npm run check` reads it): one `### <ID> <title>` per rule, then
 - **Rule:** what to do, with components and token classes;
@@ -54,7 +54,7 @@ When a request asks for something else, follow the request and name the rule it 
 ### P-07 Library first
 - **Rule:** Build screens only from library components. Do not restyle one component to look like another and do not build a one-off copy in the app; if something is missing, say so and propose it.
 - **Set by:** designer
-- **Source:** `CLAUDE.md` → Building a screen
+- **Source:** `CLAUDE.md` → Building prototypes
 
 ## L · Layout
 
@@ -102,7 +102,7 @@ When a request asks for something else, follow the request and name the rule it 
 ### L-09 Forms open as screens
 - **Rule:** A screen with a form opens as a normal screen with Back, not as a native modal, because a modal covers toasts and bottom sheets. Short choices and pickers open in a `BottomSheet`.
 - **Set by:** designer
-- **Source:** `CLAUDE.md` → The sample app
+- **Source:** `CLAUDE.md` → Building prototypes
 
 ## S · Spacing
 
@@ -246,7 +246,7 @@ When a request asks for something else, follow the request and name the rule it 
 ### B-07 Choosing
 - **Rule:** 2–4 options `RadioButton`, 5–15 `Select`, a long list `Combobox`, any number `Checkbox`, a setting that applies at once `Switch` (label left, control right in settings), a filter above a list `Chip`, parts of one screen `Tabs`, a row that leads somewhere `ActionItem`.
 - **Set by:** designer
-- **Source:** `CLAUDE.md` → Choosing
+- **Source:** `CLAUDE.md` → Using the library in an app (Choosing)
 
 ### B-08 Realistic content
 - **Rule:** Use real-looking names, amounts and dates; no "Lorem ipsum" or "Item 1". Show at least one long name and one empty optional value. English unless the request says otherwise.
@@ -313,7 +313,7 @@ When a request asks for something else, follow the request and name the rule it 
 ### A-02 Contrast and motion
 - **Rule:** Text keeps 4.5:1 against its background, except the accepted white text on `success`, `warning` and `info` (C-03). Animations respect reduced motion.
 - **Set by:** designer
-- **Source:** `CLAUDE.md` → Known and accepted, Rules for components
+- **Source:** `CLAUDE.md` → Changing the library (Known and accepted, Rules for components)
 
 ## G · Charts
 
@@ -326,3 +326,46 @@ When a request asks for something else, follow the request and name the rule it 
 - **Rule:** The `ChartCard` description says the period and what is counted ("Last five months, without rejected expenses"); the series label gives the unit ("Amount in €"). One series has no legend, two or more have one. Show the values on the bars when there are few of them.
 - **Set by:** template
 - **Source:** `(tabs)/index.tsx`
+
+## R · Screen recipes
+
+Each recipe puts the rules above together. Every one exists in the sample app (the code to copy) and on the Figma page
+`Templates` (`22883:2`, a section per recipe with its states and a dark copy). Copy the code, then change the content.
+Every screen except sign-in starts with `Screen` from `apps/mobile/src/lib/screen.tsx`: top bar, scrolling content,
+keyboard and a fixed button at the bottom (L-02, L-04, L-05).
+
+### R-01 Sign-in
+- **Rule:** No top bar; content centred vertically, 16 at the sides, safe area added by hand (L-08). `Text variant="h2"` title and one muted sentence, 8 apart (T-01). `Field` + `Input` for email (`keyboardType="email-address"`) and password (`secureTextEntry`, `InputAddonButton` to show it), 24 apart (S-01, B-04). One default `Button` "Sign in" with `loading` while it waits (P-02, B-01). States: field errors after pressing the button (B-03).
+- **Set by:** template
+- **Source:** Figma `Templates / Sign-in`
+- **Code:** `apps/mobile/src/app/sign-in.tsx`
+
+### R-02 Overview (dashboard)
+- **Rule:** `TopBar` with the section title and one icon action (Plus, "New expense") (L-02, D-03), `BottomNavigation` below (L-03). `Card` with the key number (`Text variant="h2"`, T-02), `ChartCard` + `BarChart` (G-01). Heading "Latest" (`Text variant="large"`) with a `link` Button "See all", then 3 rows in an `ItemGroup`, edge to edge (S-03, K-03). States: `Skeleton variant="card"` while loading, `Empty` with "New expense", `Alert variant="error"` with "Try again" (P-04, B-01, B-02, C-04).
+- **Set by:** template
+- **Source:** Figma `Templates / Overview`
+- **Code:** `apps/mobile/src/app/(tabs)/index.tsx`
+
+### R-03 List
+- **Rule:** `TopBar` title; under it `SearchInput` and a scrolling row of `Chip` filters that stay in place (L-07). Rows (`Item` with `ItemMedia` and a status `Badge`) divided by `Divider`, edge to edge (S-02, K-01, K-03). `FloatingButton` (Plus, "New expense") bottom right, 96 empty at the end of the list (L-06, P-02). Pull to refresh, new rows at the top (B-06). States: 5 `Skeleton` rows, `Empty` "Nothing found" with "Show all", error `Alert` above the list (B-01, B-02, C-04).
+- **Set by:** template
+- **Source:** Figma `Templates / List`
+- **Code:** `apps/mobile/src/app/(tabs)/expenses.tsx`
+
+### R-04 Detail
+- **Rule:** `TopBar` with Back (L-02). Big value `Text variant="h2"` with the status `Badge` under it (T-02). `Alert variant="error"` when the record was rejected (C-04). Facts as `Item`s with boxed `ItemMedia` in an `ItemGroup`; a note as label + muted text, "—" when empty (F-04). Footer: `outline` Button "Withdraw"; after it, go back and show a toast with Undo (L-05, B-05, K-02). States: `Skeleton variant="card"`, `Empty` "Expense not found", error `Alert` (P-04).
+- **Set by:** template
+- **Source:** Figma `Templates / Detail`
+- **Code:** `apps/mobile/src/app/expense/[id].tsx`
+
+### R-05 Form
+- **Rule:** Opens as a normal screen with Back, not a modal (L-09). `Field` with a label for every control: `Input`, `Input` with a € addon and `decimal-pad`, `Select`, `DatePicker`, `Textarea` with the description "Optional…", 24 apart (B-03, B-07, S-01). Footer: default `Button` "Send for approval", `loading` while sending, never disabled (L-05, B-03). After success: back + `toast({ type: 'success' })`; after a failure: error toast, the text stays (B-03, W-04). States: field errors after pressing the button.
+- **Set by:** template
+- **Source:** Figma `Templates / Form`
+- **Code:** `apps/mobile/src/app/expense/new.tsx`
+
+### R-06 Settings
+- **Rule:** `TopBar` title, `BottomNavigation` below. Account as `Item variant="outline"` with `Avatar` initials. Groups: heading `Text variant="large"` + `SwitchGroup` of `Switch` rows with label, description and the control on the right, 12 apart (S-03, B-07). `outline` Button "Sign out", then the app version in small muted text, centred (P-02).
+- **Set by:** template
+- **Source:** Figma `Templates / Settings`
+- **Code:** `apps/mobile/src/app/(tabs)/settings.tsx`
