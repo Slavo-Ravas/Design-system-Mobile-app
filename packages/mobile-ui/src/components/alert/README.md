@@ -4,10 +4,12 @@ import: "import { Alert } from '@vacuumlabs/mobile-ui'"
 group: Feedback
 figma-node: "26:160"
 aliases: banner, warning, error message, notice, inline message, callout
-spec-version: 1
+spec-version: 2
 ---
 
 # Alert
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A message that stays on the screen until its reason is gone.
@@ -62,6 +64,14 @@ Do NOT use: `children`, `onClose`, `message`, `"destructive"`, `"danger"` — th
 - TalkBack reads a new alert by itself. On iOS call `AccessibilityInfo.announceForAccessibility` when it appears after an action.
 - Text on `success`, `warning` and `info` is below the contrast minimum, as in Figma. Keep it short and repeat what is essential elsewhere.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Calls `onButtonPress`. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
+The alert itself is not focusable. Only its button (`buttonText`) takes input.
+
 ## Content
 - Title: what happened. Description: what to do next. No "Oops" and no error codes.
 
@@ -80,7 +90,7 @@ Do NOT use: `children`, `onClose`, `message`, `"destructive"`, `"danger"` — th
 ## Agent rules
 - MUST offer a way out when a request failed, usually `buttonText="Try again"`. Checked by: review (by hand).
 - MUST be placed above the content it concerns. Checked by: review (by hand).
-- SHOULD have at most one on a screen.
+- SHOULD have at most one on a screen. Checked by: review (by hand).
 
 ## Related
 Use instead:
@@ -88,4 +98,4 @@ Use instead:
 - Use Empty instead when nothing failed, there is only nothing to show.
 - Use BottomSheet instead when people must decide before they continue.
 
-Not in this system: `Banner`, `AlertTitle`, `AlertDescription`, `InlineMessage`, `Callout` — use `Alert` with `title` and `description`.
+Not in this system: `Banner`, `AlertTitle`, `AlertDescription`, `InlineMessage`, `Callout`, `AlertBanner`, `AlertBox`, `InfoBanner`, `ErrorBanner`, `Notice` — use `Alert` with `title` and `description`.

@@ -4,120 +4,120 @@
     {
       "node": "22:1330",
       "name": "Accordion",
-      "specVersion": 1,
-      "description": "Questions that open to show their answer.\nUse for: help, frequent questions, details most people skip.\nNot for: content everyone needs - show it; parts of a screen people switch between - Tabs; rows that open another screen - ActionItem.\nCode: Accordion from @vacuumlabs/mobile-ui.\nRules: MUST NOT be put inside another Accordion. SHOULD have at least two items.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Questions that open to show their answer.\nUse for: help, frequent questions, details most people skip.\nNot for: content everyone needs - show it; parts of a screen people switch between - Tabs; rows that open another screen - ActionItem.\nCode: Accordion from @vacuumlabs/mobile-ui.\nRules: MUST NOT be put inside another Accordion. SHOULD have at least two items.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/accordion/README.md"
     },
     {
       "node": "26:160",
       "name": "Alert",
-      "specVersion": 1,
-      "description": "A message that stays on the screen until its reason is gone.\nUse for: a failed request, a warning or a result that concerns the whole screen or a section.\nNot for: an error of one field - errorText of Field; confirming what just happened - toast(); a decision people must make - BottomSheet; nothing to show - Empty.\nCode: Alert from @vacuumlabs/mobile-ui.\nRules: MUST offer a way out when a request failed, usually buttonText=Try again. MUST be placed above the content it concerns.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A message that stays on the screen until its reason is gone.\nUse for: a failed request, a warning or a result that concerns the whole screen or a section.\nNot for: an error of one field - errorText of Field; confirming what just happened - toast(); a decision people must make - BottomSheet; nothing to show - Empty.\nCode: Alert from @vacuumlabs/mobile-ui.\nRules: MUST offer a way out when a request failed, usually buttonText=Try again. MUST be placed above the content it concerns.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/alert/README.md"
     },
     {
       "node": "26:169",
       "name": "Badge",
-      "specVersion": 1,
-      "description": "A short status or category. BadgeNumber is a small count.\nUse for: one or two words about a thing: New, Paid, Pending; BadgeNumber: how many unread or waiting things there are.\nNot for: something to press - Chip or Button; a whole sentence - Alert.\nCode: Badge from @vacuumlabs/mobile-ui.\nRules: MUST keep one color for one status in the whole app. SHOULD have at most one badge in a row.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A short status or category. BadgeNumber is a small count.\nUse for: one or two words about a thing: New, Paid, Pending; BadgeNumber: how many unread or waiting things there are.\nNot for: something to press - Chip or Button; a whole sentence - Alert.\nCode: Badge from @vacuumlabs/mobile-ui.\nRules: MUST keep one color for one status in the whole app. SHOULD have at most one badge in a row.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/badge/README.md"
     },
     {
       "node": "26:216",
       "name": "Text",
-      "specVersion": 2,
-      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v2) via the documentation link.",
+      "specVersion": 3,
+      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v3) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/text/README.md"
     },
     {
       "node": "26:225",
       "name": "Text",
-      "specVersion": 2,
-      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v2) via the documentation link.",
+      "specVersion": 3,
+      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v3) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/text/README.md"
     },
     {
       "node": "26:234",
       "name": "Text",
-      "specVersion": 2,
-      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v2) via the documentation link.",
+      "specVersion": 3,
+      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v3) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/text/README.md"
     },
     {
       "node": "26:239",
       "name": "Text",
-      "specVersion": 2,
-      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v2) via the documentation link.",
+      "specVersion": 3,
+      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v3) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/text/README.md"
     },
     {
       "node": "26:245",
       "name": "Blockquote",
-      "specVersion": 1,
-      "description": "Somebody else’s words, set apart from the text.\nUse for: a quotation in an article, a review of a customer.\nNot for: a warning or a tip - Alert.\nCode: Blockquote from @vacuumlabs/mobile-ui.\nRules: MUST NOT be used to make ordinary text stand out.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Somebody else’s words, set apart from the text.\nUse for: a quotation in an article, a review of a customer.\nNot for: a warning or a tip - Alert.\nCode: Blockquote from @vacuumlabs/mobile-ui.\nRules: MUST NOT be used to make ordinary text stand out.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/blockquote/README.md"
     },
     {
       "node": "26:281",
       "name": "List",
-      "specVersion": 1,
-      "description": "Text with bullets or numbers.\nUse for: several short points in an article or help; steps in an order, with ordered.\nNot for: rows people press - Item or ActionItem; data - FlashList in the app.\nCode: List from @vacuumlabs/mobile-ui.\nRules: MUST NOT be used for anything people press.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Text with bullets or numbers.\nUse for: several short points in an article or help; steps in an order, with ordered.\nNot for: rows people press - Item or ActionItem; data - FlashList in the app.\nCode: List from @vacuumlabs/mobile-ui.\nRules: MUST NOT be used for anything people press.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/list/README.md"
     },
     {
       "node": "26:314",
       "name": "Text",
-      "specVersion": 2,
-      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v2) via the documentation link.",
+      "specVersion": 3,
+      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v3) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/text/README.md"
     },
     {
       "node": "26:319",
       "name": "Text",
-      "specVersion": 2,
-      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v2) via the documentation link.",
+      "specVersion": 3,
+      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v3) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/text/README.md"
     },
     {
       "node": "26:324",
       "name": "Text",
-      "specVersion": 2,
-      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v2) via the documentation link.",
+      "specVersion": 3,
+      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v3) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/text/README.md"
     },
     {
       "node": "28:1540",
       "name": "AspectRatio",
-      "specVersion": 1,
-      "description": "Keeps the shape of a picture or video while its width changes.\nUse for: photos, videos, maps.\nNot for: Text, which needs to grow with the system text - Card.\nCode: AspectRatio from @vacuumlabs/mobile-ui.\nRules: MUST give the child className=size-full. SHOULD use one ratio for all pictures in a list.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Keeps the shape of a picture or video while its width changes.\nUse for: photos, videos, maps.\nNot for: Text, which needs to grow with the system text - Card.\nCode: AspectRatio from @vacuumlabs/mobile-ui.\nRules: MUST give the child className=size-full. SHOULD use one ratio for all pictures in a list.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/aspect-ratio/README.md"
     },
     {
       "node": "36:56",
       "name": "Text",
-      "specVersion": 2,
-      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v2) via the documentation link.",
+      "specVersion": 3,
+      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v3) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/text/README.md"
     },
     {
       "node": "37:58",
       "name": "InlineCode",
-      "specVersion": 1,
-      "description": "Technical text in Geist Mono. Code shows several lines, InlineCode a short value.\nUse for: technical content, such as a command, an API key or an error for support.\nNot for: anything else. Most apps never need it - Text.\nCode: InlineCode from @vacuumlabs/mobile-ui, part of Code.\nRules: MUST NOT be used for amounts, dates or names.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Technical text in Geist Mono. Code shows several lines, InlineCode a short value.\nUse for: technical content, such as a command, an API key or an error for support.\nNot for: anything else. Most apps never need it - Text.\nCode: InlineCode from @vacuumlabs/mobile-ui, part of Code.\nRules: MUST NOT be used for amounts, dates or names.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/code/README.md"
     },
     {
       "node": "37:931",
       "name": "Button",
-      "specVersion": 1,
-      "description": "Starts an action: save, send, confirm, or move to the next step.\nUse for: the main action of a screen, usually at its bottom; a second action next to the main one, such as Cancel.\nNot for: turning a setting on or off - Switch; choosing one of a few options - RadioButton; moving between the main sections of the app - BottomNavigation; a whole row that leads somewhere - ActionItem; a filter above a list - Chip.\nCode: Button from @vacuumlabs/mobile-ui.\nRules: MUST use Button for every action, never Pressable with Text. SHOULD have one variant=default on a screen. The others are outline, secondary or ghost.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Starts an action: save, send, confirm, or move to the next step.\nUse for: the main action of a screen, usually at its bottom; a second action next to the main one, such as Cancel.\nNot for: turning a setting on or off - Switch; choosing one of a few options - RadioButton; moving between the main sections of the app - BottomNavigation; a whole row that leads somewhere - ActionItem; a filter above a list - Chip.\nCode: Button from @vacuumlabs/mobile-ui.\nRules: MUST use Button for every action, never Pressable with Text. SHOULD have one variant=default on a screen. The others are outline, secondary or ghost.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/button/README.md"
     },
     {
       "node": "40:330",
       "name": "Code",
-      "specVersion": 1,
-      "description": "Technical text in Geist Mono. Code shows several lines, InlineCode a short value.\nUse for: technical content, such as a command, an API key or an error for support.\nNot for: anything else. Most apps never need it - Text.\nCode: Code from @vacuumlabs/mobile-ui.\nRules: MUST NOT be used for amounts, dates or names.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Technical text in Geist Mono. Code shows several lines, InlineCode a short value.\nUse for: technical content, such as a command, an API key or an error for support.\nNot for: anything else. Most apps never need it - Text.\nCode: Code from @vacuumlabs/mobile-ui.\nRules: MUST NOT be used for amounts, dates or names.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/code/README.md"
     },
     {
@@ -153,456 +153,456 @@
     {
       "node": "46:112",
       "name": "Checkbox",
-      "specVersion": 1,
-      "description": "An answer yes or no that is sent with a form. CheckboxGroup names several that belong together.\nUse for: agreeing with terms; choosing any number of a few options.\nNot for: a setting that applies at once - Switch; exactly one of several options - RadioButton; many options - Combobox with multiple.\nCode: Checkbox from @vacuumlabs/mobile-ui.\nRules: MUST NOT have an agreement checked in advance. SHOULD show the group’s question as visible text above it too.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "An answer yes or no that is sent with a form. CheckboxGroup names several that belong together.\nUse for: agreeing with terms; choosing any number of a few options.\nNot for: a setting that applies at once - Switch; exactly one of several options - RadioButton; many options - Combobox with multiple.\nCode: Checkbox from @vacuumlabs/mobile-ui.\nRules: MUST NOT have an agreement checked in advance. SHOULD show the group’s question as visible text above it too.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/checkbox/README.md"
     },
     {
       "node": "60:450",
       "name": "Switch",
-      "specVersion": 1,
-      "description": "Turns a setting on or off at once. SwitchGroup names several that belong together.\nUse for: settings, such as notifications or dark mode.\nNot for: an answer that is sent with a form - Checkbox; one of several options - RadioButton; a filter above a list - Chip.\nCode: Switch from @vacuumlabs/mobile-ui.\nRules: MUST apply the change at once, without a Save button. SHOULD use controlPosition=right in a list of settings.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Turns a setting on or off at once. SwitchGroup names several that belong together.\nUse for: settings, such as notifications or dark mode.\nNot for: an answer that is sent with a form - Checkbox; one of several options - RadioButton; a filter above a list - Chip.\nCode: Switch from @vacuumlabs/mobile-ui.\nRules: MUST apply the change at once, without a Save button. SHOULD use controlPosition=right in a list of settings.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/switch/README.md"
     },
     {
       "node": "65:326",
       "name": "RadioButton",
-      "specVersion": 1,
-      "description": "One answer out of two to four, all visible at once. It always lives in a RadioGroup.\nUse for: two to four options people should compare, such as ways of delivery.\nNot for: five to 15 options - Select; any number of options - Checkbox; on or off - Switch; changing the view above a list - ToggleGroup.\nCode: RadioButton from @vacuumlabs/mobile-ui.\nRules: MUST be inside a RadioGroup. SHOULD have the most common option chosen in advance, unless the choice costs money or gives consent.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "One answer out of two to four, all visible at once. It always lives in a RadioGroup.\nUse for: two to four options people should compare, such as ways of delivery.\nNot for: five to 15 options - Select; any number of options - Checkbox; on or off - Switch; changing the view above a list - ToggleGroup.\nCode: RadioButton from @vacuumlabs/mobile-ui.\nRules: MUST be inside a RadioGroup. SHOULD have the most common option chosen in advance, unless the choice costs money or gives consent.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/radio-button/README.md"
     },
     {
       "node": "81:141",
       "name": "InputOTP",
-      "specVersion": 1,
-      "description": "A short code from an SMS, an email or an authenticator app, one box for each digit.\nUse for: verifying a phone number or signing in with a code.\nNot for: passwords or codes with letters - Input; codes of an unknown length - Input.\nCode: InputOTP from @vacuumlabs/mobile-ui.\nRules: MUST offer Send again near it. SHOULD keep the wrong code and show errorText, so people can correct one digit.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A short code from an SMS, an email or an authenticator app, one box for each digit.\nUse for: verifying a phone number or signing in with a code.\nNot for: passwords or codes with letters - Input; codes of an unknown length - Input.\nCode: InputOTP from @vacuumlabs/mobile-ui.\nRules: MUST offer Send again near it. SHOULD keep the wrong code and show errorText, so people can correct one digit.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/input-otp/README.md"
     },
     {
       "node": "118:2690",
       "name": "Divider",
-      "specVersion": 1,
-      "description": "A thin line between things.\nUse for: between rows or sections that space alone does not separate.\nNot for: between rows of a group - ItemGroup has its own lines; between two ways in a form, with or - FieldSeparator.\nCode: Divider from @vacuumlabs/mobile-ui.\nRules: SHOULD try more space or a heading first. SHOULD NOT be after the last thing.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A thin line between things.\nUse for: between rows or sections that space alone does not separate.\nNot for: between rows of a group - ItemGroup has its own lines; between two ways in a form, with or - FieldSeparator.\nCode: Divider from @vacuumlabs/mobile-ui.\nRules: SHOULD try more space or a heading first. SHOULD NOT be after the last thing.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/divider/README.md"
     },
     {
       "node": "124:27",
       "name": "Toggle",
-      "specVersion": 1,
-      "description": "A button that stays pressed. ToggleGroup joins several and keeps one or more of them on.\nUse for: turning on a way of showing things, such as bold text or a grid; ToggleGroup: one of two to four short values that change the view at once, such as Day, Week, Month.\nNot for: a setting of the app - Switch; an answer in a form - RadioButton or Checkbox; filters above a list - Chip; parts of one screen - Tabs.\nCode: Toggle from @vacuumlabs/mobile-ui.\nRules: MUST NOT use it for settings or answers in a form. SHOULD have at most four options in a group.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A button that stays pressed. ToggleGroup joins several and keeps one or more of them on.\nUse for: turning on a way of showing things, such as bold text or a grid; ToggleGroup: one of two to four short values that change the view at once, such as Day, Week, Month.\nNot for: a setting of the app - Switch; an answer in a form - RadioButton or Checkbox; filters above a list - Chip; parts of one screen - Tabs.\nCode: Toggle from @vacuumlabs/mobile-ui.\nRules: MUST NOT use it for settings or answers in a form. SHOULD have at most four options in a group.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/toggle/README.md"
     },
     {
       "node": "183:74",
       "name": "Textarea",
-      "specVersion": 1,
-      "description": "Text of more than one line, such as a note or a message.\nUse for: notes, comments, messages, reasons.\nNot for: one line - Input.\nCode: Textarea from @vacuumlabs/mobile-ui.\nRules: MUST stay visible above the keyboard, in a screen that scrolls. SHOULD set max-h-40 or similar, so a long text does not push the button away.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Text of more than one line, such as a note or a message.\nUse for: notes, comments, messages, reasons.\nNot for: one line - Input.\nCode: Textarea from @vacuumlabs/mobile-ui.\nRules: MUST stay visible above the keyboard, in a screen that scrolls. SHOULD set max-h-40 or similar, so a long text does not push the button away.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/textarea/README.md"
     },
     {
       "node": "208:1701",
       "name": "Pagination",
-      "specVersion": 1,
-      "description": "Moving between numbered pages.\nUse for: results people return to by number, such as pages of a document.\nNot for: lists and feeds - load more while scrolling, with FlashList in the app; pictures - Carousel.\nCode: Pagination from @vacuumlabs/mobile-ui.\nRules: MUST NOT use it under an ordinary list. SHOULD scroll to the top after the page changes.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Moving between numbered pages.\nUse for: results people return to by number, such as pages of a document.\nNot for: lists and feeds - load more while scrolling, with FlashList in the app; pictures - Carousel.\nCode: Pagination from @vacuumlabs/mobile-ui.\nRules: MUST NOT use it under an ordinary list. SHOULD scroll to the top after the page changes.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/pagination/README.md"
     },
     {
       "node": "241:1368",
       "name": "Carousel",
-      "specVersion": 1,
-      "description": "Pictures or cards people swipe through.\nUse for: photos of one thing, a few equal suggestions.\nNot for: important content, because many people never swipe - Item rows or Card; dozens of pictures - FlashList in the app.\nCode: Carousel from @vacuumlabs/mobile-ui.\nRules: MUST NOT hide anything people need in a later slide. SHOULD have at most about ten slides.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Pictures or cards people swipe through.\nUse for: photos of one thing, a few equal suggestions.\nNot for: important content, because many people never swipe - Item rows or Card; dozens of pictures - FlashList in the app.\nCode: Carousel from @vacuumlabs/mobile-ui.\nRules: MUST NOT hide anything people need in a later slide. SHOULD have at most about ten slides.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/carousel/README.md"
     },
     {
       "node": "244:2831",
       "name": "BottomSheet",
-      "specVersion": 1,
-      "description": "A panel that slides up over the screen for a short task or a choice that belongs to that screen.\nUse for: filters, a form with a few fields, details of one thing; a short menu of actions, made of ActionItem rows.\nNot for: choosing a value in a form - Select, Combobox, DatePicker or TimePicker. They open their own sheet; a message without a choice - Alert on the screen; confirming what just happened - toast(); a long form or several steps - a normal screen.\nCode: BottomSheet from @vacuumlabs/mobile-ui.\nRules: MUST use BottomSheet for a panel over the screen, never Modal or @gorhom/bottom-sheet directly. MUST keep it mounted and change open.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A panel that slides up over the screen for a short task or a choice that belongs to that screen.\nUse for: filters, a form with a few fields, details of one thing; a short menu of actions, made of ActionItem rows.\nNot for: choosing a value in a form - Select, Combobox, DatePicker or TimePicker. They open their own sheet; a message without a choice - Alert on the screen; confirming what just happened - toast(); a long form or several steps - a normal screen.\nCode: BottomSheet from @vacuumlabs/mobile-ui.\nRules: MUST use BottomSheet for a panel over the screen, never Modal or @gorhom/bottom-sheet directly. MUST keep it mounted and change open.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/bottom-sheet/README.md"
     },
     {
       "node": "295:462",
       "name": "Skeleton",
-      "specVersion": 1,
-      "description": "Gray shapes in the place of content that is loading for the first time.\nUse for: the first loading of a screen whose layout is known.\nNot for: after an action - loading of Button; loading again what is already shown - keep the old content; an unknown layout - Spinner.\nCode: Skeleton from @vacuumlabs/mobile-ui.\nRules: MUST have the shape and number of rows of the real content, so nothing jumps. SHOULD NOT be shown for waits under about half a second.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Gray shapes in the place of content that is loading for the first time.\nUse for: the first loading of a screen whose layout is known.\nNot for: after an action - loading of Button; loading again what is already shown - keep the old content; an unknown layout - Spinner.\nCode: Skeleton from @vacuumlabs/mobile-ui.\nRules: MUST have the shape and number of rows of the real content, so nothing jumps. SHOULD NOT be shown for waits under about half a second.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/skeleton/README.md"
     },
     {
       "node": "296:4740",
       "name": "Progress",
-      "specVersion": 1,
-      "description": "Shows how much of something is done.\nUse for: uploads, downloads, steps with a known end, a used part of a limit.\nNot for: waiting of an unknown length - Spinner; the first loading of a screen - Skeleton; a value people set - Slider.\nCode: Progress from @vacuumlabs/mobile-ui.\nRules: MUST show real progress only. SHOULD offer Cancel for work longer than about 10 seconds.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Shows how much of something is done.\nUse for: uploads, downloads, steps with a known end, a used part of a limit.\nNot for: waiting of an unknown length - Spinner; the first loading of a screen - Skeleton; a value people set - Slider.\nCode: Progress from @vacuumlabs/mobile-ui.\nRules: MUST show real progress only. SHOULD offer Cancel for work longer than about 10 seconds.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/progress/README.md"
     },
     {
       "node": "325:388",
       "name": "Table",
-      "specVersion": 1,
-      "description": "Rows and columns of data people compare.\nUse for: two to four columns where the difference between rows matters, such as a list of fees.\nNot for: a list of things - Item. On a phone it is almost always better; a trend - a chart.\nCode: Table from @vacuumlabs/mobile-ui.\nRules: MUST propose rows of Item first and use Table only when people compare columns. SHOULD have at most four columns.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Rows and columns of data people compare.\nUse for: two to four columns where the difference between rows matters, such as a list of fees.\nNot for: a list of things - Item. On a phone it is almost always better; a trend - a chart.\nCode: Table from @vacuumlabs/mobile-ui.\nRules: MUST propose rows of Item first and use Table only when people compare columns. SHOULD have at most four columns.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/table/README.md"
     },
     {
       "node": "334:4051",
       "name": "DatePicker",
-      "specVersion": 2,
-      "description": "A date or a range of dates in a form. TimePicker does the same for a time.\nUse for: a date of an expense, a birthday, a period of a report; TimePicker: a time people choose freely, such as a reminder.\nNot for: booking, where seeing the free days helps - Calendar; a time from a few offered ones - TimePresets.\nCode: DatePicker from @vacuumlabs/mobile-ui.\nRules: MUST set min or max when some dates make no sense, such as a future birthday. SHOULD turn on monthAndYearSelector for dates years away.\nFull spec (v2) via the documentation link.",
+      "specVersion": 3,
+      "description": "A date or a range of dates in a form. TimePicker does the same for a time.\nUse for: a date of an expense, a birthday, a period of a report; TimePicker: a time people choose freely, such as a reminder.\nNot for: booking, where seeing the free days helps - Calendar; a time from a few offered ones - TimePresets.\nCode: DatePicker from @vacuumlabs/mobile-ui.\nRules: MUST set min or max when some dates make no sense, such as a future birthday. SHOULD turn on monthAndYearSelector for dates years away.\nFull spec (v3) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/date-picker/README.md"
     },
     {
       "node": "345:11530",
       "name": "Select",
-      "specVersion": 1,
-      "description": "A form field for choosing exactly one of about 5 to 15 known options.\nUse for: one value of a form: category, country from a short list, currency; the options do not need explaining or comparing.\nNot for: two to four options - RadioButton, which shows them all at once; more than about 15 options, or more than one choice - Combobox; on and off - Switch; a date or a time - DatePicker or TimePicker; a menu of actions - a BottomSheet with ActionItem rows.\nCode: Select from @vacuumlabs/mobile-ui.\nRules: MUST put a Select of a form inside a Field. MUST pass options as data, never as children.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A form field for choosing exactly one of about 5 to 15 known options.\nUse for: one value of a form: category, country from a short list, currency; the options do not need explaining or comparing.\nNot for: two to four options - RadioButton, which shows them all at once; more than about 15 options, or more than one choice - Combobox; on and off - Switch; a date or a time - DatePicker or TimePicker; a menu of actions - a BottomSheet with ActionItem rows.\nCode: Select from @vacuumlabs/mobile-ui.\nRules: MUST put a Select of a form inside a Field. MUST pass options as data, never as children.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/select/README.md"
     },
     {
       "node": "430:4114",
       "name": "Combobox",
-      "specVersion": 1,
-      "description": "Choosing one or more options from a long list, with search.\nUse for: more than about 15 options, such as countries, cities or people; several options from a longer list, with multiple.\nNot for: two to four options - RadioButton; five to 15 options - Select; a value that is not in the list - Input; searching the app - SearchBar.\nCode: Combobox from @vacuumlabs/mobile-ui.\nRules: MUST NOT use it for fewer than about six options. SHOULD put the most common options first, then the rest by the alphabet.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Choosing one or more options from a long list, with search.\nUse for: more than about 15 options, such as countries, cities or people; several options from a longer list, with multiple.\nNot for: two to four options - RadioButton; five to 15 options - Select; a value that is not in the list - Input; searching the app - SearchBar.\nCode: Combobox from @vacuumlabs/mobile-ui.\nRules: MUST NOT use it for fewer than about six options. SHOULD put the most common options first, then the rest by the alphabet.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/combobox/README.md"
     },
     {
       "node": "449:7467",
       "name": "ChartLegend",
-      "specVersion": 1,
-      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: ChartLegend from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: ChartLegend from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chart/README.md"
     },
     {
       "node": "449:7503",
       "name": "BarChart",
-      "specVersion": 1,
-      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: BarChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: BarChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chart/README.md"
     },
     {
       "node": "468:5645",
       "name": "Text",
-      "specVersion": 2,
-      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v2) via the documentation link.",
+      "specVersion": 3,
+      "description": "All text in the app, in the right Geist file for each weight.\nUse for: every text outside other components.\nNot for: a quotation, bullets or code - Blockquote, List, Code; Text that can be pressed - Button with variant=link.\nCode: Text from @vacuumlabs/mobile-ui.\nRules: MUST import Text from the library, never from react-native. MUST use color tokens such as text-muted-foreground.\nFull spec (v3) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/text/README.md"
     },
     {
       "node": "517:111675",
       "name": "AreaChart",
-      "specVersion": 1,
-      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: AreaChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: AreaChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chart/README.md"
     },
     {
       "node": "520:6888",
       "name": "LineChart",
-      "specVersion": 1,
-      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: LineChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: LineChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chart/README.md"
     },
     {
       "node": "523:7181",
       "name": "PieChart",
-      "specVersion": 1,
-      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: PieChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: PieChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chart/README.md"
     },
     {
       "node": "523:7880",
       "name": "PieChart",
-      "specVersion": 1,
-      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: PieChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: PieChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chart/README.md"
     },
     {
       "node": "523:8354",
       "name": "ChartTooltip",
-      "specVersion": 1,
-      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: ChartTooltip from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: ChartTooltip from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chart/README.md"
     },
     {
       "node": "523:9062",
       "name": "PieChart",
-      "specVersion": 1,
-      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: PieChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: PieChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chart/README.md"
     },
     {
       "node": "524:3257",
       "name": "RadarChart",
-      "specVersion": 1,
-      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: RadarChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: RadarChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chart/README.md"
     },
     {
       "node": "533:6153",
       "name": "RadialChart",
-      "specVersion": 1,
-      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: RadialChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: RadialChart from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chart/README.md"
     },
     {
       "node": "579:7003",
       "name": "ChartCard",
-      "specVersion": 1,
-      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: ChartCard from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Numbers where the shape says more than the figures.\nUse for: comparing things - BarChart, with long names orientation=horizontal; change over time - LineChart.\nNot for: one or two numbers - write them with Text; exact values people compare - Table; how much of a task is done - Progress.\nCode: ChartCard from @vacuumlabs/mobile-ui, part of Charts.\nRules: MUST pick the chart by the question it answers, as in When to use. MUST put every chart in a ChartCard or under its own heading.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chart/README.md"
     },
     {
       "node": "17100:10130",
       "name": "BadgeNumber",
-      "specVersion": 1,
-      "description": "A short status or category. BadgeNumber is a small count.\nUse for: one or two words about a thing: New, Paid, Pending; BadgeNumber: how many unread or waiting things there are.\nNot for: something to press - Chip or Button; a whole sentence - Alert.\nCode: BadgeNumber from @vacuumlabs/mobile-ui, part of Badge.\nRules: MUST keep one color for one status in the whole app. SHOULD have at most one badge in a row.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A short status or category. BadgeNumber is a small count.\nUse for: one or two words about a thing: New, Paid, Pending; BadgeNumber: how many unread or waiting things there are.\nNot for: something to press - Chip or Button; a whole sentence - Alert.\nCode: BadgeNumber from @vacuumlabs/mobile-ui, part of Badge.\nRules: MUST keep one color for one status in the whole app. SHOULD have at most one badge in a row.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/badge/README.md"
     },
     {
       "node": "17100:29935",
       "name": "Avatar",
-      "specVersion": 1,
-      "description": "A person or a team in a small circle. AvatarGroup shows several, overlapping.\nUse for: profiles, lists of people, comments, approvers.\nNot for: logos of services - BrandIcon from the icon sets; pictures of things - ItemMedia or AspectRatio.\nCode: Avatar from @vacuumlabs/mobile-ui.\nRules: MUST always have a fallbackText. SHOULD use one size in one list.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A person or a team in a small circle. AvatarGroup shows several, overlapping.\nUse for: profiles, lists of people, comments, approvers.\nNot for: logos of services - BrandIcon from the icon sets; pictures of things - ItemMedia or AspectRatio.\nCode: Avatar from @vacuumlabs/mobile-ui.\nRules: MUST always have a fallbackText. SHOULD use one size in one list.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/avatar/README.md"
     },
     {
       "node": "17100:83077",
       "name": "AvatarGroup",
-      "specVersion": 1,
-      "description": "A person or a team in a small circle. AvatarGroup shows several, overlapping.\nUse for: profiles, lists of people, comments, approvers.\nNot for: logos of services - BrandIcon from the icon sets; pictures of things - ItemMedia or AspectRatio.\nCode: AvatarGroup from @vacuumlabs/mobile-ui, part of Avatar.\nRules: MUST always have a fallbackText. SHOULD use one size in one list.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A person or a team in a small circle. AvatarGroup shows several, overlapping.\nUse for: profiles, lists of people, comments, approvers.\nNot for: logos of services - BrandIcon from the icon sets; pictures of things - ItemMedia or AspectRatio.\nCode: AvatarGroup from @vacuumlabs/mobile-ui, part of Avatar.\nRules: MUST always have a fallbackText. SHOULD use one size in one list.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/avatar/README.md"
     },
     {
       "node": "17179:197284",
       "name": "Calendar",
-      "specVersion": 1,
-      "description": "A month in which people choose a day or a range. TimePresets offers fixed times.\nUse for: bookings, where seeing the days next to each other helps; TimePresets: free times of the chosen day.\nNot for: a date in a form - DatePicker, which opens this in a sheet; a time people choose freely - TimePicker.\nCode: Calendar from @vacuumlabs/mobile-ui.\nRules: MUST take weekStartsOn and locale from the app, not from the defaults. SHOULD show the chosen date in words near the button that confirms it.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A month in which people choose a day or a range. TimePresets offers fixed times.\nUse for: bookings, where seeing the days next to each other helps; TimePresets: free times of the chosen day.\nNot for: a date in a form - DatePicker, which opens this in a sheet; a time people choose freely - TimePicker.\nCode: Calendar from @vacuumlabs/mobile-ui.\nRules: MUST take weekStartsOn and locale from the app, not from the defaults. SHOULD show the chosen date in words near the button that confirms it.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/calendar/README.md"
     },
     {
       "node": "17374:183180",
       "name": "Card",
-      "specVersion": 1,
-      "description": "Groups things that belong together.\nUse for: a summary, an offer, a small form.\nNot for: every row of a list - Item in an ItemGroup; a chart - ChartCard; a message - Alert.\nCode: Card from @vacuumlabs/mobile-ui.\nRules: MUST NOT be used for each row of a list. SHOULD be used only when space and a heading are not enough to show what belongs together.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Groups things that belong together.\nUse for: a summary, an offer, a small form.\nNot for: every row of a list - Item in an ItemGroup; a chart - ChartCard; a message - Alert.\nCode: Card from @vacuumlabs/mobile-ui.\nRules: MUST NOT be used for each row of a list. SHOULD be used only when space and a heading are not enough to show what belongs together.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/card/README.md"
     },
     {
       "node": "17382:13106",
       "name": "Slider",
-      "specVersion": 1,
-      "description": "Choosing an approximate number, or a range of two numbers, by dragging.\nUse for: volume, brightness, a price range in a filter.\nNot for: an exact number - Input with keyboardType=number-pad; two to four steps - ToggleGroup.\nCode: Slider from @vacuumlabs/mobile-ui.\nRules: MUST NOT use it for amounts of money people pay or send. SHOULD choose a step that gives at most about 50 positions.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Choosing an approximate number, or a range of two numbers, by dragging.\nUse for: volume, brightness, a price range in a filter.\nNot for: an exact number - Input with keyboardType=number-pad; two to four steps - ToggleGroup.\nCode: Slider from @vacuumlabs/mobile-ui.\nRules: MUST NOT use it for amounts of money people pay or send. SHOULD choose a step that gives at most about 50 positions.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/slider/README.md"
     },
     {
       "node": "18399:35018",
       "name": "TimePresets",
-      "specVersion": 1,
-      "description": "A month in which people choose a day or a range. TimePresets offers fixed times.\nUse for: bookings, where seeing the days next to each other helps; TimePresets: free times of the chosen day.\nNot for: a date in a form - DatePicker, which opens this in a sheet; a time people choose freely - TimePicker.\nCode: TimePresets from @vacuumlabs/mobile-ui, part of Calendar.\nRules: MUST take weekStartsOn and locale from the app, not from the defaults. SHOULD show the chosen date in words near the button that confirms it.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A month in which people choose a day or a range. TimePresets offers fixed times.\nUse for: bookings, where seeing the days next to each other helps; TimePresets: free times of the chosen day.\nNot for: a date in a form - DatePicker, which opens this in a sheet; a time people choose freely - TimePicker.\nCode: TimePresets from @vacuumlabs/mobile-ui, part of Calendar.\nRules: MUST take weekStartsOn and locale from the app, not from the defaults. SHOULD show the chosen date in words near the button that confirms it.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/calendar/README.md"
     },
     {
       "node": "18415:7484",
       "name": "TimePicker",
-      "specVersion": 2,
-      "description": "A date or a range of dates in a form. TimePicker does the same for a time.\nUse for: a date of an expense, a birthday, a period of a report; TimePicker: a time people choose freely, such as a reminder.\nNot for: booking, where seeing the free days helps - Calendar; a time from a few offered ones - TimePresets.\nCode: TimePicker from @vacuumlabs/mobile-ui, part of DatePicker.\nRules: MUST set min or max when some dates make no sense, such as a future birthday. SHOULD turn on monthAndYearSelector for dates years away.\nFull spec (v2) via the documentation link.",
+      "specVersion": 3,
+      "description": "A date or a range of dates in a form. TimePicker does the same for a time.\nUse for: a date of an expense, a birthday, a period of a report; TimePicker: a time people choose freely, such as a reminder.\nNot for: booking, where seeing the free days helps - Calendar; a time from a few offered ones - TimePresets.\nCode: TimePicker from @vacuumlabs/mobile-ui, part of DatePicker.\nRules: MUST set min or max when some dates make no sense, such as a future birthday. SHOULD turn on monthAndYearSelector for dates years away.\nFull spec (v3) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/date-picker/README.md"
     },
     {
       "node": "18482:48401",
       "name": "toast",
-      "specVersion": 1,
-      "description": "A short message that confirms what just happened and disappears by itself. It is a function, not a component.\nUse for: saved, sent, copied; deleted, with Undo.\nNot for: an error people must act on - Alert; an error of one field - errorText of Field; a decision - BottomSheet.\nCode: toast from @vacuumlabs/mobile-ui.\nRules: MUST offer Undo after deleting something that can be returned. MUST dismiss or replace a loading message when the work ends, also when it fails.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A short message that confirms what just happened and disappears by itself. It is a function, not a component.\nUse for: saved, sent, copied; deleted, with Undo.\nNot for: an error people must act on - Alert; an error of one field - errorText of Field; a decision - BottomSheet.\nCode: toast from @vacuumlabs/mobile-ui.\nRules: MUST offer Undo after deleting something that can be returned. MUST dismiss or replace a loading message when the work ends, also when it fails.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/toast/README.md"
     },
     {
       "node": "18597:81811",
       "name": "ScrollArea",
-      "specVersion": 1,
-      "description": "A bordered frame with its own scrolling.\nUse for: a row of small things that scrolls sideways.\nNot for: a whole screen - ScrollView from React Native, or Screen in the sample app; long lists - FlashList in the app; pictures that stop one by one - Carousel.\nCode: ScrollArea from @vacuumlabs/mobile-ui.\nRules: MUST NOT be the main scrolling of a screen. SHOULD be horizontal.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A bordered frame with its own scrolling.\nUse for: a row of small things that scrolls sideways.\nNot for: a whole screen - ScrollView from React Native, or Screen in the sample app; long lists - FlashList in the app; pictures that stop one by one - Carousel.\nCode: ScrollArea from @vacuumlabs/mobile-ui.\nRules: MUST NOT be the main scrolling of a screen. SHOULD be horizontal.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/scroll-area/README.md"
     },
     {
       "node": "18597:81812",
       "name": "ScrollArea",
-      "specVersion": 1,
-      "description": "A bordered frame with its own scrolling.\nUse for: a row of small things that scrolls sideways.\nNot for: a whole screen - ScrollView from React Native, or Screen in the sample app; long lists - FlashList in the app; pictures that stop one by one - Carousel.\nCode: ScrollArea from @vacuumlabs/mobile-ui.\nRules: MUST NOT be the main scrolling of a screen. SHOULD be horizontal.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A bordered frame with its own scrolling.\nUse for: a row of small things that scrolls sideways.\nNot for: a whole screen - ScrollView from React Native, or Screen in the sample app; long lists - FlashList in the app; pictures that stop one by one - Carousel.\nCode: ScrollArea from @vacuumlabs/mobile-ui.\nRules: MUST NOT be the main scrolling of a screen. SHOULD be horizontal.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/scroll-area/README.md"
     },
     {
       "node": "18665:25956",
       "name": "Spinner",
-      "specVersion": 1,
-      "description": "Shows that something is happening and the length is unknown.\nUse for: short waits, usually 1 to 10 seconds; loading more rows at the end of a list.\nNot for: inside a button - loading of Button; the first loading of a screen with a known layout - Skeleton; a known length - Progress.\nCode: Spinner from @vacuumlabs/mobile-ui.\nRules: MUST be replaced by Alert when the waiting ends with a failure. SHOULD NOT cover a whole screen that already has content.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Shows that something is happening and the length is unknown.\nUse for: short waits, usually 1 to 10 seconds; loading more rows at the end of a list.\nNot for: inside a button - loading of Button; the first loading of a screen with a known layout - Skeleton; a known length - Progress.\nCode: Spinner from @vacuumlabs/mobile-ui.\nRules: MUST be replaced by Alert when the waiting ends with a failure. SHOULD NOT cover a whole screen that already has content.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/spinner/README.md"
     },
     {
       "node": "18672:2962",
       "name": "Empty",
-      "specVersion": 1,
-      "description": "Says why there is nothing to show and what to do next.\nUse for: an empty list, no search results, filters that match nothing.\nNot for: a request that failed - Alert with Try again; content that is still loading - Skeleton.\nCode: Empty from @vacuumlabs/mobile-ui.\nRules: MUST be handled for every list and every search. SHOULD offer one next step. After filtering it is Clear filters.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Says why there is nothing to show and what to do next.\nUse for: an empty list, no search results, filters that match nothing.\nNot for: a request that failed - Alert with Try again; content that is still loading - Skeleton.\nCode: Empty from @vacuumlabs/mobile-ui.\nRules: MUST be handled for every list and every search. SHOULD offer one next step. After filtering it is Clear filters.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/empty/README.md"
     },
     {
       "node": "18672:6043",
       "name": "ItemMedia",
-      "specVersion": 1,
-      "description": "A row with a picture, text and actions. ActionItem is the simple row that leads somewhere. The groups join them.\nUse for: Item: people, files, payments, settings with a switch; ActionItem: a menu or settings, where every row opens another screen.\nNot for: comparing several columns - Table; bullets in a text - List; an answer in a form - RadioButton, Checkbox.\nCode: ItemMedia from @vacuumlabs/mobile-ui, part of Item.\nRules: MUST use FlashList in the app for long lists, with Item as the row. MUST give an Item either onPress or actions that can be pressed.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A row with a picture, text and actions. ActionItem is the simple row that leads somewhere. The groups join them.\nUse for: Item: people, files, payments, settings with a switch; ActionItem: a menu or settings, where every row opens another screen.\nNot for: comparing several columns - Table; bullets in a text - List; an answer in a form - RadioButton, Checkbox.\nCode: ItemMedia from @vacuumlabs/mobile-ui, part of Item.\nRules: MUST use FlashList in the app for long lists, with Item as the row. MUST give an Item either onPress or actions that can be pressed.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/item/README.md"
     },
     {
       "node": "18672:198607",
       "name": "Item",
-      "specVersion": 1,
-      "description": "A row with a picture, text and actions. ActionItem is the simple row that leads somewhere. The groups join them.\nUse for: Item: people, files, payments, settings with a switch; ActionItem: a menu or settings, where every row opens another screen.\nNot for: comparing several columns - Table; bullets in a text - List; an answer in a form - RadioButton, Checkbox.\nCode: Item from @vacuumlabs/mobile-ui.\nRules: MUST use FlashList in the app for long lists, with Item as the row. MUST give an Item either onPress or actions that can be pressed.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A row with a picture, text and actions. ActionItem is the simple row that leads somewhere. The groups join them.\nUse for: Item: people, files, payments, settings with a switch; ActionItem: a menu or settings, where every row opens another screen.\nNot for: comparing several columns - Table; bullets in a text - List; an answer in a form - RadioButton, Checkbox.\nCode: Item from @vacuumlabs/mobile-ui.\nRules: MUST use FlashList in the app for long lists, with Item as the row. MUST give an Item either onPress or actions that can be pressed.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/item/README.md"
     },
     {
       "node": "18672:218902",
       "name": "ItemGroup",
-      "specVersion": 1,
-      "description": "A row with a picture, text and actions. ActionItem is the simple row that leads somewhere. The groups join them.\nUse for: Item: people, files, payments, settings with a switch; ActionItem: a menu or settings, where every row opens another screen.\nNot for: comparing several columns - Table; bullets in a text - List; an answer in a form - RadioButton, Checkbox.\nCode: ItemGroup from @vacuumlabs/mobile-ui, part of Item.\nRules: MUST use FlashList in the app for long lists, with Item as the row. MUST give an Item either onPress or actions that can be pressed.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A row with a picture, text and actions. ActionItem is the simple row that leads somewhere. The groups join them.\nUse for: Item: people, files, payments, settings with a switch; ActionItem: a menu or settings, where every row opens another screen.\nNot for: comparing several columns - Table; bullets in a text - List; an answer in a form - RadioButton, Checkbox.\nCode: ItemGroup from @vacuumlabs/mobile-ui, part of Item.\nRules: MUST use FlashList in the app for long lists, with Item as the row. MUST give an Item either onPress or actions that can be pressed.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/item/README.md"
     },
     {
       "node": "18672:224279",
       "name": "ButtonGroup",
-      "specVersion": 1,
-      "description": "Joins two to four short, related actions into one strip. InputButtonGroup joins an input with a button.\nUse for: a pair of opposite steps, such as minus and plus; an input with one action that uses its text, such as a discount code with Apply (InputButtonGroup).\nNot for: the main action of a screen - Button; choosing one of a few values - ToggleGroup; switching parts of a screen - Tabs; unit or symbol next to an input - Input with an addon.\nCode: ButtonGroup from @vacuumlabs/mobile-ui.\nRules: MUST NOT use it for choosing a value, because it does not say which one is chosen. SHOULD prefer one Button, and propose the group only when the actions are a pair.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Joins two to four short, related actions into one strip. InputButtonGroup joins an input with a button.\nUse for: a pair of opposite steps, such as minus and plus; an input with one action that uses its text, such as a discount code with Apply (InputButtonGroup).\nNot for: the main action of a screen - Button; choosing one of a few values - ToggleGroup; switching parts of a screen - Tabs; unit or symbol next to an input - Input with an addon.\nCode: ButtonGroup from @vacuumlabs/mobile-ui.\nRules: MUST NOT use it for choosing a value, because it does not say which one is chosen. SHOULD prefer one Button, and propose the group only when the actions are a pair.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/button-group/README.md"
     },
     {
       "node": "18672:226415",
       "name": "Input",
-      "specVersion": 1,
-      "description": "One line of text typed by a person. InputAddonButton is a small button inside it, InputCheck a mark that the value is right.\nUse for: names, emails, passwords, amounts, codes of any length.\nNot for: several lines - Textarea; a code from an SMS - InputOTP; searching - SearchInput; a date or time - DatePicker, TimePicker; a value from a list - Select.\nCode: Input from @vacuumlabs/mobile-ui.\nRules: MUST set keyboardType, and autoCapitalize=none for emails and codes. SHOULD set returnKeyType=next and move to the next field in onSubmitEditing.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "One line of text typed by a person. InputAddonButton is a small button inside it, InputCheck a mark that the value is right.\nUse for: names, emails, passwords, amounts, codes of any length.\nNot for: several lines - Textarea; a code from an SMS - InputOTP; searching - SearchInput; a date or time - DatePicker, TimePicker; a value from a list - Select.\nCode: Input from @vacuumlabs/mobile-ui.\nRules: MUST set keyboardType, and autoCapitalize=none for emails and codes. SHOULD set returnKeyType=next and move to the next field in onSubmitEditing.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/input/README.md"
     },
     {
       "node": "18684:15220",
       "name": "Field",
-      "specVersion": 1,
-      "description": "Gives a form control its label, help and error, on screen and for screen readers. FieldSeparator divides a form.\nUse for: around every input, select, combobox, date or time picker in a form; FieldSeparator: between two ways to do the same thing, such as signing in with email or with Google.\nNot for: around a checkbox, radio or switch, which have their own label - Checkbox, RadioButton, Switch; a problem of the whole form - Alert.\nCode: Field from @vacuumlabs/mobile-ui.\nRules: MUST put every text input, select and picker of a form in a Field. MUST show the error after leaving the field or sending the form, never while typing the first characters.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Gives a form control its label, help and error, on screen and for screen readers. FieldSeparator divides a form.\nUse for: around every input, select, combobox, date or time picker in a form; FieldSeparator: between two ways to do the same thing, such as signing in with email or with Google.\nNot for: around a checkbox, radio or switch, which have their own label - Checkbox, RadioButton, Switch; a problem of the whole form - Alert.\nCode: Field from @vacuumlabs/mobile-ui.\nRules: MUST put every text input, select and picker of a form in a Field. MUST show the error after leaving the field or sending the form, never while typing the first characters.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/field/README.md"
     },
     {
       "node": "18684:28064",
       "name": "CheckboxGroup",
-      "specVersion": 1,
-      "description": "An answer yes or no that is sent with a form. CheckboxGroup names several that belong together.\nUse for: agreeing with terms; choosing any number of a few options.\nNot for: a setting that applies at once - Switch; exactly one of several options - RadioButton; many options - Combobox with multiple.\nCode: CheckboxGroup from @vacuumlabs/mobile-ui, part of Checkbox.\nRules: MUST NOT have an agreement checked in advance. SHOULD show the group’s question as visible text above it too.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "An answer yes or no that is sent with a form. CheckboxGroup names several that belong together.\nUse for: agreeing with terms; choosing any number of a few options.\nNot for: a setting that applies at once - Switch; exactly one of several options - RadioButton; many options - Combobox with multiple.\nCode: CheckboxGroup from @vacuumlabs/mobile-ui, part of Checkbox.\nRules: MUST NOT have an agreement checked in advance. SHOULD show the group’s question as visible text above it too.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/checkbox/README.md"
     },
     {
       "node": "18684:180466",
       "name": "SwitchGroup",
-      "specVersion": 1,
-      "description": "Turns a setting on or off at once. SwitchGroup names several that belong together.\nUse for: settings, such as notifications or dark mode.\nNot for: an answer that is sent with a form - Checkbox; one of several options - RadioButton; a filter above a list - Chip.\nCode: SwitchGroup from @vacuumlabs/mobile-ui, part of Switch.\nRules: MUST apply the change at once, without a Save button. SHOULD use controlPosition=right in a list of settings.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Turns a setting on or off at once. SwitchGroup names several that belong together.\nUse for: settings, such as notifications or dark mode.\nNot for: an answer that is sent with a form - Checkbox; one of several options - RadioButton; a filter above a list - Chip.\nCode: SwitchGroup from @vacuumlabs/mobile-ui, part of Switch.\nRules: MUST apply the change at once, without a Save button. SHOULD use controlPosition=right in a list of settings.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/switch/README.md"
     },
     {
       "node": "18692:40391",
       "name": "FieldSeparator",
-      "specVersion": 1,
-      "description": "Gives a form control its label, help and error, on screen and for screen readers. FieldSeparator divides a form.\nUse for: around every input, select, combobox, date or time picker in a form; FieldSeparator: between two ways to do the same thing, such as signing in with email or with Google.\nNot for: around a checkbox, radio or switch, which have their own label - Checkbox, RadioButton, Switch; a problem of the whole form - Alert.\nCode: FieldSeparator from @vacuumlabs/mobile-ui, part of Field.\nRules: MUST put every text input, select and picker of a form in a Field. MUST show the error after leaving the field or sending the form, never while typing the first characters.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Gives a form control its label, help and error, on screen and for screen readers. FieldSeparator divides a form.\nUse for: around every input, select, combobox, date or time picker in a form; FieldSeparator: between two ways to do the same thing, such as signing in with email or with Google.\nNot for: around a checkbox, radio or switch, which have their own label - Checkbox, RadioButton, Switch; a problem of the whole form - Alert.\nCode: FieldSeparator from @vacuumlabs/mobile-ui, part of Field.\nRules: MUST put every text input, select and picker of a form in a Field. MUST show the error after leaving the field or sending the form, never while typing the first characters.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/field/README.md"
     },
     {
       "node": "18707:209306",
       "name": "InputButtonGroup",
-      "specVersion": 1,
-      "description": "Joins two to four short, related actions into one strip. InputButtonGroup joins an input with a button.\nUse for: a pair of opposite steps, such as minus and plus; an input with one action that uses its text, such as a discount code with Apply (InputButtonGroup).\nNot for: the main action of a screen - Button; choosing one of a few values - ToggleGroup; switching parts of a screen - Tabs; unit or symbol next to an input - Input with an addon.\nCode: InputButtonGroup from @vacuumlabs/mobile-ui, part of ButtonGroup.\nRules: MUST NOT use it for choosing a value, because it does not say which one is chosen. SHOULD prefer one Button, and propose the group only when the actions are a pair.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Joins two to four short, related actions into one strip. InputButtonGroup joins an input with a button.\nUse for: a pair of opposite steps, such as minus and plus; an input with one action that uses its text, such as a discount code with Apply (InputButtonGroup).\nNot for: the main action of a screen - Button; choosing one of a few values - ToggleGroup; switching parts of a screen - Tabs; unit or symbol next to an input - Input with an addon.\nCode: InputButtonGroup from @vacuumlabs/mobile-ui, part of ButtonGroup.\nRules: MUST NOT use it for choosing a value, because it does not say which one is chosen. SHOULD prefer one Button, and propose the group only when the actions are a pair.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/button-group/README.md"
     },
     {
       "node": "18707:214048",
       "name": "ToggleGroup",
-      "specVersion": 1,
-      "description": "A button that stays pressed. ToggleGroup joins several and keeps one or more of them on.\nUse for: turning on a way of showing things, such as bold text or a grid; ToggleGroup: one of two to four short values that change the view at once, such as Day, Week, Month.\nNot for: a setting of the app - Switch; an answer in a form - RadioButton or Checkbox; filters above a list - Chip; parts of one screen - Tabs.\nCode: ToggleGroup from @vacuumlabs/mobile-ui, part of Toggle.\nRules: MUST NOT use it for settings or answers in a form. SHOULD have at most four options in a group.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A button that stays pressed. ToggleGroup joins several and keeps one or more of them on.\nUse for: turning on a way of showing things, such as bold text or a grid; ToggleGroup: one of two to four short values that change the view at once, such as Day, Week, Month.\nNot for: a setting of the app - Switch; an answer in a form - RadioButton or Checkbox; filters above a list - Chip; parts of one screen - Tabs.\nCode: ToggleGroup from @vacuumlabs/mobile-ui, part of Toggle.\nRules: MUST NOT use it for settings or answers in a form. SHOULD have at most four options in a group.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/toggle/README.md"
     },
     {
       "node": "20880:8984",
       "name": "BottomNavigation",
-      "specVersion": 1,
-      "description": "Switches between the main sections of the app.\nUse for: three to five sections people switch between often.\nNot for: parts of one screen - Tabs; an action, such as New - FloatingButton; steps of a flow - TopBar with a way back.\nCode: BottomNavigation from @vacuumlabs/mobile-ui.\nRules: MUST have three to five items. SHOULD keep the labels visible. Icons alone are hard to guess.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Switches between the main sections of the app.\nUse for: three to five sections people switch between often.\nNot for: parts of one screen - Tabs; an action, such as New - FloatingButton; steps of a flow - TopBar with a way back.\nCode: BottomNavigation from @vacuumlabs/mobile-ui.\nRules: MUST have three to five items. SHOULD keep the labels visible. Icons alone are hard to guess.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/bottom-navigation/README.md"
     },
     {
       "node": "20937:20966",
       "name": "FloatingButton",
-      "specVersion": 1,
-      "description": "The one most important action of a screen, always within reach above the content.\nUse for: creating something new above a long list, such as a new message or expense.\nNot for: finishing a form - Button at the bottom of the screen; an action about one row - Button in the row; a destructive action - Button with variant=destructive; moving between sections - BottomNavigation.\nCode: FloatingButton from @vacuumlabs/mobile-ui.\nRules: MUST have at most one on a screen. MUST leave space under the last row of the content for it.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "The one most important action of a screen, always within reach above the content.\nUse for: creating something new above a long list, such as a new message or expense.\nNot for: finishing a form - Button at the bottom of the screen; an action about one row - Button in the row; a destructive action - Button with variant=destructive; moving between sections - BottomNavigation.\nCode: FloatingButton from @vacuumlabs/mobile-ui.\nRules: MUST have at most one on a screen. MUST leave space under the last row of the content for it.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/floating-button/README.md"
     },
     {
       "node": "20939:43855",
       "name": "TopBar",
-      "specVersion": 1,
-      "description": "The title of the screen, the way back and one or two actions.\nUse for: at the top of every screen, except full-screen pictures and the first steps of an app.\nNot for: moving between the main sections - BottomNavigation; the top of a search screen - SearchTopBar; the title inside a sheet - title of BottomSheet.\nCode: TopBar from @vacuumlabs/mobile-ui.\nRules: MUST have onBackPress on every screen that was opened from another one. MUST turn off the native header of the navigator.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "The title of the screen, the way back and one or two actions.\nUse for: at the top of every screen, except full-screen pictures and the first steps of an app.\nNot for: moving between the main sections - BottomNavigation; the top of a search screen - SearchTopBar; the title inside a sheet - title of BottomSheet.\nCode: TopBar from @vacuumlabs/mobile-ui.\nRules: MUST have onBackPress on every screen that was opened from another one. MUST turn off the native header of the navigator.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/top-bar/README.md"
     },
     {
       "node": "20956:23511",
       "name": "Textarea",
-      "specVersion": 1,
-      "description": "Text of more than one line, such as a note or a message.\nUse for: notes, comments, messages, reasons.\nNot for: one line - Input.\nCode: Textarea from @vacuumlabs/mobile-ui.\nRules: MUST stay visible above the keyboard, in a screen that scrolls. SHOULD set max-h-40 or similar, so a long text does not push the button away.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Text of more than one line, such as a note or a message.\nUse for: notes, comments, messages, reasons.\nNot for: one line - Input.\nCode: Textarea from @vacuumlabs/mobile-ui.\nRules: MUST stay visible above the keyboard, in a screen that scrolls. SHOULD set max-h-40 or similar, so a long text does not push the button away.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/textarea/README.md"
     },
     {
       "node": "20964:9862",
       "name": "SearchBar",
-      "specVersion": 1,
-      "description": "Searching. SearchInput is only the field, SearchBar adds Back or a text action, SearchTopBar is the top of a whole search screen.\nUse for: SearchTopBar: a screen that is only for searching; SearchBar: a row above a list.\nNot for: other text - Input; choosing from a long list in a form - Combobox, which has its own search.\nCode: SearchBar from @vacuumlabs/mobile-ui.\nRules: MUST show Empty when nothing is found, with the searched text in it. SHOULD search while typing, not only after pressing the key.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Searching. SearchInput is only the field, SearchBar adds Back or a text action, SearchTopBar is the top of a whole search screen.\nUse for: SearchTopBar: a screen that is only for searching; SearchBar: a row above a list.\nNot for: other text - Input; choosing from a long list in a form - Combobox, which has its own search.\nCode: SearchBar from @vacuumlabs/mobile-ui.\nRules: MUST show Empty when nothing is found, with the searched text in it. SHOULD search while typing, not only after pressing the key.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/search-bar/README.md"
     },
     {
       "node": "20964:9890",
       "name": "SearchTopBar",
-      "specVersion": 1,
-      "description": "Searching. SearchInput is only the field, SearchBar adds Back or a text action, SearchTopBar is the top of a whole search screen.\nUse for: SearchTopBar: a screen that is only for searching; SearchBar: a row above a list.\nNot for: other text - Input; choosing from a long list in a form - Combobox, which has its own search.\nCode: SearchTopBar from @vacuumlabs/mobile-ui, part of SearchBar.\nRules: MUST show Empty when nothing is found, with the searched text in it. SHOULD search while typing, not only after pressing the key.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Searching. SearchInput is only the field, SearchBar adds Back or a text action, SearchTopBar is the top of a whole search screen.\nUse for: SearchTopBar: a screen that is only for searching; SearchBar: a row above a list.\nNot for: other text - Input; choosing from a long list in a form - Combobox, which has its own search.\nCode: SearchTopBar from @vacuumlabs/mobile-ui, part of SearchBar.\nRules: MUST show Empty when nothing is found, with the searched text in it. SHOULD search while typing, not only after pressing the key.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/search-bar/README.md"
     },
     {
       "node": "20964:10806",
       "name": "SearchInput",
-      "specVersion": 1,
-      "description": "Searching. SearchInput is only the field, SearchBar adds Back or a text action, SearchTopBar is the top of a whole search screen.\nUse for: SearchTopBar: a screen that is only for searching; SearchBar: a row above a list.\nNot for: other text - Input; choosing from a long list in a form - Combobox, which has its own search.\nCode: SearchInput from @vacuumlabs/mobile-ui, part of SearchBar.\nRules: MUST show Empty when nothing is found, with the searched text in it. SHOULD search while typing, not only after pressing the key.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Searching. SearchInput is only the field, SearchBar adds Back or a text action, SearchTopBar is the top of a whole search screen.\nUse for: SearchTopBar: a screen that is only for searching; SearchBar: a row above a list.\nNot for: other text - Input; choosing from a long list in a form - Combobox, which has its own search.\nCode: SearchInput from @vacuumlabs/mobile-ui, part of SearchBar.\nRules: MUST show Empty when nothing is found, with the searched text in it. SHOULD search while typing, not only after pressing the key.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/search-bar/README.md"
     },
     {
       "node": "20975:15092",
       "name": "InputAddonButton",
-      "specVersion": 1,
-      "description": "One line of text typed by a person. InputAddonButton is a small button inside it, InputCheck a mark that the value is right.\nUse for: names, emails, passwords, amounts, codes of any length.\nNot for: several lines - Textarea; a code from an SMS - InputOTP; searching - SearchInput; a date or time - DatePicker, TimePicker; a value from a list - Select.\nCode: InputAddonButton from @vacuumlabs/mobile-ui, part of Input.\nRules: MUST set keyboardType, and autoCapitalize=none for emails and codes. SHOULD set returnKeyType=next and move to the next field in onSubmitEditing.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "One line of text typed by a person. InputAddonButton is a small button inside it, InputCheck a mark that the value is right.\nUse for: names, emails, passwords, amounts, codes of any length.\nNot for: several lines - Textarea; a code from an SMS - InputOTP; searching - SearchInput; a date or time - DatePicker, TimePicker; a value from a list - Select.\nCode: InputAddonButton from @vacuumlabs/mobile-ui, part of Input.\nRules: MUST set keyboardType, and autoCapitalize=none for emails and codes. SHOULD set returnKeyType=next and move to the next field in onSubmitEditing.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/input/README.md"
     },
     {
       "node": "20981:20594",
       "name": "ActionItem",
-      "specVersion": 1,
-      "description": "A row with a picture, text and actions. ActionItem is the simple row that leads somewhere. The groups join them.\nUse for: Item: people, files, payments, settings with a switch; ActionItem: a menu or settings, where every row opens another screen.\nNot for: comparing several columns - Table; bullets in a text - List; an answer in a form - RadioButton, Checkbox.\nCode: ActionItem from @vacuumlabs/mobile-ui, part of Item.\nRules: MUST use FlashList in the app for long lists, with Item as the row. MUST give an Item either onPress or actions that can be pressed.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A row with a picture, text and actions. ActionItem is the simple row that leads somewhere. The groups join them.\nUse for: Item: people, files, payments, settings with a switch; ActionItem: a menu or settings, where every row opens another screen.\nNot for: comparing several columns - Table; bullets in a text - List; an answer in a form - RadioButton, Checkbox.\nCode: ActionItem from @vacuumlabs/mobile-ui, part of Item.\nRules: MUST use FlashList in the app for long lists, with Item as the row. MUST give an Item either onPress or actions that can be pressed.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/item/README.md"
     },
     {
       "node": "20981:20757",
       "name": "ActionItemGroup",
-      "specVersion": 1,
-      "description": "A row with a picture, text and actions. ActionItem is the simple row that leads somewhere. The groups join them.\nUse for: Item: people, files, payments, settings with a switch; ActionItem: a menu or settings, where every row opens another screen.\nNot for: comparing several columns - Table; bullets in a text - List; an answer in a form - RadioButton, Checkbox.\nCode: ActionItemGroup from @vacuumlabs/mobile-ui, part of Item.\nRules: MUST use FlashList in the app for long lists, with Item as the row. MUST give an Item either onPress or actions that can be pressed.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A row with a picture, text and actions. ActionItem is the simple row that leads somewhere. The groups join them.\nUse for: Item: people, files, payments, settings with a switch; ActionItem: a menu or settings, where every row opens another screen.\nNot for: comparing several columns - Table; bullets in a text - List; an answer in a form - RadioButton, Checkbox.\nCode: ActionItemGroup from @vacuumlabs/mobile-ui, part of Item.\nRules: MUST use FlashList in the app for long lists, with Item as the row. MUST give an Item either onPress or actions that can be pressed.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/item/README.md"
     },
     {
       "node": "20987:1172",
       "name": "InputComplex",
-      "specVersion": 1,
-      "description": "A taller input with its label inside, for a few important values.\nUse for: a short form where each value deserves space, such as an amount or a card number.\nNot for: ordinary forms - Field with Input; long text - Textarea.\nCode: InputComplex from @vacuumlabs/mobile-ui.\nRules: MUST put the error in a Field without a label around it. SHOULD NOT have more than about four on a screen.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A taller input with its label inside, for a few important values.\nUse for: a short form where each value deserves space, such as an amount or a card number.\nNot for: ordinary forms - Field with Input; long text - Textarea.\nCode: InputComplex from @vacuumlabs/mobile-ui.\nRules: MUST put the error in a Field without a label around it. SHOULD NOT have more than about four on a screen.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/input-complex/README.md"
     },
     {
       "node": "21033:11758",
       "name": "Tabs",
-      "specVersion": 1,
-      "description": "Switching between parts of one screen.\nUse for: two to four views of the same thing, such as All and Unread.\nNot for: the main sections of the app - BottomNavigation; filters that can be combined - Chip; a value in a form - RadioButton or ToggleGroup.\nCode: Tabs from @vacuumlabs/mobile-ui.\nRules: MUST keep the scroll position and typed text of a part when people come back to it. SHOULD NOT have tabs inside tabs.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "Switching between parts of one screen.\nUse for: two to four views of the same thing, such as All and Unread.\nNot for: the main sections of the app - BottomNavigation; filters that can be combined - Chip; a value in a form - RadioButton or ToggleGroup.\nCode: Tabs from @vacuumlabs/mobile-ui.\nRules: MUST keep the scroll position and typed text of a part when people come back to it. SHOULD NOT have tabs inside tabs.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/tabs/README.md"
     },
     {
       "node": "21034:1080",
       "name": "Chip",
-      "specVersion": 1,
-      "description": "A small filter above a list that people turn on and off.\nUse for: filters above a list, such as Unpaid or This month; suggestions people can add with one tap.\nNot for: a status that cannot be pressed - Badge; parts of one screen - Tabs; an answer in a form - RadioButton or Checkbox; an action - Button.\nCode: Chip from @vacuumlabs/mobile-ui.\nRules: MUST pass selected and onSelectedChange together, or the chip never looks turned on. SHOULD show the number of results or an Empty after filtering, so people see what the filter did.\nFull spec (v1) via the documentation link.",
+      "specVersion": 2,
+      "description": "A small filter above a list that people turn on and off.\nUse for: filters above a list, such as Unpaid or This month; suggestions people can add with one tap.\nNot for: a status that cannot be pressed - Badge; parts of one screen - Tabs; an answer in a form - RadioButton or Checkbox; an action - Button.\nCode: Chip from @vacuumlabs/mobile-ui.\nRules: MUST pass selected and onSelectedChange together, or the chip never looks turned on. SHOULD show the number of results or an Empty after filtering, so people see what the filter did.\nFull spec (v2) via the documentation link.",
       "documentationLink": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/src/components/chip/README.md"
     }
   ]

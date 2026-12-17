@@ -4,10 +4,12 @@ import: "import { BottomNavigation } from '@vacuumlabs/mobile-ui'"
 group: Navigation
 figma-node: "20880:8984"
 aliases: tab bar, bottom tabs, main menu
-spec-version: 1
+spec-version: 2
 ---
 
 # BottomNavigation
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Switches between the main sections of the app.
@@ -54,6 +56,12 @@ Do NOT use: `tabs`, `badge`, `activeTab`, `onChange` — they don't exist.
 - MUST give every item a `label`, also with `showLabel={false}`. Checked by: TypeScript.
 - Screen readers read the label, "tab" and whether it is selected.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Opens the section of that tab. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens that tab. The component adds no keys of its own. |
+
 ## Content
 - One short word for each: "Home", "Expenses", "Profile".
 
@@ -77,12 +85,12 @@ Do NOT use: `tabs`, `badge`, `activeTab`, `onChange` — they don't exist.
 
 ## Agent rules
 - MUST have three to five items. Checked by: review (by hand).
-- SHOULD keep the labels visible. Icons alone are hard to guess.
+- SHOULD keep the labels visible. Icons alone are hard to guess. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Tabs instead when the parts belong to one screen.
 
-Not in this system: `TabBar`, `BottomTabs`, `NavigationMenu`, `Sidebar`, `HamburgerMenu` — use `BottomNavigation`, with the rest of the sections in an `ActionItemGroup` on the last one.
+Not in this system: `TabBar`, `BottomTabs`, `NavigationMenu`, `Sidebar`, `HamburgerMenu`, `TabNavigator` — use `BottomNavigation`, with the rest of the sections in an `ActionItemGroup` on the last one.
 
 Works with: `TopBar`, `FloatingButton`.

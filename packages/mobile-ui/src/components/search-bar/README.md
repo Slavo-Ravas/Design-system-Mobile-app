@@ -4,10 +4,12 @@ import: "import { SearchBar, SearchInput, SearchTopBar } from '@vacuumlabs/mobil
 group: Navigation
 figma-node: "20964:9862"
 aliases: search, search field, find, filter by text
-spec-version: 1
+spec-version: 2
 ---
 
 # SearchBar
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Searching. `SearchInput` is only the field, `SearchBar` adds Back or a text action, `SearchTopBar` is the top of a whole search screen.
@@ -101,8 +103,16 @@ Allowed values of Figma Scroll: false, true.
 - The cross is 16 points large with a touch area of 48.
 
 ## Accessibility
-- MUST have a `placeholder` or an `accessibilityLabel`. The placeholder is the name for screen readers. Checked by: review (by hand).
+- MUST have a `placeholder` or an `accessibilityLabel`. The placeholder is the name for screen readers. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
 - MUST translate `clearLabel` and `backLabel`. Checked by: review (by hand).
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Typing (on-screen keyboard) | Edits the value. The screen picks the keyboard with `keyboardType` or `inputMode` (`email-address`, `numeric`, `phone-pad`) and autofill with `textContentType` and `autoComplete`. |
+| Return (on-screen keyboard) | Labelled Search (`returnKeyType="search"`); calls `onSubmitEditing` of the screen. Results usually update while typing, so it only closes the keyboard. |
+| Double tap (VoiceOver, TalkBack) | On Clear: empties the field. On Back (`SearchBar`): calls `onBackPress`. On the action: calls `onActionPress`. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
 
 ## Content
 - The placeholder says what can be found: "Search expenses".
@@ -121,13 +131,13 @@ Allowed values of Figma Scroll: false, true.
 
 ## Agent rules
 - MUST show `Empty` when nothing is found, with the searched text in it. Checked by: review (by hand).
-- SHOULD search while typing, not only after pressing the key.
+- SHOULD search while typing, not only after pressing the key. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use TopBar instead when the screen has a title.
 - Use Combobox instead when people choose a value in a form.
 
-Not in this system: `SearchField`, `SearchHeader` — use `SearchInput` or `SearchTopBar`.
+Not in this system: `SearchField`, `SearchHeader`, `SearchBox`, `SearchInputField` — use `SearchInput` or `SearchTopBar`.
 
 Works with: `Chip` for filters under it, `Empty`.

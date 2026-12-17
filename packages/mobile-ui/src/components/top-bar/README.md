@@ -4,10 +4,12 @@ import: "import { TopBar } from '@vacuumlabs/mobile-ui'"
 group: Navigation
 figma-node: "20939:43855"
 aliases: header, nav bar, app bar, screen title, back button
-spec-version: 1
+spec-version: 2
 ---
 
 # TopBar
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 The title of the screen, the way back and one or two actions.
@@ -65,6 +67,13 @@ Do NOT use: `children`, `rightIcon`, `onBack`, `subtitle`, `transparent` — the
 - MUST give every action button an `accessibilityLabel`. Checked by: TypeScript.
 - The title is read as a heading.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | On Back: calls `onBackPress`. On the action or an icon: calls its `onPress`. |
+| Android Back, iOS swipe from the left edge | Handled by the router, not the bar. Pass `goBack()` as `onBackPress`, so the button and the gesture lead to the same place. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
 ## Content
 - Title: one to three words, the same as the row or button that led here.
 - `actionText`: one word, such as "Save" or "Edit".
@@ -84,12 +93,12 @@ Do NOT use: `children`, `rightIcon`, `onBack`, `subtitle`, `transparent` — the
 ## Agent rules
 - MUST have `onBackPress` on every screen that was opened from another one. Checked by: review (by hand).
 - MUST turn off the native header of the navigator. Checked by: review (by hand).
-- SHOULD use `Screen` in the sample app, which adds the bar and `scroll` by itself.
+- SHOULD use `Screen` in the sample app, which adds the bar and `scroll` by itself. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use SearchTopBar instead when the screen is for searching.
 
-Not in this system: `Header`, `NavBar`, `AppBar`, `NavigationBar` — use `TopBar`.
+Not in this system: `Header`, `NavBar`, `AppBar`, `NavigationBar`, `TopAppBar`, `ScreenHeader`, `TopNavigation` — use `TopBar`.
 
 Works with: `BottomNavigation`, `Avatar` in `left`.

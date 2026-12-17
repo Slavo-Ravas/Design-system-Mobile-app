@@ -4,10 +4,12 @@ import: "import { Calendar, TimePresets } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "17179:197284"
 aliases: month, booking, availability, date range, time slots
-spec-version: 1
+spec-version: 2
 ---
 
 # Calendar
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A month in which people choose a day or a range. `TimePresets` offers fixed times.
@@ -109,6 +111,12 @@ Allowed values of Figma State: default, hover, selected.
 - MUST pass `locale`, so the names of days are read in the language of the app. Checked by: review (by hand).
 - Screen readers read the whole date, its `extraText` and whether it is selected or cannot be chosen.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | On a day: chooses it. On the arrows: shows the previous or next month. On a time preset: chooses it. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and chooses that day or preset. The component adds no keys of its own. |
+
 ## Content
 - `extraText`: at most about five characters, such as "45 €".
 
@@ -126,7 +134,7 @@ Allowed values of Figma State: default, hover, selected.
 
 ## Agent rules
 - MUST take `weekStartsOn` and `locale` from the app, not from the defaults. Checked by: review (by hand).
-- SHOULD show the chosen date in words near the button that confirms it.
+- SHOULD show the chosen date in words near the button that confirms it. Checked by: review (by hand).
 
 ## Related
 Use instead:

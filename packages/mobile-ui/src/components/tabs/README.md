@@ -4,10 +4,12 @@ import: "import { Tabs } from '@vacuumlabs/mobile-ui'"
 group: Navigation
 figma-node: "21033:11758"
 aliases: segmented control, sections of a screen, views
-spec-version: 1
+spec-version: 2
 ---
 
 # Tabs
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Switching between parts of one screen.
@@ -59,7 +61,13 @@ Do NOT use: `children`, `defaultValue`, `content`, `"pills"` — they don't exis
 
 ## Accessibility
 - Screen readers read the label with the number, "tab" and whether it is selected.
-- SHOULD tell the same in the label when the meaning of an `icon` is not obvious.
+- SHOULD tell the same in the label when the meaning of an `icon` is not obvious. Checked by: review (by hand).
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Shows the part of that tab (`onValueChange`). |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens that tab. The component adds no keys of its own. |
 
 ## Content
 - One or two words, all of the same kind.
@@ -77,11 +85,11 @@ Do NOT use: `children`, `defaultValue`, `content`, `"pills"` — they don't exis
 
 ## Agent rules
 - MUST keep the scroll position and typed text of a part when people come back to it. Checked by: review (by hand).
-- SHOULD NOT have tabs inside tabs.
+- SHOULD NOT have tabs inside tabs. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use ToggleGroup instead when the choice changes how the same content looks.
 - Use Chip instead when several filters can be on.
 
-Not in this system: `TabsList`, `TabsTrigger`, `TabsContent`, `SegmentedControl` — use `Tabs` with `items` and show the content yourself.
+Not in this system: `TabsList`, `TabsTrigger`, `TabsContent`, `SegmentedControl`, `TabView`, `SegmentedTabs` — use `Tabs` with `items` and show the content yourself.

@@ -4,10 +4,12 @@ import: "import { Switch, SwitchGroup } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "60:450"
 aliases: toggle, on off, setting, preference
-spec-version: 1
+spec-version: 2
 ---
 
 # Switch
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Turns a setting on or off at once. `SwitchGroup` names several that belong together.
@@ -83,6 +85,12 @@ Do NOT use: `value`, `onValueChange`, `size`, `loading` — they don't exist.
 - MUST name a group with `accessibilityLabel`. Checked by: TypeScript.
 - Screen readers read the label, "switch" and whether it is on. The description is read as a hint.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Turns it on or off (`onCheckedChange`). |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and turns it on or off. The component adds no keys of its own. |
+
 ## Content
 - Name the thing, not the action: "Notifications", not "Turn on notifications".
 
@@ -102,11 +110,11 @@ Do NOT use: `value`, `onValueChange`, `size`, `loading` — they don't exist.
 
 ## Agent rules
 - MUST apply the change at once, without a Save button. Checked by: review (by hand).
-- SHOULD use `controlPosition="right"` in a list of settings.
+- SHOULD use `controlPosition="right"` in a list of settings. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Checkbox instead when the answer is sent with a form.
 - Use Toggle instead when it is a button in a toolbar.
 
-Not in this system: `SwitchItem`, `SettingsRow` — use `Switch` with `label` and `description`.
+Not in this system: `SwitchItem`, `SettingsRow`, `ToggleSwitch`, `SwitchField` — use `Switch` with `label` and `description`.

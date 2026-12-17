@@ -4,10 +4,12 @@ import: "import { Spinner } from '@vacuumlabs/mobile-ui'"
 group: Feedback
 figma-node: "18665:25956"
 aliases: loader, loading, activity indicator
-spec-version: 1
+spec-version: 2
 ---
 
 # Spinner
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Shows that something is happening and the length is unknown.
@@ -63,6 +65,9 @@ Do NOT use: `color`, `"small"`, `"large"`, `animating` — they don't exist.
 - MUST have an `accessibilityLabel` when nothing around it says that it is busy. Checked by: review (by hand).
 - Without a label screen readers skip it. That is right inside a control that already says it is busy.
 
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action. Screen readers hear that something is loading.
+
 ## Content
 - No text, or one line under it for waits over a few seconds: "Checking the payment".
 
@@ -79,11 +84,11 @@ Do NOT use: `color`, `"small"`, `"large"`, `animating` — they don't exist.
 
 ## Agent rules
 - MUST be replaced by `Alert` when the waiting ends with a failure. Checked by: review (by hand).
-- SHOULD NOT cover a whole screen that already has content.
+- SHOULD NOT cover a whole screen that already has content. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Skeleton instead when the layout of the content is known.
 - Use Progress instead when the length is known.
 
-Not in this system: `Loader`, `ActivityIndicator`, `LoadingIndicator` — use `Spinner`.
+Not in this system: `Loader`, `ActivityIndicator`, `LoadingIndicator`, `LoadingSpinner`, `CircularProgress` — use `Spinner`.

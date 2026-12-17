@@ -4,10 +4,12 @@ import: "import { Badge, BadgeNumber } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "26:169"
 aliases: status, tag, label, count, unread, notification dot
-spec-version: 1
+spec-version: 2
 ---
 
 # Badge
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A short status or category. `BadgeNumber` is a small count.
@@ -100,6 +102,9 @@ Allowed values of Figma Variant: default, secondary, outline, red-error, green-s
 - MUST say what a number counts, in `accessibilityLabel` or in the name of the row around it. Checked by: review (by hand).
 - White text on `success`, `pending`, `info` and `verified` is below the contrast minimum, as in Figma. Repeat what is essential elsewhere.
 
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action.
+
 ## Content
 - One or two words, the same word for the same status in the whole app.
 
@@ -117,12 +122,12 @@ Allowed values of Figma Variant: default, secondary, outline, red-error, green-s
 
 ## Agent rules
 - MUST keep one color for one status in the whole app. Checked by: review (by hand).
-- SHOULD have at most one badge in a row.
+- SHOULD have at most one badge in a row. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Chip instead when people turn it on and off.
 
-Not in this system: `Tag`, `Pill`, `StatusBadge`, `NotificationDot` — use `Badge` or `BadgeNumber`.
+Not in this system: `Tag`, `Pill`, `StatusBadge`, `NotificationDot`, `StatusPill` — use `Badge` or `BadgeNumber`.
 
 Works with: `Item`, `Tabs`, which has its own `badge`.

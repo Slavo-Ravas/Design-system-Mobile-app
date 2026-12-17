@@ -4,10 +4,12 @@ import: "import { Table } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "325:388"
 aliases: data table, grid, columns, invoice rows
-spec-version: 1
+spec-version: 2
 ---
 
 # Table
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Rows and columns of data people compare.
@@ -50,7 +52,10 @@ Do NOT use: `data`, `children`, `onRowPress`, `sortable`, `striped` — they don
 
 ## Accessibility
 - A row with only texts is read as one sentence: "Invoice: INV001, Amount: 250 €".
-- SHOULD return texts from `cell`. With a component inside, screen readers go cell by cell.
+- SHOULD return texts from `cell`. With a component inside, screen readers go cell by cell. Checked by: review (by hand).
+
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action. A wide table scrolls sideways with a swipe.
 
 ## Content
 - Headings of one word. Numbers on the right, with the same number of decimals.
@@ -74,7 +79,7 @@ Do NOT use: `data`, `children`, `onRowPress`, `sortable`, `striped` — they don
 
 ## Agent rules
 - MUST propose rows of `Item` first and use `Table` only when people compare columns. Checked by: review (by hand).
-- SHOULD have at most four columns.
+- SHOULD have at most four columns. Checked by: review (by hand).
 
 ## Related
 Use instead:

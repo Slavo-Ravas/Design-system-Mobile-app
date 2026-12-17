@@ -4,10 +4,12 @@ import: "import { Card } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "17374:183180"
 aliases: panel, box, tile, summary
-spec-version: 1
+spec-version: 2
 ---
 
 # Card
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Groups things that belong together.
@@ -50,6 +52,9 @@ Do NOT use: `onPress`, `variant`, `header`, `padding` — they don't exist.
 ## Accessibility
 - MUST announce its title as a heading. Checked by: test `card.test.tsx`.
 
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action. Content inside it, such as a `Button`, keeps its own input.
+
 ## Content
 - Title: two to four words. Description: one sentence.
 
@@ -68,11 +73,11 @@ Do NOT use: `onPress`, `variant`, `header`, `padding` — they don't exist.
 
 ## Agent rules
 - MUST NOT be used for each row of a list. Checked by: review (by hand).
-- SHOULD be used only when space and a heading are not enough to show what belongs together.
+- SHOULD be used only when space and a heading are not enough to show what belongs together. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Item instead when it is a row of a list.
 - Use ChartCard instead when there is a chart inside.
 
-Not in this system: `CardHeader`, `CardContent`, `CardFooter`, `CardTitle`, `CardDescription`, `Paper` — use `title`, `description`, `children` and `footer` of `Card`.
+Not in this system: `CardHeader`, `CardContent`, `CardFooter`, `CardTitle`, `CardDescription`, `Paper`, `CardView`, `Tile` — use `title`, `description`, `children` and `footer` of `Card`.

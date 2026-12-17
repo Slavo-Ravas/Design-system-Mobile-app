@@ -4,10 +4,12 @@ import: "import { Textarea } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "183:74"
 aliases: multiline input, message, note, comment
-spec-version: 1
+spec-version: 2
 ---
 
 # Textarea
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Text of more than one line, such as a note or a message.
@@ -58,7 +60,15 @@ Do NOT use: `resize`, `autoResize`, `leftAddon`, `rightAddon` — they don't exi
 - A press anywhere in the box starts typing, except on a button in an addon.
 
 ## Accessibility
-- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: review (by hand).
+- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Typing (on-screen keyboard) | Edits the value. The screen picks the keyboard with `keyboardType` or `inputMode` (`email-address`, `numeric`, `phone-pad`) and autofill with `textContentType` and `autoComplete`. |
+| Return (on-screen keyboard) | Adds a new line. It does not submit; the screen has a button for that. |
+| Tap on the field or its label area | Focuses the input and opens the keyboard. |
+| Inside a `BottomSheet` | The sheet rises above the keyboard and returns when the keyboard closes. |
 
 ## Content
 - The placeholder is an example of a good answer. A limit of length belongs in `description`.
@@ -78,12 +88,12 @@ Do NOT use: `resize`, `autoResize`, `leftAddon`, `rightAddon` — they don't exi
 
 ## Agent rules
 - MUST stay visible above the keyboard, in a screen that scrolls. Checked by: review (by hand).
-- SHOULD set `max-h-40` or similar, so a long text does not push the button away.
+- SHOULD set `max-h-40` or similar, so a long text does not push the button away. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Input instead when the answer is a few words.
 
-Not in this system: `TextArea`, `MultilineInput`, `RichTextEditor` — use `Textarea`.
+Not in this system: `TextArea`, `MultilineInput`, `RichTextEditor`, `TextAreaField`, `CommentInput` — use `Textarea`.
 
 Works with: `Field`, `InputAddonButton`.

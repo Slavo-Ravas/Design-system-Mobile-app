@@ -4,10 +4,12 @@ import: "import { Field, FieldSeparator } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "18684:15220"
 aliases: form field, label, helper text, error message, validation
-spec-version: 1
+spec-version: 2
 ---
 
 # Field
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Gives a form control its label, help and error, on screen and for screen readers. `FieldSeparator` divides a form.
@@ -63,9 +65,17 @@ Do NOT use: `error`, `helperText`, `required`, `hint`, `name` — they don't exi
 - The control has its own touch area. The link has a larger one around its text.
 
 ## Accessibility
-- MUST give every field a `label`. A placeholder disappears while typing and is not a label. Checked by: review (by hand).
+- MUST give every field a `label`. A placeholder disappears while typing and is not a label. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
 - MUST write the problem in `errorText`, not only color the control with `error`. Checked by: review (by hand).
 - The link is read as a link.
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | On the link: calls `onLinkPress`. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
+The field itself is not focusable; the control inside keeps its own input. Only the link (`linkText`) takes input.
 
 ## Content
 - Label: one to three words, a noun, without a colon: "Work email".
@@ -93,7 +103,7 @@ Do NOT use: `error`, `helperText`, `required`, `hint`, `name` — they don't exi
 ## Agent rules
 - MUST put every text input, select and picker of a form in a `Field`. Checked by: review (by hand).
 - MUST show the error after leaving the field or sending the form, never while typing the first characters. Checked by: review (by hand).
-- SHOULD keep the same space between all fields of a form.
+- SHOULD keep the same space between all fields of a form. Checked by: review (by hand).
 
 ## Related
 Use instead:

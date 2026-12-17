@@ -4,10 +4,12 @@ import: "import { RadioButton, RadioGroup } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "65:326"
 aliases: radio, single choice, option
-spec-version: 1
+spec-version: 2
 ---
 
 # RadioButton
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 One answer out of two to four, all visible at once. It always lives in a `RadioGroup`.
@@ -85,6 +87,12 @@ Do NOT use: `checked`, `onPress`, `name`, `selected` — they don't exist.
 - MUST have a `label` or an `accessibilityLabel` on every option. Checked by: TypeScript.
 - Screen readers read the label, "radio button" and whether it is chosen.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Chooses that option (`onValueChange`). |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and chooses that option. The component adds no keys of its own. |
+
 ## Content
 - Options of the same kind and about the same length. Put the explanation in `description`.
 
@@ -104,7 +112,7 @@ Do NOT use: `checked`, `onPress`, `name`, `selected` — they don't exist.
 
 ## Agent rules
 - MUST be inside a `RadioGroup`. Checked by: review (by hand).
-- SHOULD have the most common option chosen in advance, unless the choice costs money or gives consent.
+- SHOULD have the most common option chosen in advance, unless the choice costs money or gives consent. Checked by: review (by hand).
 
 ## Related
 Use instead:

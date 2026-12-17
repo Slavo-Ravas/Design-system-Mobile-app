@@ -4,10 +4,12 @@ import: "import { FloatingButton } from '@vacuumlabs/mobile-ui'"
 group: Actions
 figma-node: "20937:20966"
 aliases: FAB, floating action button, compose button, add button
-spec-version: 1
+spec-version: 2
 ---
 
 # FloatingButton
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 The one most important action of a screen, always within reach above the content.
@@ -61,7 +63,13 @@ Do NOT use: `icon`, `position`, `loading`, `size`, `variant` — they don't exis
 
 ## Accessibility
 - MUST give a button without text an `accessibilityLabel`, such as "New expense". Checked by: TypeScript.
-- SHOULD come after the content in the code, so it does not interrupt the reading order.
+- SHOULD come after the content in the code, so it does not interrupt the reading order. Checked by: review (by hand).
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Calls `onPress`. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
 
 ## Content
 - One or two words, a verb or "New" with a noun: "New expense".
@@ -81,7 +89,7 @@ Do NOT use: `icon`, `position`, `loading`, `size`, `variant` — they don't exis
 ## Agent rules
 - MUST have at most one on a screen. Checked by: review (by hand).
 - MUST leave space under the last row of the content for it. Checked by: review (by hand).
-- SHOULD NOT be on a screen with a form.
+- SHOULD NOT be on a screen with a form. Checked by: review (by hand).
 
 ## Related
 Use instead:

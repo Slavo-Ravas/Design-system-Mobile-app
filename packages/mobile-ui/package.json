@@ -9,7 +9,7 @@
     "build:theme": "node scripts/build-theme.mjs",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.figma.json",
     "build:icons": "node scripts/build-icon-sets.mjs",
-    "build:docs": "node scripts/build-components-index.mjs && node scripts/figma-nodes.mjs && node scripts/figma-docs.mjs && node scripts/figma-guidelines.mjs",
+    "build:docs": "node scripts/build-components-index.mjs && node scripts/build-components-json.mjs && node scripts/figma-nodes.mjs && node scripts/figma-docs.mjs && node scripts/figma-guidelines.mjs",
     "check:tokens": "node scripts/build-theme.mjs --check",
     "check:connect": "figma connect parse --exit-on-unreadable-files --skip-update-check > /dev/null",
     "check:specs": "node scripts/check-specs.mjs"

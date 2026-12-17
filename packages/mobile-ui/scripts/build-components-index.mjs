@@ -29,6 +29,7 @@ export function buildIndex() {
     'Tokens (colours, radius, type, shadows, each with its purpose): the readable table [tokens.md](tokens.md) with the',
     'class names, and the same as data in [tokens.json](../tokens/tokens.json) (W3C format). Which component to pick for',
     'which job: the "Choosing" table in `CLAUDE.md` and the design rules in `docs/design-rules/` (`project.config.json` says which file applies).',
+    'The same index as data, with every prop, allowed value, key and rule: [components.json](components.json).',
     '',
   ];
   for (const group of GROUPS) {

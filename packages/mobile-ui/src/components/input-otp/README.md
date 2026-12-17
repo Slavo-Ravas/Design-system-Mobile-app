@@ -4,10 +4,12 @@ import: "import { InputOTP } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "81:141"
 aliases: one-time code, verification code, PIN, SMS code, 2FA
-spec-version: 1
+spec-version: 2
 ---
 
 # InputOTP
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A short code from an SMS, an email or an authenticator app, one box for each digit.
@@ -59,8 +61,16 @@ Do NOT use: `maxLength`, `onChange`, `onChangeText`, `pattern` — they don't ex
 - A press on any box opens the keyboard. The boxes are one touch target.
 
 ## Accessibility
-- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: review (by hand).
+- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
 - Screen readers read one input, not six.
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Typing (on-screen keyboard) | Fills the slots. The numeric keyboard opens; anything but digits is ignored and typing stops at `length`. |
+| Code from a text message | Both systems offer it above the keyboard (`textContentType="oneTimeCode"`); one tap fills every slot. Pasting works the same. |
+| Delete (backspace) | Removes the last digit. |
+| The last digit | Calls `onComplete` with the whole code. |
 
 ## Content
 - Say where the code went: "We sent a code to +421 900 …".
@@ -80,7 +90,7 @@ Do NOT use: `maxLength`, `onChange`, `onChangeText`, `pattern` — they don't ex
 
 ## Agent rules
 - MUST offer "Send again" near it. Checked by: review (by hand).
-- SHOULD keep the wrong code and show `errorText`, so people can correct one digit.
+- SHOULD keep the wrong code and show `errorText`, so people can correct one digit. Checked by: review (by hand).
 
 ## Related
 Use instead:

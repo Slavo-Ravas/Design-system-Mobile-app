@@ -14,6 +14,7 @@ Import from `@vacuumlabs/mobile-ui`. Figma file: [VL Mobile Kit](https://www.fig
 Tokens (colours, radius, type, shadows, each with its purpose): the readable table [tokens.md](tokens.md) with the
 class names, and the same as data in [tokens.json](../tokens/tokens.json) (W3C format). Which component to pick for
 which job: the "Choosing" table in `CLAUDE.md` and the design rules in `docs/design-rules/` (`project.config.json` says which file applies).
+The same index as data, with every prop, allowed value, key and rule: [components.json](components.json).
 
 ## Setup
 
@@ -111,49 +112,49 @@ suggest the closest existing component.
 | Does not exist | Instead | Spec |
 |---|---|---|
 | `Collapsible`, `AccordionTrigger`, `AccordionContent`, `Disclosure` | use `Accordion` with `items` | [spec](../src/components/accordion/README.md) |
-| `Banner`, `AlertTitle`, `AlertDescription`, `InlineMessage`, `Callout` | use `Alert` with `title` and `description` | [spec](../src/components/alert/README.md) |
+| `Banner`, `AlertTitle`, `AlertDescription`, `InlineMessage`, `Callout`, `AlertBanner`, `AlertBox`, `InfoBanner`, `ErrorBanner`, `Notice` | use `Alert` with `title` and `description` | [spec](../src/components/alert/README.md) |
 | `ImageFrame`, `ResponsiveImage` | use `AspectRatio` with `Image` | [spec](../src/components/aspect-ratio/README.md) |
-| `AvatarImage`, `AvatarFallback`, `UserPicture` | use `source` and `fallbackText` of `Avatar` | [spec](../src/components/avatar/README.md) |
-| `Tag`, `Pill`, `StatusBadge`, `NotificationDot` | use `Badge` or `BadgeNumber` | [spec](../src/components/badge/README.md) |
+| `AvatarImage`, `AvatarFallback`, `UserPicture`, `ProfilePicture`, `UserAvatar` | use `source` and `fallbackText` of `Avatar` | [spec](../src/components/avatar/README.md) |
+| `Tag`, `Pill`, `StatusBadge`, `NotificationDot`, `StatusPill` | use `Badge` or `BadgeNumber` | [spec](../src/components/badge/README.md) |
 | `Quote`, `PullQuote` | use `Blockquote` | [spec](../src/components/blockquote/README.md) |
-| `TabBar`, `BottomTabs`, `NavigationMenu`, `Sidebar`, `HamburgerMenu` | use `BottomNavigation`, with the rest of the sections in an `ActionItemGroup` on the last one | [spec](../src/components/bottom-navigation/README.md) |
-| `Dialog`, `AlertDialog`, `Modal`, `Sheet`, `Drawer`, `ActionSheet`, `Popover` | use `BottomSheet`, or the system dialog for a confirmation | [spec](../src/components/bottom-sheet/README.md) |
-| `IconButton`, `LinkButton`, `PrimaryButton` | use `Button` with `version` or `variant` | [spec](../src/components/button/README.md) |
+| `TabBar`, `BottomTabs`, `NavigationMenu`, `Sidebar`, `HamburgerMenu`, `TabNavigator` | use `BottomNavigation`, with the rest of the sections in an `ActionItemGroup` on the last one | [spec](../src/components/bottom-navigation/README.md) |
+| `Dialog`, `AlertDialog`, `Modal`, `Sheet`, `Drawer`, `ActionSheet`, `Popover`, `BottomDrawer`, `SheetModal`, `BottomModal`, `ConfirmDialog` | use `BottomSheet`, or the system dialog for a confirmation | [spec](../src/components/bottom-sheet/README.md) |
+| `IconButton`, `LinkButton`, `PrimaryButton`, `TextButton`, `GhostButton`, `IconOnlyButton` | use `Button` with `version` or `variant` | [spec](../src/components/button/README.md) |
 | `SplitButton`, `ButtonBar` | use `Button`, with more choices in a `BottomSheet` | [spec](../src/components/button-group/README.md) |
 | `RangeCalendar`, `MonthPicker`, `TimeSlots` | use `Calendar` with `mode="range"`, and `TimePresets` | [spec](../src/components/calendar/README.md) |
-| `CardHeader`, `CardContent`, `CardFooter`, `CardTitle`, `CardDescription`, `Paper` | use `title`, `description`, `children` and `footer` of `Card` | [spec](../src/components/card/README.md) |
+| `CardHeader`, `CardContent`, `CardFooter`, `CardTitle`, `CardDescription`, `Paper`, `CardView`, `Tile` | use `title`, `description`, `children` and `footer` of `Card` | [spec](../src/components/card/README.md) |
 | `Slideshow`, `Swiper`, `CarouselContent`, `CarouselNext` | use `Carousel` with `CarouselItem` | [spec](../src/components/carousel/README.md) |
 | `Chart`, `DonutChart`, `ChartContainer`, `Sparkline`, `Gauge`, `ScatterChart` | use one of the six charts, `PieChart` with `variant="donut"` for a donut | [spec](../src/components/chart/README.md) |
-| `CheckboxItem`, `CheckList` | use `Checkbox` in a `CheckboxGroup` | [spec](../src/components/checkbox/README.md) |
-| `FilterChip`, `ChipGroup` | use `Chip` in a row | [spec](../src/components/chip/README.md) |
+| `CheckboxItem`, `CheckList`, `CheckboxField` | use `Checkbox` in a `CheckboxGroup` | [spec](../src/components/checkbox/README.md) |
+| `FilterChip`, `ChipGroup`, `FilterPill`, `ChoiceChip` | use `Chip` in a row | [spec](../src/components/chip/README.md) |
 | `CodeBlock`, `Kbd`, `Pre` | use `Code` or `InlineCode` | [spec](../src/components/code/README.md) |
-| `Autocomplete`, `MultiSelect`, `Command`, `TagInput` | use `Combobox`, with `multiple` for more choices | [spec](../src/components/combobox/README.md) |
-| `DateInput`, `DateTimePicker`, `DateRangePicker`, `TimeInput` | use `DatePicker` with `mode="range"`, and `TimePicker` next to it for a time | [spec](../src/components/date-picker/README.md) |
+| `Autocomplete`, `MultiSelect`, `Command`, `TagInput`, `SearchableSelect`, `AutocompleteInput` | use `Combobox`, with `multiple` for more choices | [spec](../src/components/combobox/README.md) |
+| `DateInput`, `DateTimePicker`, `DateRangePicker`, `TimeInput`, `DateField`, `DatePickerInput`, `TimeField` | use `DatePicker` with `mode="range"`, and `TimePicker` next to it for a time | [spec](../src/components/date-picker/README.md) |
 | `Separator`, `HorizontalRule` | use `Divider` | [spec](../src/components/divider/README.md) |
-| `EmptyState`, `NoResults`, `EmptyTitle` | use `Empty` with `title` and `description` | [spec](../src/components/empty/README.md) |
+| `EmptyState`, `NoResults`, `EmptyTitle`, `EmptyView` | use `Empty` with `title` and `description` | [spec](../src/components/empty/README.md) |
 | `FormField`, `FormItem`, `FormMessage`, `Label`, `HelperText`, `Tooltip` | use `Field` with `label`, `description` and `errorText` | [spec](../src/components/field/README.md) |
 | `FAB`, `FloatingActionButton`, `SpeedDial` | use `FloatingButton`, more choices go in a `BottomSheet` | [spec](../src/components/floating-button/README.md) |
 | `SvgIcon`, `IconSymbol`, `MaterialIcons`, `Ionicons` | use `Icon` with a Lucide icon | [spec](../src/components/icon/README.md) |
-| `TextInput`, `TextField`, `PasswordInput`, `NumberInput`, `InputGroup` | use `Input` with `secureTextEntry`, `keyboardType` or an addon | [spec](../src/components/input/README.md) |
+| `TextInput`, `TextField`, `PasswordInput`, `NumberInput`, `InputGroup`, `InputField`, `EmailInput`, `PasswordField` | use `Input` with `secureTextEntry`, `keyboardType` or an addon | [spec](../src/components/input/README.md) |
 | `FloatingLabelInput`, `AmountInput`, `CurrencyInput` | use `InputComplex` with `prefix` or `suffix` | [spec](../src/components/input-complex/README.md) |
 | `PinInput`, `OTPInput`, `CodeInput` | use `InputOTP` | [spec](../src/components/input-otp/README.md) |
-| `ListItem`, `ListRow`, `Cell`, `MenuItem`, `ItemTitle`, `ItemContent` | use `Item` or `ActionItem` | [spec](../src/components/item/README.md) |
+| `ListItem`, `ListRow`, `Cell`, `MenuItem`, `ItemTitle`, `ItemContent`, `ListTile`, `RowItem`, `SettingsItem` | use `Item` or `ActionItem` | [spec](../src/components/item/README.md) |
 | `BulletList`, `OrderedList`, `UnorderedList` | use `List`, with `ordered` for numbers | [spec](../src/components/list/README.md) |
 | `Breadcrumb`, `LoadMore` | use `TopBar` with a way back, and FlashList for loading more | [spec](../src/components/pagination/README.md) |
-| `ProgressBar`, `Stepper`, `ProgressCircle` | use `Progress`, or `RadialChart` with `max` for a ring | [spec](../src/components/progress/README.md) |
+| `ProgressBar`, `Stepper`, `ProgressCircle`, `ProgressIndicator`, `LinearProgress` | use `Progress`, or `RadialChart` with `max` for a ring | [spec](../src/components/progress/README.md) |
 | `ThemeProvider`, `ToastProvider`, `PortalHost` | `MobileUIProvider` does what is needed | [spec](../src/components/provider/README.md) |
 | `Radio`, `RadioGroupItem`, `RadioCard` | use `RadioButton`, with `box` for a card | [spec](../src/components/radio-button/README.md) |
 | `ScrollBar`, `ScrollContainer` | use `ScrollArea` | [spec](../src/components/scroll-area/README.md) |
-| `SearchField`, `SearchHeader` | use `SearchInput` or `SearchTopBar` | [spec](../src/components/search-bar/README.md) |
-| `SelectItem`, `SelectTrigger`, `SelectContent`, `Dropdown`, `DropdownMenu`, `Picker` | use `Select` with `options` | [spec](../src/components/select/README.md) |
-| `Shimmer`, `Placeholder`, `ContentLoader` | use `Skeleton` | [spec](../src/components/skeleton/README.md) |
+| `SearchField`, `SearchHeader`, `SearchBox`, `SearchInputField` | use `SearchInput` or `SearchTopBar` | [spec](../src/components/search-bar/README.md) |
+| `SelectItem`, `SelectTrigger`, `SelectContent`, `Dropdown`, `DropdownMenu`, `Picker`, `SelectField`, `DropdownSelect`, `SelectBox` | use `Select` with `options` | [spec](../src/components/select/README.md) |
+| `Shimmer`, `Placeholder`, `ContentLoader`, `SkeletonLoader`, `LoadingPlaceholder` | use `Skeleton` | [spec](../src/components/skeleton/README.md) |
 | `RangeSlider`, `Range` | use `Slider` with a pair in `value` | [spec](../src/components/slider/README.md) |
-| `Loader`, `ActivityIndicator`, `LoadingIndicator` | use `Spinner` | [spec](../src/components/spinner/README.md) |
-| `SwitchItem`, `SettingsRow` | use `Switch` with `label` and `description` | [spec](../src/components/switch/README.md) |
+| `Loader`, `ActivityIndicator`, `LoadingIndicator`, `LoadingSpinner`, `CircularProgress` | use `Spinner` | [spec](../src/components/spinner/README.md) |
+| `SwitchItem`, `SettingsRow`, `ToggleSwitch`, `SwitchField` | use `Switch` with `label` and `description` | [spec](../src/components/switch/README.md) |
 | `DataTable`, `DataGrid`, `TableRow`, `TableCell`, `TableHeader` | use `Table` with `columns` and `rows` | [spec](../src/components/table/README.md) |
-| `TabsList`, `TabsTrigger`, `TabsContent`, `SegmentedControl` | use `Tabs` with `items` and show the content yourself | [spec](../src/components/tabs/README.md) |
+| `TabsList`, `TabsTrigger`, `TabsContent`, `SegmentedControl`, `TabView`, `SegmentedTabs` | use `Tabs` with `items` and show the content yourself | [spec](../src/components/tabs/README.md) |
 | `Heading`, `Typography`, `Title`, `Paragraph`, `Caption` | use `Text` with `variant` | [spec](../src/components/text/README.md) |
-| `TextArea`, `MultilineInput`, `RichTextEditor` | use `Textarea` | [spec](../src/components/textarea/README.md) |
-| `Toast`, `Toaster`, `Snackbar`, `Sonner`, `useToast` | use `toast()`. `MobileUIProvider` draws it | [spec](../src/components/toast/README.md) |
-| `ToggleButton`, `ToggleGroupItem` | use `Toggle`, or `options` of `ToggleGroup` | [spec](../src/components/toggle/README.md) |
-| `Header`, `NavBar`, `AppBar`, `NavigationBar` | use `TopBar` | [spec](../src/components/top-bar/README.md) |
+| `TextArea`, `MultilineInput`, `RichTextEditor`, `TextAreaField`, `CommentInput` | use `Textarea` | [spec](../src/components/textarea/README.md) |
+| `Toast`, `Toaster`, `Snackbar`, `Sonner`, `useToast`, `ToastMessage`, `Notification`, `SnackbarMessage` | use `toast()`. `MobileUIProvider` draws it | [spec](../src/components/toast/README.md) |
+| `ToggleButton`, `ToggleGroupItem`, `ToggleChip` | use `Toggle`, or `options` of `ToggleGroup` | [spec](../src/components/toggle/README.md) |
+| `Header`, `NavBar`, `AppBar`, `NavigationBar`, `TopAppBar`, `ScreenHeader`, `TopNavigation` | use `TopBar` | [spec](../src/components/top-bar/README.md) |

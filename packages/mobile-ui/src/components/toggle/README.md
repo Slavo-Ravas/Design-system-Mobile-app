@@ -4,10 +4,12 @@ import: "import { Toggle, ToggleGroup } from '@vacuumlabs/mobile-ui'"
 group: Actions
 figma-node: "124:27"
 aliases: toggle button, formatting button, on off button, option buttons
-spec-version: 1
+spec-version: 2
 ---
 
 # Toggle
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A button that stays pressed. `ToggleGroup` joins several and keeps one or more of them on.
@@ -90,6 +92,12 @@ Allowed values of width: hug, fill.
 - MUST name the group with `accessibilityLabel`. Checked by: TypeScript.
 - MUST NOT change the label with the state, such as "Bold on". The state is read by itself. Checked by: review (by hand).
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Presses or releases it (`onPressedChange`); in a `ToggleGroup` chooses that item. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses or releases it. The component adds no keys of its own. |
+
 ## Content
 - One short word, or an icon everybody knows.
 
@@ -113,7 +121,7 @@ Allowed values of width: hug, fill.
 
 ## Agent rules
 - MUST NOT use it for settings or answers in a form. Checked by: review (by hand).
-- SHOULD have at most four options in a group.
+- SHOULD have at most four options in a group. Checked by: review (by hand).
 
 ## Related
 Use instead:
@@ -121,4 +129,4 @@ Use instead:
 - Use Tabs instead when each option has its own content.
 - Use Select instead when there are five options or more.
 
-Not in this system: `ToggleButton`, `ToggleGroupItem` — use `Toggle`, or `options` of `ToggleGroup`.
+Not in this system: `ToggleButton`, `ToggleGroupItem`, `ToggleChip` — use `Toggle`, or `options` of `ToggleGroup`.

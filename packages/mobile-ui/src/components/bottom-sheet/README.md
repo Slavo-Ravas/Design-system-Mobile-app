@@ -4,10 +4,12 @@ import: "import { BottomSheet, BottomSheetFooter } from '@vacuumlabs/mobile-ui'"
 group: Feedback
 figma-node: "244:2831"
 aliases: sheet, drawer, modal, dialog, action sheet, slide-up panel
-spec-version: 1
+spec-version: 2
 ---
 
 # BottomSheet
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A panel that slides up over the screen for a short task or a choice that belongs to that screen.
@@ -83,6 +85,16 @@ Do NOT use: `isOpen`, `visible`, `onClose`, `snapPoints`, `description`, `trigge
 - MUST translate `closeLabel` in an app that is not in English. Checked by: review (by hand).
 - VoiceOver closes it with the two-finger scrub, Android with Back.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Android Back | Closes the sheet (`onOpenChange(false)`) and does not leave the screen. |
+| VoiceOver escape (two-finger Z) | Closes the sheet. |
+| Drag down, tap outside | Close the sheet. Without `title` screen readers reach the area outside as a close button (`closeLabel`). |
+| Double tap (VoiceOver, TalkBack) | On the close button (with `title`): closes the sheet. |
+| On-screen keyboard | A field inside keeps above it; the sheet returns when the keyboard closes. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses what is inside. The component adds no keys of its own. |
+
 ## Content
 - The title names the task in one to three words: "Filter", "Add a note".
 - The last button repeats it as a verb: "Apply", "Add note".
@@ -117,14 +129,14 @@ Do NOT use: `isOpen`, `visible`, `onClose`, `snapPoints`, `description`, `trigge
 - MUST use `BottomSheet` for a panel over the screen, never `Modal` or `@gorhom/bottom-sheet` directly. Checked by: review (by hand).
 - MUST keep it mounted and change `open`. Checked by: review (by hand).
 - MUST set `open` to `false` before navigating away. Checked by: review (by hand).
-- SHOULD have at most two buttons in the footer, the main one last.
-- SHOULD NOT open a sheet from a sheet. `Select`, `Combobox`, `DatePicker` and `TimePicker` inside are fine.
+- SHOULD have at most two buttons in the footer, the main one last. Checked by: review (by hand).
+- SHOULD NOT open a sheet from a sheet. `Select`, `Combobox`, `DatePicker` and `TimePicker` inside are fine. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Select instead when people choose one value for a form.
 - Use Alert instead when there is only a message.
 
-Not in this system: `Dialog`, `AlertDialog`, `Modal`, `Sheet`, `Drawer`, `ActionSheet`, `Popover` — use `BottomSheet`, or the system dialog for a confirmation.
+Not in this system: `Dialog`, `AlertDialog`, `Modal`, `Sheet`, `Drawer`, `ActionSheet`, `Popover`, `BottomDrawer`, `SheetModal`, `BottomModal`, `ConfirmDialog` — use `BottomSheet`, or the system dialog for a confirmation.
 
 Works with: `Button`, `Field`, `ActionItem`.

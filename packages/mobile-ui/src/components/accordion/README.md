@@ -4,10 +4,12 @@ import: "import { Accordion } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "22:1330"
 aliases: FAQ, collapsible, expandable, show more, details
-spec-version: 1
+spec-version: 2
 ---
 
 # Accordion
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Questions that open to show their answer.
@@ -52,6 +54,12 @@ Do NOT use: `children`, `type`, `collapsible`, `value`, `title` — they don't e
 - Screen readers read the label, "button" and whether it is open. Closed content is skipped.
 - MUST NOT hide an error or a required field in a closed item. Checked by: review (by hand).
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Opens or closes the section of that header. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
 ## Content
 - The label is a question or a clear topic, so people know what opens.
 
@@ -73,7 +81,7 @@ Do NOT use: `children`, `type`, `collapsible`, `value`, `title` — they don't e
 
 ## Agent rules
 - MUST NOT be put inside another `Accordion`. Checked by: review (by hand).
-- SHOULD have at least two items.
+- SHOULD have at least two items. Checked by: review (by hand).
 
 ## Related
 Use instead:

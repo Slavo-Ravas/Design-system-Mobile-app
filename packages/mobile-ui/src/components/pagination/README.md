@@ -4,10 +4,12 @@ import: "import { Pagination } from '@vacuumlabs/mobile-ui'"
 group: Navigation
 figma-node: "208:1701"
 aliases: pages, page numbers, next page
-spec-version: 1
+spec-version: 2
 ---
 
 # Pagination
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Moving between numbered pages.
@@ -54,6 +56,12 @@ Do NOT use: `total`, `currentPage`, `pageSize`, `siblingCount` — they don't ex
 - MUST translate `previousLabel`, `nextLabel` and `formatPage`. Checked by: review (by hand).
 - Screen readers read "Page 2 of 10, button, selected".
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | On a number: opens that page. On Previous or Next: the page before or after. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens that page. The component adds no keys of its own. |
+
 ## Content
 - Only numbers. With `showLabels` one word at each side.
 
@@ -69,7 +77,7 @@ Do NOT use: `total`, `currentPage`, `pageSize`, `siblingCount` — they don't ex
 
 ## Agent rules
 - MUST NOT use it under an ordinary list. Checked by: review (by hand).
-- SHOULD scroll to the top after the page changes.
+- SHOULD scroll to the top after the page changes. Checked by: review (by hand).
 
 ## Related
 Use instead:

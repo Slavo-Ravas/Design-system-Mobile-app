@@ -4,10 +4,12 @@ import: "import { AspectRatio } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "28:1540"
 aliases: picture frame, image ratio, video frame, 16:9
-spec-version: 1
+spec-version: 2
 ---
 
 # AspectRatio
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Keeps the shape of a picture or video while its width changes.
@@ -63,7 +65,10 @@ Do NOT use: `source`, `width`, `height`, `aspectRatio` — they don't exist.
 - It is not pressed.
 
 ## Accessibility
-- MUST have an `accessibilityLabel` on the picture inside when it says something. Checked by: review (by hand).
+- MUST have an `accessibilityLabel` on the picture inside when it says something. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
+
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action.
 
 ## Content
 - The main thing in the middle of the picture, because the edges may be cut.
@@ -82,7 +87,7 @@ Do NOT use: `source`, `width`, `height`, `aspectRatio` — they don't exist.
 
 ## Agent rules
 - MUST give the child `className="size-full"`. Checked by: review (by hand).
-- SHOULD use one ratio for all pictures in a list.
+- SHOULD use one ratio for all pictures in a list. Checked by: review (by hand).
 
 ## Related
 Not in this system: `ImageFrame`, `ResponsiveImage` — use `AspectRatio` with `Image`.

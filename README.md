@@ -20,7 +20,9 @@ in plain words and it does the technical work. **Agents:** [CLAUDE.md](CLAUDE.md
 |---|---|
 | `packages/mobile-ui` | The library: tokens and components |
 | `packages/mobile-ui/docs/components.md` | Every component with what it is for and a link to its spec (generated) |
+| `packages/mobile-ui/docs/components.json` | The same as data: props, allowed values, keys and rules with how they are checked (generated) |
 | `packages/mobile-ui/docs/tokens.md` | Every colour, size, radius and shadow with what it is for (generated) |
+| `llms.txt` | Where an agent or a documentation crawler starts: links to the index, tokens and every spec (generated) |
 | `apps/mobile` | The sample app, the component catalog and the screens that are measured against Figma |
 | `project.config.json` | Which project this copy is: name, Figma file, repository, app name and IDs |
 | `docs/design-rules/` | The design rules every new screen follows |

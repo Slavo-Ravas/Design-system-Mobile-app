@@ -5,10 +5,12 @@ group: Charts
 figma-node: "449:7503"
 aliases: graph, plot, bar, line, area, pie, donut, radar, gauge, statistics
 family: true
-spec-version: 1
+spec-version: 2
 ---
 
 # Charts
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Numbers where the shape says more than the figures.
@@ -284,7 +286,14 @@ Allowed values of Figma Type: basic, grid, label, text, shape, stacked.
 ## Accessibility
 - MUST have an `accessibilityLabel` that says what the chart shows. Screen readers read it with all values as one item. Checked by: TypeScript.
 - MUST NOT rely on color alone. Keep the legend or the labels. Checked by: review (by hand).
-- SHOULD say the main finding in words in `footerText`.
+- SHOULD say the main finding in words in `footerText`. Checked by: review (by hand).
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Tap a slice of `PieChart` | Calls `onActiveIndexChange` with its index. Screen readers read every value in the label instead. |
+
+Charts are not focusable: screen readers read every value in the label. Only a `PieChart` with `onActiveIndexChange` takes taps.
 
 ## Content
 - Title: what is measured. `footerText`: what follows from it, "Up by 5.2 % this month".
@@ -311,7 +320,7 @@ Allowed values of Figma Type: basic, grid, label, text, shape, stacked.
 ## Agent rules
 - MUST pick the chart by the question it answers, as in "When to use". Checked by: review (by hand).
 - MUST put every chart in a `ChartCard` or under its own heading. Checked by: review (by hand).
-- SHOULD have at most three series, and at most five slices with the rest as "Other".
+- SHOULD have at most three series, and at most five slices with the rest as "Other". Checked by: review (by hand).
 
 ## Related
 Use instead:

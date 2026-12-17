@@ -4,10 +4,12 @@ import: "import { Button } from '@vacuumlabs/mobile-ui'"
 group: Actions
 figma-node: "37:931"
 aliases: action button, CTA, submit button, icon button
-spec-version: 1
+spec-version: 2
 ---
 
 # Button
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Starts an action: save, send, confirm, or move to the next step.
@@ -94,8 +96,14 @@ Do NOT use: `children`, `title`, `icon`, `asChild`, `"primary"`, `"danger"`, `"s
 ## Accessibility
 - MUST give an icon button an `accessibilityLabel` that says what it does, such as "Delete". Checked by: TypeScript.
 - MUST NOT turn off font scaling or give the button a fixed height. Checked by: review (by hand).
-- SHOULD add an `accessibilityHint` only when the text alone does not explain the result.
+- SHOULD add an `accessibilityHint` only when the text alone does not explain the result. Checked by: review (by hand).
 - VoiceOver and TalkBack read the text, "button", and whether it is disabled or busy.
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Calls `onPress`. Nothing while `disabled` or `loading`. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
 
 ## Content
 - One to three words, a verb first, sentence case: "Save changes", "Send for approval". Not "OK" or "Yes".
@@ -117,10 +125,10 @@ Do NOT use: `children`, `title`, `icon`, `asChild`, `"primary"`, `"danger"`, `"s
 
 ## Agent rules
 - MUST use `Button` for every action, never `Pressable` with `Text`. Checked by: review (by hand).
-- SHOULD have one `variant="default"` on a screen. The others are `outline`, `secondary` or `ghost`.
+- SHOULD have one `variant="default"` on a screen. The others are `outline`, `secondary` or `ghost`. Checked by: review (by hand).
 - MUST set `loading` while the action runs, so it cannot be sent twice. Checked by: review (by hand).
-- SHOULD keep the submit button of a form enabled and show the errors after it is pressed.
-- SHOULD offer Undo in a `toast()` after deleting. If it cannot be undone, ask first with the system dialog, `Alert.alert` from React Native.
+- SHOULD keep the submit button of a form enabled and show the errors after it is pressed. Checked by: review (by hand).
+- SHOULD offer Undo in a `toast()` after deleting. If it cannot be undone, ask first with the system dialog, `Alert.alert` from React Native. Checked by: review (by hand).
 - MUST NOT change colors, height or rounding through `className`. Checked by: review (by hand).
 
 ## Related
@@ -129,6 +137,6 @@ Use instead:
 - Use ButtonGroup instead when two to four short actions of equal weight form one unit.
 - Use Toggle instead when the button stays pressed, such as Bold.
 
-Not in this system: `IconButton`, `LinkButton`, `PrimaryButton` — use `Button` with `version` or `variant`.
+Not in this system: `IconButton`, `LinkButton`, `PrimaryButton`, `TextButton`, `GhostButton`, `IconOnlyButton` — use `Button` with `version` or `variant`.
 
 Works with: `BottomSheetFooter`, `Card`, `Empty`.

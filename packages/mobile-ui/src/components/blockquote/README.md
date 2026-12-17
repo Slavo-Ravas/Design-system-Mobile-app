@@ -4,10 +4,12 @@ import: "import { Blockquote } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "26:245"
 aliases: quote, quotation, testimonial
-spec-version: 1
+spec-version: 2
 ---
 
 # Blockquote
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Somebody else's words, set apart from the text.
@@ -41,7 +43,10 @@ None.
 - It is not pressed.
 
 ## Accessibility
-- SHOULD have its author in a text next to it, because screen readers do not say that it is a quotation.
+- SHOULD have its author in a text next to it, because screen readers do not say that it is a quotation. Checked by: review (by hand).
+
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action.
 
 ## Content
 - One to three sentences. The author is written under it with `Text variant="muted"`.

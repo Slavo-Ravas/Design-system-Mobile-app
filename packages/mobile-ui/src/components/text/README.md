@@ -4,10 +4,12 @@ import: "import { Text } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "26:239"
 aliases: heading, title, paragraph, label, typography, caption
-spec-version: 2
+spec-version: 3
 ---
 
 # Text
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 All text in the app, in the right Geist file for each weight.
@@ -63,6 +65,9 @@ Do NOT use: `size`, `weight`, `color`, `as`, `"body"`, `"caption"`, `"title"` â€
 - MUST NOT pick a heading only for its size. Checked by: review (by hand).
 - MUST NOT set `allowFontScaling={false}`. Checked by: review (by hand).
 
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action.
+
 ## Content
 - Sentence case. No text in capital letters.
 
@@ -82,7 +87,7 @@ Do NOT use: `size`, `weight`, `color`, `as`, `"body"`, `"caption"`, `"title"` â€
 ## Agent rules
 - MUST import `Text` from the library, never from `react-native`. Checked by: review (by hand).
 - MUST use color tokens such as `text-muted-foreground`. Checked by: review (by hand).
-- SHOULD let text wrap. `numberOfLines` is for rows where the whole text is one press away.
+- SHOULD let text wrap. `numberOfLines` is for rows where the whole text is one press away. Checked by: review (by hand).
 
 ## Related
 Not in this system: `Heading`, `Typography`, `Title`, `Paragraph`, `Caption` â€” use `Text` with `variant`.
