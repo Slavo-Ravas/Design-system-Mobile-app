@@ -131,3 +131,18 @@ recipe in `docs/screen-recipes.md`. Nothing else in the file changed.
   and the switches of Settings (`Switch`es in a column instead of `Switch Group`).
 - The chart card of Overview hides the documentation header ("Chart / View docs") of `_Chart / Card`.
 - Inputs are 36 high here as in the library; the code draws them 48 (`FIGMA-FIXES.md`).
+
+## 2026-12-17 · Spec versions in the component descriptions (AI readiness report fixes)
+
+File: Mobile App Library (`9mpQpAPVTVY6FsxGdLL8Yu`). Saved version first: "Before: spec versions after the AI
+readiness report fixes" (`2433959483325224198`).
+
+| | Before | After |
+|---|---|---|
+| Last line of 82 component descriptions | `Full spec (v1)` (71), `Full spec (v2)` (11) | `Full spec (v2)`, `Full spec (v3)` for Text and DatePicker |
+| Documentation links | unchanged | unchanged |
+| Icon sets (5 nodes) | unchanged | unchanged |
+
+- Only the version line changed; the rest of each description already matched the specs. Each node was written only
+  when the result matched the hash of `docs/figma-descriptions.json`.
+- Read back: all 87 descriptions and links match the specs, none missing.
