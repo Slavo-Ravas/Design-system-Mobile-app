@@ -4,10 +4,12 @@ import: "import { Slider } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "17382:13106"
 aliases: range, range slider, volume, price range
-spec-version: 1
+spec-version: 2
 ---
 
 # Slider
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Choosing an approximate number, or a range of two numbers, by dragging.
@@ -60,6 +62,12 @@ Do NOT use: `defaultValue`, `minimumValue`, `maximumValue`, `onSlidingComplete`,
 - MUST show the value as text too. Checked by: review (by hand).
 - With a screen reader a swipe up or down moves it by one step, but at least by a twentieth of the range.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Drag the thumb | Changes the value by `step`. |
+| Swipe up or down (VoiceOver, TalkBack) | Raises or lowers the value by `step`, at least by a twentieth of the range. |
+
 ## Content
 - Write the value with its unit: "20 to 80 EUR".
 
@@ -83,7 +91,7 @@ Do NOT use: `defaultValue`, `minimumValue`, `maximumValue`, `onSlidingComplete`,
 
 ## Agent rules
 - MUST NOT use it for amounts of money people pay or send. Checked by: review (by hand).
-- SHOULD choose a `step` that gives at most about 50 positions.
+- SHOULD choose a `step` that gives at most about 50 positions. Checked by: review (by hand).
 
 ## Related
 Use instead:

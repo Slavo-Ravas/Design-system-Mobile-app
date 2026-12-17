@@ -4,10 +4,12 @@ import: "import { Divider } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "118:2690"
 aliases: separator, line, hr, rule
-spec-version: 1
+spec-version: 2
 ---
 
 # Divider
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A thin line between things.
@@ -48,6 +50,9 @@ Do NOT use: `color`, `thickness`, `label`, `inset` — they don't exist.
 ## Accessibility
 - MUST stay hidden from screen readers. Checked by: test `divider.test.tsx`.
 
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action.
+
 ## Content
 - None.
 
@@ -67,8 +72,8 @@ Do NOT use: `color`, `thickness`, `label`, `inset` — they don't exist.
 ```
 
 ## Agent rules
-- SHOULD try more space or a heading first.
-- SHOULD NOT be after the last thing.
+- SHOULD try more space or a heading first. Checked by: review (by hand).
+- SHOULD NOT be after the last thing. Checked by: review (by hand).
 
 ## Related
 Use instead:

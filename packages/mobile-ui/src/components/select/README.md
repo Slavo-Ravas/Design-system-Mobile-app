@@ -4,10 +4,12 @@ import: "import { Select } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "345:11530"
 aliases: dropdown, picker, option list, drop-down menu
-spec-version: 1
+spec-version: 2
 ---
 
 # Select
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A form field for choosing exactly one of about 5 to 15 known options.
@@ -67,9 +69,17 @@ Do NOT use: `children`, `defaultValue`, `onChange`, `label`, `open`, `multiple`,
 - The field and every option are at least 48 high.
 
 ## Accessibility
-- MUST have a name: a `Field` with a `label`, or `title`. Checked by: review (by hand).
+- MUST have a name: a `Field` with a `label`, or `title`. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
 - MUST translate `closeLabel` in an app that is not in English. Checked by: review (by hand).
 - VoiceOver and TalkBack read the name, the chosen option and whether the sheet is open. Options are read as radio buttons.
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Closes the keyboard and opens the sheet with the options. |
+| Double tap an option | Chooses it and closes the sheet. |
+| Android Back, VoiceOver escape (two-finger Z), drag down, tap outside | Closes the sheet without a change. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens the sheet. The component adds no keys of its own. |
 
 ## Content
 - Placeholder: "Choose" or "Choose a category". It never replaces the label.
@@ -93,7 +103,7 @@ Do NOT use: `children`, `defaultValue`, `onChange`, `label`, `open`, `multiple`,
 ## Agent rules
 - MUST put a Select of a form inside a `Field`. Checked by: review (by hand).
 - MUST pass options as data, never as children. Checked by: TypeScript.
-- SHOULD NOT use it for fewer than five options.
+- SHOULD NOT use it for fewer than five options. Checked by: review (by hand).
 - MUST NOT build an own menu from `BottomSheet` and rows for choosing a value. Checked by: review (by hand).
 
 ## Related
@@ -101,6 +111,6 @@ Use instead:
 - Use RadioButton instead when there are two to four options.
 - Use Combobox instead when people need to search, or choose more than one.
 
-Not in this system: `SelectItem`, `SelectTrigger`, `SelectContent`, `Dropdown`, `DropdownMenu`, `Picker` — use `Select` with `options`.
+Not in this system: `SelectItem`, `SelectTrigger`, `SelectContent`, `Dropdown`, `DropdownMenu`, `Picker`, `SelectField`, `DropdownSelect`, `SelectBox` — use `Select` with `options`.
 
 Works with: `Field`, `BottomSheet`.

@@ -4,10 +4,12 @@ import: "import { InputComplex } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "20987:1172"
 aliases: input with inner label, floating label, outlined input, amount input
-spec-version: 1
+spec-version: 2
 ---
 
 # InputComplex
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A taller input with its label inside, for a few important values.
@@ -62,7 +64,17 @@ Do NOT use: `description`, `errorText`, `variant`, `size` — they don't exist.
 
 ## Accessibility
 - MUST have a `label`. It also names the input for screen readers. Checked by: TypeScript.
-- SHOULD say the unit in the label when it matters, "Amount in EUR".
+- SHOULD say the unit in the label when it matters, "Amount in EUR". Checked by: review (by hand).
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Typing (on-screen keyboard) | Edits the value. The screen picks the keyboard with `keyboardType` or `inputMode` (`email-address`, `numeric`, `phone-pad`) and autofill with `textContentType` and `autoComplete`. |
+| Return (on-screen keyboard) | Its label and action come from the screen: `returnKeyType="next"` with `onSubmitEditing` that focuses the next field, `"done"` or `"go"` with one that submits. Without them Return closes the keyboard. |
+| Tap on the field or its label area | Focuses the input and opens the keyboard. |
+| Inside a `BottomSheet` | The sheet rises above the keyboard and returns when the keyboard closes. |
+| Double tap (VoiceOver, TalkBack) | Focuses the input. Buttons in `leftAddon` or `rightAddon` keep their own input. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and focuses the input. The component adds no keys of its own. |
 
 ## Content
 - Label: one to three words. Prefix and suffix: a symbol or a unit.
@@ -83,7 +95,7 @@ Do NOT use: `description`, `errorText`, `variant`, `size` — they don't exist.
 
 ## Agent rules
 - MUST put the error in a `Field` without a `label` around it. Checked by: review (by hand).
-- SHOULD NOT have more than about four on a screen.
+- SHOULD NOT have more than about four on a screen. Checked by: review (by hand).
 
 ## Related
 Use instead:

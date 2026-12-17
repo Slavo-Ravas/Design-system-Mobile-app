@@ -4,10 +4,12 @@ import: "import { DatePicker, TimePicker } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "334:4051"
 aliases: date field, date input, date range, birthday, time field
-spec-version: 2
+spec-version: 3
 ---
 
 # DatePicker
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A date or a range of dates in a form. `TimePicker` does the same for a time.
@@ -135,8 +137,17 @@ Allowed values of Figma State: default, hover, focus, disabled.
 - The box is at least 48 high.
 
 ## Accessibility
-- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: review (by hand).
+- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
 - MUST translate `doneLabel` and `closeLabel`. Checked by: review (by hand).
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Closes the keyboard and opens the calendar in a sheet (`DatePicker`), or the time wheels (`TimePicker`: a sheet on iOS, the system dialog on Android). |
+| Double tap a day | Chooses it and closes the sheet. With `mode="range"` the first day starts the range, the second ends it, and Done (`doneLabel`) closes the sheet. |
+| Swipe up or down on a time wheel (VoiceOver), then Done | Changes the hour or minute; Done saves the time and closes the sheet. |
+| Android Back, VoiceOver escape (two-finger Z), drag down, tap outside | Closes the sheet. A time not confirmed with Done is not saved. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens the picker. The component adds no keys of its own. |
 
 ## Content
 - The label names the date: "Date of the expense". The placeholder says what to do.
@@ -162,14 +173,14 @@ Allowed values of Figma State: default, hover, focus, disabled.
 
 ## Agent rules
 - MUST set `min` or `max` when some dates make no sense, such as a future birthday. Checked by: review (by hand).
-- SHOULD turn on `monthAndYearSelector` for dates years away.
-- SHOULD pass `locale` and `weekStartsOn` from the settings of the app.
+- SHOULD turn on `monthAndYearSelector` for dates years away. Checked by: review (by hand).
+- SHOULD pass `locale` and `weekStartsOn` from the settings of the app. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Calendar instead when the month has to stay visible on the screen.
 - Use TimePresets instead when only some times are free.
 
-Not in this system: `DateInput`, `DateTimePicker`, `DateRangePicker`, `TimeInput` — use `DatePicker` with `mode="range"`, and `TimePicker` next to it for a time.
+Not in this system: `DateInput`, `DateTimePicker`, `DateRangePicker`, `TimeInput`, `DateField`, `DatePickerInput`, `TimeField` — use `DatePicker` with `mode="range"`, and `TimePicker` next to it for a time.
 
 Works with: `Field`, `Calendar`.

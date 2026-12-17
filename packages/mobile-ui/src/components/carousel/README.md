@@ -4,10 +4,12 @@ import: "import { Carousel, CarouselItem } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "241:1368"
 aliases: gallery, slider, swipe, photos, slideshow
-spec-version: 1
+spec-version: 2
 ---
 
 # Carousel
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Pictures or cards people swipe through.
@@ -78,6 +80,13 @@ Do NOT use: `autoPlay`, `loop`, `data`, `renderItem`, `interval` — they don't 
 - MUST translate `formatPosition`, `previousLabel` and `nextLabel`. Checked by: review (by hand).
 - The new position is announced.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Swipe sideways | Moves to the previous or next slide. |
+| Double tap (VoiceOver, TalkBack) | On Previous or Next (`previousLabel`, `nextLabel`): moves one slide; the position between them updates. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
 ## Content
 - Every slide makes sense alone.
 
@@ -99,7 +108,7 @@ Do NOT use: `autoPlay`, `loop`, `data`, `renderItem`, `interval` — they don't 
 
 ## Agent rules
 - MUST NOT hide anything people need in a later slide. Checked by: review (by hand).
-- SHOULD have at most about ten slides.
+- SHOULD have at most about ten slides. Checked by: review (by hand).
 
 ## Related
 Use instead:

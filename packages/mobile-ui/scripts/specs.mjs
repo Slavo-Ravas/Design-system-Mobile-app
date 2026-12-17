@@ -27,7 +27,7 @@ export function readSpecs() {
       const end = part.indexOf('\n');
       sections[part.slice(0, end).trim()] = part.slice(end + 1).trim();
     }
-    specs.push({ folder, path, meta, sections });
+    specs.push({ folder, path, meta, sections, text });
   }
   return { specs, pending };
 }
@@ -40,3 +40,25 @@ export function notInSystem(spec) {
 
 /** Components a spec describes, from its `import` line. */
 export const partsOf = (spec) => spec.meta.import.match(/\{([^}]*)\}/)[1].split(',').map((part) => part.trim());
+
+/** Tables and "Allowed values" lists of "Variants & props", by component. A line with only `Name` starts the next one. */
+export function readProps(spec) {
+  const components = new Map();
+  const start = (name) => components.set(name, { rows: new Map(), lists: new Map() }).get(name);
+  let current = start(spec.meta.name);
+  let list;
+  for (const line of spec.sections['Variants & props'].split('\n')) {
+    const name = line.match(/^`([A-Z]\w+)`$/)?.[1];
+    const row = line.match(/^\| `(\w+)` \| `(.*?)` \|/);
+    const head = line.match(/^Allowed values of (Figma )?([^:]+): (.+)\.$/);
+    const value = line.match(/^- `([^`]+)` — .+/)?.[1];
+    if (name) current = start(name);
+    else if (row) current.rows.set(row[1], row[2].replace(/\\\|/g, '|'));
+    if (head) {
+      list = { inline: head[3].split(', '), values: [] };
+      current.lists.set((head[1] ?? '') + head[2], list);
+    } else if (value && list) list.values.push(value);
+    else list = undefined;
+  }
+  return components;
+}

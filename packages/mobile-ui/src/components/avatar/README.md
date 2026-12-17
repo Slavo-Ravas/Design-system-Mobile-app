@@ -4,10 +4,12 @@ import: "import { Avatar, AvatarGroup } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "17100:29935"
 aliases: profile picture, user photo, initials, people
-spec-version: 1
+spec-version: 2
 ---
 
 # Avatar
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A person or a team in a small circle. `AvatarGroup` shows several, overlapping.
@@ -75,8 +77,11 @@ Allowed values of size: 5, 6, 8, 10, 12.
 - It is not pressed. Put it in an `Item` with `onPress`.
 
 ## Accessibility
-- MUST have an `accessibilityLabel` when the name is not written next to it. Checked by: review (by hand).
+- MUST have an `accessibilityLabel` when the name is not written next to it. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
 - MUST be skipped without a label. Checked by: test `avatar.test.tsx`.
+
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action.
 
 ## Content
 - `fallbackText`: one or two capital letters.
@@ -95,9 +100,9 @@ Allowed values of size: 5, 6, 8, 10, 12.
 
 ## Agent rules
 - MUST always have a `fallbackText`. Checked by: TypeScript.
-- SHOULD use one size in one list.
+- SHOULD use one size in one list. Checked by: review (by hand).
 
 ## Related
-Not in this system: `AvatarImage`, `AvatarFallback`, `UserPicture` — use `source` and `fallbackText` of `Avatar`.
+Not in this system: `AvatarImage`, `AvatarFallback`, `UserPicture`, `ProfilePicture`, `UserAvatar` — use `source` and `fallbackText` of `Avatar`.
 
 Works with: `Item`, `TopBar`, `Empty`.

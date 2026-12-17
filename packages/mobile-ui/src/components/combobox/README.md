@@ -4,10 +4,12 @@ import: "import { Combobox } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "430:4114"
 aliases: searchable select, autocomplete, multi select, country picker, people picker
-spec-version: 1
+spec-version: 2
 ---
 
 # Combobox
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Choosing one or more options from a long list, with search.
@@ -73,8 +75,17 @@ Do NOT use: `onSearch`, `loading`, `creatable`, `label` — they don't exist.
 - The box is at least 48 high, and so are the options.
 
 ## Accessibility
-- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: review (by hand).
+- MUST have a `Field` with a `label` around it, or its own `accessibilityLabel`. Checked by: screen-reader check `scripts/a11y-check.mjs` and review (by hand).
 - MUST translate `searchPlaceholder`, `emptyText` and `closeLabel`. Checked by: review (by hand).
+
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Closes the keyboard and opens the sheet with a search field and the options. |
+| Typing in the search field | Filters the options. |
+| Double tap an option | Chooses it. Without `multiple` it also closes the keyboard and the sheet; with `multiple` it adds or removes it and the sheet stays open. |
+| Android Back, VoiceOver escape (two-finger Z), drag down, tap outside | Closes the sheet and clears the search. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and opens the sheet. The component adds no keys of its own. |
 
 ## Content
 - The placeholder says what to choose: "Choose a city".
@@ -97,7 +108,7 @@ Do NOT use: `onSearch`, `loading`, `creatable`, `label` — they don't exist.
 
 ## Agent rules
 - MUST NOT use it for fewer than about six options. Checked by: review (by hand).
-- SHOULD put the most common options first, then the rest by the alphabet.
+- SHOULD put the most common options first, then the rest by the alphabet. Checked by: review (by hand).
 
 ## Related
 Use instead:
@@ -105,6 +116,6 @@ Use instead:
 - Use RadioButton instead when there are 2 to 4 options.
 - Use CheckboxGroup instead when there are a few options and any number can be chosen.
 
-Not in this system: `Autocomplete`, `MultiSelect`, `Command`, `TagInput` — use `Combobox`, with `multiple` for more choices.
+Not in this system: `Autocomplete`, `MultiSelect`, `Command`, `TagInput`, `SearchableSelect`, `AutocompleteInput` — use `Combobox`, with `multiple` for more choices.
 
 Works with: `Field`.

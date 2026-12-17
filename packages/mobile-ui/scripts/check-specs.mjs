@@ -4,19 +4,22 @@ import { readdirSync, readFileSync } from 'node:fs';
 import ts from 'typescript';
 
 import { indexIsCurrent } from './build-components-index.mjs';
+import { componentsJsonIsCurrent } from './build-components-json.mjs';
 import { buildDescriptions, descriptionsAreCurrent } from './figma-docs.mjs';
 import { checkRules, unknownRuleIds } from './design-rules.mjs';
 import { fingerprintProblems } from './figma-fingerprints.mjs';
 import { nodesAreCurrent } from './figma-nodes.mjs';
 import { guidelineProblems } from './figma-guidelines.mjs';
-import { notInSystem, partsOf, PKG, readSpecs } from './specs.mjs';
+import { notInSystem, partsOf, PKG, readProps, readSpecs } from './specs.mjs';
 
 const SECTIONS = [
   'Purpose', 'When to use', 'When NOT to use', 'Anatomy', 'Variants & props', 'Invalid combinations', 'Behavior',
-  'Touch', 'Accessibility', 'Content', 'Examples', 'Agent rules', 'Related',
+  'Touch', 'Accessibility', 'Keyboard and system input', 'Content', 'Examples', 'Agent rules', 'Related',
 ];
 const FIELDS = ['name', 'import', 'group', 'figma-node', 'aliases', 'spec-version'];
-const CHECKERS = /TypeScript|test `[\w.-]+`|lint|check-specs\.mjs|review \(by hand\)/;
+const CHECKERS = /TypeScript|test `[\w.-]+`|lint|check-specs\.mjs|a11y-check\.mjs|review \(by hand\)/;
+const INTRO = '> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist:';
+const KEYBOARD_TABLE = '| Key or input | What it does |\n|---|---|\n|';
 
 // ---------- The code ----------
 const { config } = ts.readConfigFile(`${PKG}tsconfig.json`, ts.sys.readFile);
@@ -54,28 +57,6 @@ const plain = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** Fixed values in a type: `'a' | 'b'` or `1 | 2`. Those inside an object or `Omit<…>` do not count. */
 const literals = (type) => (/^\{|</.test(type) ? [] : /^\d+( \| \d+)*$/.test(type) ? type.split(' | ') : [...type.matchAll(/'([^']*)'/g)].map((m) => m[1]));
-
-/** Tables and "Allowed values" lists of "Variants & props", by component. A line with only `Name` starts the next one. */
-function readProps(spec) {
-  const components = new Map();
-  const start = (name) => components.set(name, { rows: new Map(), lists: new Map() }).get(name);
-  let current = start(spec.meta.name);
-  let list;
-  for (const line of spec.sections['Variants & props'].split('\n')) {
-    const name = line.match(/^`([A-Z]\w+)`$/)?.[1];
-    const row = line.match(/^\| `(\w+)` \| `(.*?)` \|/);
-    const head = line.match(/^Allowed values of (Figma )?([^:]+): (.+)\.$/);
-    const value = line.match(/^- `([^`]+)` — .+/)?.[1];
-    if (name) current = start(name);
-    else if (row) current.rows.set(row[1], row[2].replace(/\\\|/g, '|'));
-    if (head) {
-      list = { inline: head[3].split(', '), values: [] };
-      current.lists.set((head[1] ?? '') + head[2], list);
-    } else if (value && list) list.values.push(value);
-    else list = undefined;
-  }
-  return components;
-}
 
 const figma = JSON.parse(readFileSync(`${PKG}docs/figma-components.json`, 'utf8')).components;
 /** Figma nodes of one component, from its Code Connect files. */
@@ -166,10 +147,16 @@ for (const spec of specs) {
     for (const rule of bullets(sections[section]).filter((r) => section === 'Agent rules' || /^[A-Z]{2}/.test(r))) {
       if (!/^(MUST|MUST NOT|SHOULD|SHOULD NOT|MAY) /.test(rule)) say(`"${section}" rule must start with MUST, SHOULD or MAY: ${rule}`);
       const check = rule.match(/Checked by: (.+)\.$/)?.[1];
-      if (rule.startsWith('MUST') && !CHECKERS.test(check ?? '')) say(`"${section}" rule must end with "Checked by: …": ${rule}`);
+      if (!CHECKERS.test(check ?? '')) say(`"${section}" rule must end with "Checked by: …": ${rule}`);
       const test = check?.match(/test `([\w.-]+)`/)?.[1];
       if (test && !readdirSync(`${PKG}src/components/${spec.folder}`).includes(test)) say(`there is no test ${test}`);
     }
+  }
+  if (!spec.text.includes(INTRO)) say('must open with the line that only the indexed components exist (copy it from button/README.md)');
+  // Keys and system input, one row per key, or a plain sentence that there are none.
+  const keyboard = sections['Keyboard and system input'];
+  if (!keyboard.startsWith('Takes no keyboard input') && !keyboard.startsWith(KEYBOARD_TABLE)) {
+    say('"Keyboard and system input" must start with "Takes no keyboard input…" or the table "| Key or input | What it does |"');
   }
   if (!sections['Invalid combinations'].startsWith('None')) {
     for (const rule of bullets(sections['Invalid combinations'])) if (!rule.includes(' — MUST NOT be used together: ')) say(`write "… — MUST NOT be used together: why": ${rule}`);
@@ -256,6 +243,7 @@ for (const file of ['DESIGN_SYSTEM.md', 'docs/templates.md', 'docs/figma-guideli
 if (!problems.length && !nodesAreCurrent()) problems.push('docs/figma-nodes.json is out of date. Run `npm run build:docs`.');
 if (!problems.length) problems.push(...fingerprintProblems());
 if (!problems.length && !indexIsCurrent()) problems.push('docs/components.md is out of date. Run `npm run build:docs`.');
+if (!problems.length && !componentsJsonIsCurrent()) problems.push('docs/components.json or llms.txt is out of date. Run `npm run build:docs`.');
 if (!problems.length && !descriptionsAreCurrent()) problems.push('docs/figma-descriptions.json is out of date. Run `npm run build:docs`.');
 if (!problems.length) problems.push(...guidelineProblems());
 

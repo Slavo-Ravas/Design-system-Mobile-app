@@ -4,10 +4,12 @@ import: "import { ButtonGroup, InputButtonGroup } from '@vacuumlabs/mobile-ui'"
 group: Actions
 figma-node: "18672:224279"
 aliases: joined buttons, split button, stepper, input with a button
-spec-version: 1
+spec-version: 2
 ---
 
 # ButtonGroup
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Joins two to four short, related actions into one strip. `InputButtonGroup` joins an input with a button.
@@ -83,6 +85,12 @@ Allowed values of Figma ButtonGroup Placement: both, start, end.
 - MUST give a segment with only an icon an `accessibilityLabel`, such as "Add one". Checked by: TypeScript.
 - VoiceOver and TalkBack read every segment as its own button.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Presses that button. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses that button. The component adds no keys of its own. |
+
 ## Content
 - One word for each segment, all of the same kind: verbs with verbs.
 
@@ -105,7 +113,7 @@ Allowed values of Figma ButtonGroup Placement: both, start, end.
 
 ## Agent rules
 - MUST NOT use it for choosing a value, because it does not say which one is chosen. Checked by: review (by hand).
-- SHOULD prefer one `Button`, and propose the group only when the actions are a pair.
+- SHOULD prefer one `Button`, and propose the group only when the actions are a pair. Checked by: review (by hand).
 
 ## Related
 Use instead:

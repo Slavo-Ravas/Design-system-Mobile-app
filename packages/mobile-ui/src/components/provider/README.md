@@ -4,10 +4,12 @@ import: "import { MobileUIProvider } from '@vacuumlabs/mobile-ui'"
 group: Setup
 figma-node: none
 aliases: provider, setup, root, portal
-spec-version: 1
+spec-version: 2
 ---
 
 # MobileUIProvider
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Prepares the app for everything that opens above a screen.
@@ -44,6 +46,9 @@ Do NOT use: `theme`, `locale`, `config` — they don't exist.
 
 ## Accessibility
 - MUST be above navigation, so screen readers stay inside an open sheet. Checked by: review (by hand).
+
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action. It draws nothing itself.
 
 ## Content
 - None.

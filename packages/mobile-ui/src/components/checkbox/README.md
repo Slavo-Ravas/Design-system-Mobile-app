@@ -4,10 +4,12 @@ import: "import { Checkbox, CheckboxGroup } from '@vacuumlabs/mobile-ui'"
 group: Forms
 figma-node: "46:112"
 aliases: tick box, agree to terms, multiple choice, check list
-spec-version: 1
+spec-version: 2
 ---
 
 # Checkbox
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 An answer yes or no that is sent with a form. `CheckboxGroup` names several that belong together.
@@ -90,6 +92,12 @@ Do NOT use: `value`, `onChange`, `indeterminate`, `error`, `defaultChecked` — 
 - MUST name a group with `accessibilityLabel`. Checked by: TypeScript.
 - Screen readers read the label, "checkbox" and whether it is checked. The description is read as a hint.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Checks or unchecks it (`onCheckedChange`). |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and checks or unchecks it. The component adds no keys of its own. |
+
 ## Content
 - Say what happens when it is checked: "Send me news", never "Do not send me news".
 
@@ -110,7 +118,7 @@ Do NOT use: `value`, `onChange`, `indeterminate`, `error`, `defaultChecked` — 
 
 ## Agent rules
 - MUST NOT have an agreement checked in advance. Checked by: review (by hand).
-- SHOULD show the group's question as visible text above it too.
+- SHOULD show the group's question as visible text above it too. Checked by: review (by hand).
 
 ## Related
 Use instead:
@@ -118,4 +126,4 @@ Use instead:
 - Use RadioButton instead when only one option can be chosen.
 - Use Combobox instead when there are more than about seven options.
 
-Not in this system: `CheckboxItem`, `CheckList` — use `Checkbox` in a `CheckboxGroup`.
+Not in this system: `CheckboxItem`, `CheckList`, `CheckboxField` — use `Checkbox` in a `CheckboxGroup`.

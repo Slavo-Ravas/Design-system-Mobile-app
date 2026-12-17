@@ -4,10 +4,12 @@ import: "import { Skeleton, SkeletonBlock } from '@vacuumlabs/mobile-ui'"
 group: Feedback
 figma-node: "295:462"
 aliases: loading placeholder, shimmer, content loader
-spec-version: 1
+spec-version: 2
 ---
 
 # Skeleton
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Gray shapes in the place of content that is loading for the first time.
@@ -60,6 +62,9 @@ Do NOT use: `width`, `height`, `count`, `circle`, `"row"` — they don't exist.
 - MUST translate `accessibilityLabel`. Checked by: review (by hand).
 - `SkeletonBlock` alone is skipped. Put your own group of blocks in a view with one label.
 
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action. Screen readers hear that the content is loading.
+
 ## Content
 - No text.
 
@@ -77,11 +82,11 @@ Do NOT use: `width`, `height`, `count`, `circle`, `"row"` — they don't exist.
 
 ## Agent rules
 - MUST have the shape and number of rows of the real content, so nothing jumps. Checked by: review (by hand).
-- SHOULD NOT be shown for waits under about half a second.
+- SHOULD NOT be shown for waits under about half a second. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Spinner instead when the layout is unknown or small.
 - Use Progress instead when the length is known.
 
-Not in this system: `Shimmer`, `Placeholder`, `ContentLoader` — use `Skeleton`.
+Not in this system: `Shimmer`, `Placeholder`, `ContentLoader`, `SkeletonLoader`, `LoadingPlaceholder` — use `Skeleton`.

@@ -4,10 +4,12 @@ import: "import { Empty } from '@vacuumlabs/mobile-ui'"
 group: Feedback
 figma-node: "18672:2962"
 aliases: empty state, no results, no data, blank slate
-spec-version: 1
+spec-version: 2
 ---
 
 # Empty
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Says why there is nothing to show and what to do next.
@@ -47,7 +49,10 @@ Do NOT use: `action`, `image`, `buttonText`, `illustration` — they don't exist
 
 ## Accessibility
 - The title is read as a heading. The icon is skipped.
-- SHOULD be announced after a search, because the change is easy to miss: `AccessibilityInfo.announceForAccessibility`.
+- SHOULD be announced after a search, because the change is easy to miss: `AccessibilityInfo.announceForAccessibility`. Checked by: review (by hand).
+
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action. Its buttons or input keep their own input.
 
 ## Content
 - Title: what is missing, "No expenses yet". Description: one sentence on how to change it.
@@ -68,13 +73,13 @@ Do NOT use: `action`, `image`, `buttonText`, `illustration` — they don't exist
 
 ## Agent rules
 - MUST be handled for every list and every search. Checked by: review (by hand).
-- SHOULD offer one next step. After filtering it is "Clear filters".
+- SHOULD offer one next step. After filtering it is "Clear filters". Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Alert instead when loading failed.
 - Use Skeleton instead when the content is on its way.
 
-Not in this system: `EmptyState`, `NoResults`, `EmptyTitle` — use `Empty` with `title` and `description`.
+Not in this system: `EmptyState`, `NoResults`, `EmptyTitle`, `EmptyView` — use `Empty` with `title` and `description`.
 
 Works with: `Button`, `Avatar` in `media`.

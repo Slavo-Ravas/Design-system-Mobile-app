@@ -4,10 +4,12 @@ import: "import { Code, InlineCode } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: "40:330"
 aliases: code block, snippet, monospace, command
-spec-version: 1
+spec-version: 2
 ---
 
 # Code
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Technical text in Geist Mono. `Code` shows several lines, `InlineCode` a short value.
@@ -51,7 +53,10 @@ None.
 - It is not pressed. For copying add a `Button`.
 
 ## Accessibility
-- SHOULD have a heading or a text that says what the code is.
+- SHOULD have a heading or a text that says what the code is. Checked by: review (by hand).
+
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action. Long lines scroll sideways with a swipe.
 
 ## Content
 - Only the code, without the `$` sign before a command.

@@ -4,10 +4,12 @@ import: "import { Icon } from '@vacuumlabs/mobile-ui'"
 group: Content
 figma-node: none
 aliases: lucide, symbol, glyph, pictogram
-spec-version: 1
+spec-version: 2
 ---
 
 # Icon
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Draws a Lucide icon in a token color.
@@ -49,6 +51,9 @@ Do NOT use: `name`, `source`, `library` — they don't exist.
 - MUST NOT be the only place of an information, because screen readers skip it. Checked by: review (by hand).
 - MUST stay hidden from screen readers. Checked by: test `icon.test.tsx`.
 
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action.
+
 ## Content
 - One meaning for each icon in the whole app.
 
@@ -67,7 +72,7 @@ Do NOT use: `name`, `source`, `library` — they don't exist.
 ## Agent rules
 - MUST import the icon from `lucide-react-native`. Checked by: review (by hand).
 - MUST check that the icon exists in Lucide before using it. Checked by: TypeScript.
-- SHOULD use `size-4` next to small text, `size-5` in rows and `size-6` alone.
+- SHOULD use `size-4` next to small text, `size-5` in rows and `size-6` alone. Checked by: review (by hand).
 
 ## Related
 Use instead:

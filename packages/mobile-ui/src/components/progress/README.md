@@ -4,10 +4,12 @@ import: "import { Progress } from '@vacuumlabs/mobile-ui'"
 group: Feedback
 figma-node: "296:4740"
 aliases: progress bar, upload, percentage, steps
-spec-version: 1
+spec-version: 2
 ---
 
 # Progress
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 Shows how much of something is done.
@@ -55,6 +57,9 @@ Do NOT use: `value`, `max`, `indeterminate`, `label`, `color` — they don't exi
 - MUST have an `accessibilityLabel` that says what is being done. Checked by: TypeScript.
 - MUST be read with its percentage. Checked by: test `progress.test.tsx`.
 
+## Keyboard and system input
+Takes no keyboard input: it is not focusable and has no action. Screen readers read its value.
+
 ## Content
 - Write the number or the step next to it when it matters: "3 of 5 photos".
 
@@ -71,10 +76,10 @@ Do NOT use: `value`, `max`, `indeterminate`, `label`, `color` — they don't exi
 
 ## Agent rules
 - MUST show real progress only. Checked by: review (by hand).
-- SHOULD offer Cancel for work longer than about 10 seconds.
+- SHOULD offer Cancel for work longer than about 10 seconds. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Spinner instead when the length is unknown.
 
-Not in this system: `ProgressBar`, `Stepper`, `ProgressCircle` — use `Progress`, or `RadialChart` with `max` for a ring.
+Not in this system: `ProgressBar`, `Stepper`, `ProgressCircle`, `ProgressIndicator`, `LinearProgress` — use `Progress`, or `RadialChart` with `max` for a ring.

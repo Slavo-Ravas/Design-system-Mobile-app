@@ -4,10 +4,12 @@ import: "import { Item, ItemMedia, ItemGroup, ActionItem, ActionItemGroup } from
 group: Content
 figma-node: "18672:198607"
 aliases: list item, row, cell, settings row, menu item
-spec-version: 1
+spec-version: 2
 ---
 
 # Item
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A row with a picture, text and actions. `ActionItem` is the simple row that leads somewhere. The groups join them.
@@ -112,6 +114,14 @@ Allowed values of Figma State: enabled, pressed, disabled.
 - MUST be one button with `onPress`, and only text without it. Checked by: test `item.test.tsx`.
 - MUST put information from `actions`, such as a Badge, in words too. Checked by: review (by hand).
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Double tap (VoiceOver, TalkBack) | Calls `onPress`. Nothing while `disabled`. |
+| Tab, then Space or Enter (hardware keyboard: iOS Full Keyboard Access, Android) | The system moves the focus to it and presses it. The component adds no keys of its own. |
+
+`Item` without `onPress`, `ItemMedia` and `ItemGroup` take no input. The rows are for `Item` with `onPress` and for `ActionItem`.
+
 ## Content
 - Title: what it is. Description: one line with what people compare, such as a date or a size.
 
@@ -133,13 +143,13 @@ Allowed values of Figma State: enabled, pressed, disabled.
 ## Agent rules
 - MUST use FlashList in the app for long lists, with `Item` as the row. Checked by: review (by hand).
 - MUST give an `Item` either `onPress` or `actions` that can be pressed. Checked by: review (by hand).
-- SHOULD prefer `ActionItem` when every row only opens another screen.
+- SHOULD prefer `ActionItem` when every row only opens another screen. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Table instead when people compare more columns.
 - Use Card instead when it is one thing with more content.
 
-Not in this system: `ListItem`, `ListRow`, `Cell`, `MenuItem`, `ItemTitle`, `ItemContent` — use `Item` or `ActionItem`.
+Not in this system: `ListItem`, `ListRow`, `Cell`, `MenuItem`, `ItemTitle`, `ItemContent`, `ListTile`, `RowItem`, `SettingsItem` — use `Item` or `ActionItem`.
 
 Works with: `Avatar`, `Badge`, `Switch`, `Divider`.

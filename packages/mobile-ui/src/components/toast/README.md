@@ -4,10 +4,12 @@ import: "import { toast } from '@vacuumlabs/mobile-ui'"
 group: Feedback
 figma-node: "18482:48401"
 aliases: snackbar, sonner, notification, confirmation, undo
-spec-version: 1
+spec-version: 2
 ---
 
 # toast()
+
+> Part of `@vacuumlabs/mobile-ui`. Only the components in the [component index](../../../docs/components.md) exist: for any other name, such as `AlertBanner`, say first that it is not in this system, then suggest one that is. Tokens for colour, size and radius: [tokens.md](../../../docs/tokens.md). The same spec as data: [components.json](../../../docs/components.json).
 
 ## Purpose
 A short message that confirms what just happened and disappears by itself. It is a function, not a component.
@@ -71,6 +73,13 @@ Do NOT use: `message`, `variant`, `position`, `"destructive"` — they don't exi
 - MUST NOT carry anything people need later. It disappears. Checked by: review (by hand).
 - iOS and Android read it by themselves.
 
+## Keyboard and system input
+| Key or input | What it does |
+|---|---|
+| Swipe the toast | Dismisses it. |
+| VoiceOver escape (two-finger Z) | Dismisses it. |
+| Double tap (VoiceOver, TalkBack) | On its action button: calls the action and dismisses it. |
+
 ## Content
 - Title: two to four words about what happened: "Expense deleted". Action: one word.
 
@@ -92,10 +101,10 @@ toast({ type: 'error', title: 'Payment failed' });           // WHY: people must
 ## Agent rules
 - MUST offer Undo after deleting something that can be returned. Checked by: review (by hand).
 - MUST dismiss or replace a `loading` message when the work ends, also when it fails. Checked by: review (by hand).
-- SHOULD NOT confirm what people can see by themselves, such as a switch that moved.
+- SHOULD NOT confirm what people can see by themselves, such as a switch that moved. Checked by: review (by hand).
 
 ## Related
 Use instead:
 - Use Alert instead when the message must stay.
 
-Not in this system: `Toast`, `Toaster`, `Snackbar`, `Sonner`, `useToast` — use `toast()`. `MobileUIProvider` draws it.
+Not in this system: `Toast`, `Toaster`, `Snackbar`, `Sonner`, `useToast`, `ToastMessage`, `Notification`, `SnackbarMessage` — use `toast()`. `MobileUIProvider` draws it.
