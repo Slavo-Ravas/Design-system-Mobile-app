@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Set up a new client project from the mobile whitelabel template — a copy of this repository and a duplicate of the Figma library that keep every component mapped to code — by filling project.config.json (name, Figma file, GitHub repo, app name and IDs), checking that the duplicate kept the mapping, regenerating the links and committing locally. Use when the designer says "set up a new project", "new client", "start a project from the template".
+description: Set up a new client project from the mobile whitelabel template — a copy of this repository and a duplicate of the Figma library that keep every component mapped to code — by filling project.config.json (name, Figma file, GitHub repo, app name and IDs), checking with the component fingerprints that the duplicate kept the mapping, regenerating the links and committing locally. Use when the designer says "set up a new project", "new client", "start a project from the template".
 ---
 
 # New project from the whitelabel template
@@ -26,10 +26,14 @@ git clone <base repo URL> "<parent folder>/<project slug>-mobile"
 cd "<parent folder>/<project slug>-mobile"
 git remote rename origin upstream
 git remote add origin <project repo URL>
+git config branch.main.remote origin
+git config branch.main.merge refs/heads/main
 npm install
 ```
 `<parent folder>` is the folder that holds this repository. `upstream` stays the base, for later updates
-(pull-base-updates). Work in the new folder from now on, and tell the designer to open it in Claude Code when you're done.
+(pull-base-updates). The two `git config` lines matter: the clone made `main` follow the base, and the rename keeps it
+following `upstream/main`, so GitHub Desktop would compare with the base, see nothing to push and never offer
+**Publish branch**. Check it: `git config branch.main.remote` must print `origin`. Work in the new folder from now on, and tell the designer to open it in Claude Code when you're done.
 
 ## 2. Point the copy at the project
 Ask for the app's details, with these defaults:
@@ -44,13 +48,18 @@ values and updates `packages/mobile-ui/figma.config.json` (Code Connect points a
 
 ## 3. Check that the duplicate kept the mapping
 Inside `packages/mobile-ui`:
-1. `node scripts/figma-components.mjs script` → run the printed code with `use_figma` on the **project's** file key
-   (it only reads). Save the result in the scratchpad.
-2. `node scripts/figma-components.mjs save <file>`.
+1. `node scripts/figma-fingerprints.mjs --script > <scratch>/fp.js`, run the printed code with `use_figma` on the
+   **project's** file key (it only reads), save the returned JSON to `<scratch>/fp-result.json`.
+2. `node scripts/figma-fingerprints.mjs --compare <scratch>/fp-result.json`.
 
-Expected: no `changed` lines, then `git diff docs/figma-components.json` shows only the `fileKey` and date.
-`Not found in Figma` means the link is not a duplicate of the library, or components were deleted: stop and ask.
-`changed` lines mean the designer already edited components: finish this skill, then run **sync-from-figma**.
+Expected: "No component changed in Figma since the last sync (87 checked)." `MISSING IN FIGMA` means the link is not
+a duplicate of the library, or components were deleted: stop and ask. `CHANGED` means the designer already edited
+components: finish this skill, then run **sync-from-figma**.
+
+3. Record the project's file in the snapshot: `node scripts/figma-components.mjs script`, run it with `use_figma` on
+   the project's key, save it and `node scripts/figma-components.mjs save <file>`. `git diff
+   docs/figma-components.json` then shows only the `fileKey` and date (anything else: the designer changed properties,
+   see above).
 
 ## 4. Regenerate what depends on the project
 1. `npm run build:docs`: the documentation links now point at the project's repository, the index at its Figma file.
@@ -62,11 +71,13 @@ Expected: no `changed` lines, then `git diff docs/figma-components.json` shows o
 
 ## 5. Check and commit
 `npm run check`. Then build and open the app once (`npm run ios`): it installs as a separate app with the new name, next
-to the base one. Commit locally: "New project: <name>". Don't push.
+to the base one. Commit locally: "New project: <name>". Don't push. Check once more that
+`git config branch.main.remote` prints `origin`.
 
 ## 6. Tell the designer what is left
-- **Push**: GitHub Desktop → File → **Add Local Repository** → the new folder → **Publish repository** (or **Push origin**).
-- **Code Connect** for the new file: they ask *"Publish Code Connect"* (`CLAUDE.md` → Writing to Figma, the token
+- **Push**: GitHub Desktop → File → **Add Local Repository** → the new folder → **Publish branch** (later **Push
+  origin**). If it shows only **Fetch origin**, `main` still follows the base: run the two `git config` lines of step 1.
+- **Code Connect** for the new file: they say *"Run figma-publish"* (`CLAUDE.md` → Writing to Figma, the token
   goes into a macOS window).
 - **Figma**: publish the library; upload all six files of `docs/figma-guidelines/` (Manage guidelines → Upload). The
   duplicate has no guidelines, they are not copied with the file.
@@ -74,4 +85,4 @@ to the base one. Commit locally: "New project: <name>". Don't push.
 - Next for the designer (`NEW_PROJECT_GUIDE.md`): restyle in Figma, **check-figma** and **sync-from-figma**, redesign
   the templates and then derive the project's design rules (**design-rules**). Until then the base rules apply.
 
-End with one line **Next step: …** (usually "GitHub Desktop → Publish repository").
+End with one line **Next step: …** (usually "GitHub Desktop → Add Local Repository → Publish branch").

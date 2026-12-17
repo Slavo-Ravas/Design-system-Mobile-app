@@ -1,6 +1,6 @@
 ---
 name: design-rules
-description: Use and maintain the mobile design rules (docs/design-rules/default.md, or a project's own project.md) — check a screen or a Figma frame against them, add or change a rule with its ID, source and code example, derive a project's own rules from its templates, and keep the screen recipes, Figma guidelines and Templates page in step. Use when the designer asks "does this screen follow our rules?", "add a rule", "change the spacing rule", or when the Templates page changed.
+description: Use and maintain the mobile design rules (docs/design-rules/default.md, or a project's own project.md) — check a screen or a Figma frame against them, add or change a rule with its ID, source and code example, derive a project's own rules from its templates, and keep the screen recipes, Figma guidelines and Templates page in step. Use when the designer says "define the design rules", "update the design rules", "check this design against our rules", "does this screen follow our rules?", "add a rule", "change the spacing rule", or when the Templates page changed.
 ---
 
 # Design rules

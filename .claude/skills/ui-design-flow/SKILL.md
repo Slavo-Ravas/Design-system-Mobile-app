@@ -1,6 +1,6 @@
 ---
 name: ui-design-flow
-description: Take a mobile assignment (a Jira ticket or a written brief) to a clickable prototype in the app in five phases — understanding, research, user flow, three variants of key screens, finished prototype with every state — with the designer approving each phase. Use when the designer says "start a new assignment", "design X from this ticket", "continue <assignment>", or wants to go from a brief to a prototype.
+description: Take a mobile assignment (a Jira ticket or a written brief) to a clickable prototype in the app in five phases — understanding, research, user flow, three variants of key screens, finished prototype with every state — with the designer approving each phase. Use when the designer says "new assignment", "design X from this ticket", "continue the assignment <name>", "show me the prototype", "merge the assignment into main", or wants to go from a brief to a prototype.
 ---
 
 # Assignment → prototype in the app, with the designer deciding
