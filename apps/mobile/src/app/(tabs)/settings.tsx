@@ -49,7 +49,9 @@ export default function Settings() {
           signOut();
         }}
       />
-      <Text className="text-center text-sm text-muted-foreground">VL Mobile Kit {Constants.expoConfig?.version}</Text>
+      <Text className="text-center text-sm text-muted-foreground">
+        {Constants.expoConfig?.name} {Constants.expoConfig?.version}
+      </Text>
     </Screen>
   );
 }

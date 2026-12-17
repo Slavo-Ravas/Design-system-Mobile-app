@@ -3,6 +3,7 @@
 //   node scripts/figma-tokens.mjs merge <file.json> writes what that code returned into the snapshot
 // The code returns nothing but "same: true" when Figma has not changed, so the check is cheap.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { loadProject } from './project.mjs';
 
 const SNAPSHOT = new URL('../tokens/figma-variables.json', import.meta.url);
 const figma = JSON.parse(readFileSync(SNAPSHOT, 'utf8'));
@@ -26,7 +27,7 @@ function fingerprint(group) {
 const [command, file] = process.argv.slice(2);
 if (command === 'script') {
   const known = Object.fromEntries(GROUPS.map((name) => [name, fingerprint(figma[name])]));
-  console.log(`// Figma file ${figma.source.fileKey}. Reads only.
+  console.log(`// Figma file ${loadProject().fileKey}. Reads only.
 const known = ${JSON.stringify(known)};
 ${fingerprint.toString()}
 ${readFileSync(new URL('figma-tokens.template.js', import.meta.url), 'utf8')}`);
@@ -49,6 +50,7 @@ ${readFileSync(new URL('figma-tokens.template.js', import.meta.url), 'utf8')}`);
       figma[name] = Object.fromEntries(order.map((key) => [key, next[key]]));
     }
     figma.source.exported = new Date().toISOString().slice(0, 10);
+    figma.source.fileKey = loadProject().fileKey;
     writeFileSync(SNAPSHOT, `${JSON.stringify(figma, null, 2)}\n`);
     console.log('Snapshot updated. Now run npm run build:theme.');
   }

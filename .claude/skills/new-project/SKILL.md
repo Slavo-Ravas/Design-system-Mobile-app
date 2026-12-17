@@ -1,0 +1,77 @@
+---
+name: new-project
+description: Set up a new client project from the mobile whitelabel template — a copy of this repository and a duplicate of the Figma library that keep every component mapped to code — by filling project.config.json (name, Figma file, GitHub repo, app name and IDs), checking that the duplicate kept the mapping, regenerating the links and committing locally. Use when the designer says "set up a new project", "new client", "start a project from the template".
+---
+
+# New project from the whitelabel template
+
+This repository and the Figma file **Mobile App Library** are a template. Each project gets a copy of both.
+Duplicating the Figma file keeps every node ID, variable and style, so the mapping (Code Connect, specs, descriptions,
+snapshots) carries over. Only `project.config.json` and what is generated from it change. Never rewrite the Figma URLs
+in `*.figma.ts`: they stay on the base file and `figma.config.json` maps them. The designer's side is in
+`NEW_PROJECT_GUIDE.md`. Talk in plain words; keep use_figma results in the scratchpad, not in the repository.
+
+## 0. What a person does first (check it, don't do it)
+1. **Figma** (Vacuumlabs organization): open **Mobile App Library** → main menu → File → **Duplicate**, move the copy
+   to the project's team and rename it ("Acme – Mobile App Library").
+2. **GitHub** (Vacuumlabs organization): **New repository**, empty (no README, no .gitignore, no licence), private.
+3. They give you three things: the project's **name**, the **Figma link** of the duplicate and the **GitHub repo
+   URL**. Ask for whatever is missing (`AskUserQuestion`), never guess a URL.
+
+## 1. Make the project's copy of the repository
+Run it yourself, with the base repository's own address (`git remote get-url origin` here, or `upstream` if this is
+already a project copy, which is then the wrong place to start: say so and stop):
+```bash
+git clone <base repo URL> "<parent folder>/<project slug>-mobile"
+cd "<parent folder>/<project slug>-mobile"
+git remote rename origin upstream
+git remote add origin <project repo URL>
+npm install
+```
+`<parent folder>` is the folder that holds this repository. `upstream` stays the base, for later updates
+(pull-base-updates). Work in the new folder from now on, and tell the designer to open it in Claude Code when you're done.
+
+## 2. Point the copy at the project
+Ask for the app's details, with these defaults:
+- **App name** on the phone: the project's name, short (at most about 12 characters fit under the icon).
+- **Bundle ID** for both stores: `com.<client>.<app>`, lowercase letters and digits. It cannot change after the
+  first store release, so confirm it.
+- **Slug** (`acme-bank`) and **scheme** for links (`acmebank`), derived from the name.
+
+Edit `project.config.json` (keep `$comment`), then `node packages/mobile-ui/scripts/project.mjs`. It checks the
+values and updates `packages/mobile-ui/figma.config.json` (Code Connect points at the new file) and
+`apps/mobile/app.json` (name and IDs). A pasted Figma link with `?node-id=…` is fine.
+
+## 3. Check that the duplicate kept the mapping
+Inside `packages/mobile-ui`:
+1. `node scripts/figma-components.mjs script` → run the printed code with `use_figma` on the **project's** file key
+   (it only reads). Save the result in the scratchpad.
+2. `node scripts/figma-components.mjs save <file>`.
+
+Expected: no `changed` lines, then `git diff docs/figma-components.json` shows only the `fileKey` and date.
+`Not found in Figma` means the link is not a duplicate of the library, or components were deleted: stop and ask.
+`changed` lines mean the designer already edited components: finish this skill, then run **sync-from-figma**.
+
+## 4. Regenerate what depends on the project
+1. `npm run build:docs`: the documentation links now point at the project's repository, the index at its Figma file.
+2. Descriptions in the project's Figma file (they link to the base repository until now). This writes into Figma:
+   ask for a yes, then follow `CLAUDE.md` → Writing to Figma (save a version, `node scripts/figma-docs.mjs script`,
+   run it with `use_figma` on the project's key, `missing` must be empty, log it in `docs/figma-changes.md`).
+3. If the designer has already restyled the file, bring the theme now with **sync-from-figma** step 1 (Tokens);
+   otherwise later.
+
+## 5. Check and commit
+`npm run check`. Then build and open the app once (`npm run ios`): it installs as a separate app with the new name, next
+to the base one. Commit locally: "New project: <name>". Don't push.
+
+## 6. Tell the designer what is left
+- **Push**: GitHub Desktop → File → **Add Local Repository** → the new folder → **Publish repository** (or **Push origin**).
+- **Code Connect** for the new file: they ask *"Publish Code Connect"* (`CLAUDE.md` → Writing to Figma, the token
+  goes into a macOS window).
+- **Figma**: publish the library; upload all six files of `docs/figma-guidelines/` (Manage guidelines → Upload). The
+  duplicate has no guidelines, they are not copied with the file.
+- **Open the new folder** in Claude Code (Code tab → choose the folder). Work on the project happens there.
+- Next for the designer (`NEW_PROJECT_GUIDE.md`): restyle in Figma, **check-figma** and **sync-from-figma**, redesign
+  the templates and then derive the project's design rules (**design-rules**). Until then the base rules apply.
+
+End with one line **Next step: …** (usually "GitHub Desktop → Publish repository").

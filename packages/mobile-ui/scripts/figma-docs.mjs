@@ -6,10 +6,12 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { loadProject } from './project.mjs';
 import { partsOf, PKG, readSpecs } from './specs.mjs';
 
 const OUT = `${PKG}docs/figma-descriptions.json`;
-const REPO = 'https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/';
+const project = loadProject();
+const REPO = project.repoFileUrl('packages/mobile-ui/');
 /** Longer text does not fit the Figma panel well. Not a Figma limit. */
 const MAX = 750;
 /** Figma stores these as HTML entities when they are set through the plugin API. */
@@ -128,7 +130,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(1);
   }
   if (process.argv[2] === 'script') {
-    const data = entries.map(({ node, description, documentationLink }) => [node, description, documentationLink]);
+    const data = entries.map(({ node, description, documentationLink }) => [project.projectNode(node), description, documentationLink]);
     console.log(`const entries = ${JSON.stringify(data)};
 const missing = [];
 let written = 0;

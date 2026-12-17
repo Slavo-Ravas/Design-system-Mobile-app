@@ -2,11 +2,12 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { loadProject } from './project.mjs';
 import { notInSystem, partsOf, PKG, readSpecs } from './specs.mjs';
 
 const OUT = `${PKG}docs/components.md`;
 const GROUPS = ['Setup', 'Actions', 'Forms', 'Navigation', 'Content', 'Feedback', 'Charts'];
-const FIGMA = 'https://www.figma.com/design/9mpQpAPVTVY6FsxGdLL8Yu/Mobile-App-Library?node-id=';
+const project = loadProject();
 
 export function buildIndex() {
   const { specs } = readSpecs();
@@ -24,10 +25,10 @@ export function buildIndex() {
     'with them), plus the icon sets.** A component that is not on this page does not exist. Say so instead of guessing,',
     'and pick an existing one: the names agents most often guess are in [Names that do not exist](#names-that-do-not-exist).',
     '',
-    'Import from `@vacuumlabs/mobile-ui`. Figma file: [Mobile App Library](https://www.figma.com/design/9mpQpAPVTVY6FsxGdLL8Yu/Mobile-App-Library).',
+    `Import from \`@vacuumlabs/mobile-ui\`. Figma file: [${project.name}](${project.figmaFile}).`,
     'Tokens (colours, radius, type, shadows, each with its purpose): the readable table [tokens.md](tokens.md) with the',
     'class names, and the same as data in [tokens.json](../tokens/tokens.json) (W3C format). Which component to pick for',
-    'which job: the "Choosing" table in `CLAUDE.md` and the design rules in `docs/design-rules/default.md`.',
+    'which job: the "Choosing" table in `CLAUDE.md` and the design rules in `docs/design-rules/` (`project.config.json` says which file applies).',
     '',
   ];
   for (const group of GROUPS) {
@@ -39,7 +40,7 @@ export function buildIndex() {
       const parts = partsOf(spec).filter((p) => p !== meta.name);
       const name = `**${meta.name}**${parts.map((p) => ` + \`${p}\``).join('')}`;
       const node = meta['figma-node'];
-      out.push(`| ${name} | ${sections.Purpose} | ${meta.aliases} | [spec](../${path}) | ${node === 'none' ? 'none' : `[${node}](${FIGMA}${node.replace(':', '-')})`} |`);
+      out.push(`| ${name} | ${sections.Purpose} | ${meta.aliases} | [spec](../${path}) | ${node === 'none' ? 'none' : `[${node}](${project.figmaNodeUrl(node)})`} |`);
     }
     out.push('');
   }

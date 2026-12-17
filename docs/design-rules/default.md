@@ -10,6 +10,11 @@ recorded in `PLAN.md`. The same screens are drawn on the Figma page `Templates` 
 - **Source:** the screen file, or the decision and where it is written;
 - **Code:** where the rule can be seen in code (optional).
 
+**A project's own rules.** These are the base template's defaults. A project that has designed its own templates
+gets `docs/design-rules/project.md` (same format, every ID of this file, its own values) and sets
+`designRules.source` to `project` in `project.config.json`; the design-rules skill writes it. `npm run check` fails
+when `project.md` lacks a rule of this file, so rules the base adds later get decided, not skipped.
+
 IDs never change meaning. A removed rule keeps its ID retired; a new rule gets the next free number.
 When a request asks for something else, follow the request and name the rule it breaks.
 

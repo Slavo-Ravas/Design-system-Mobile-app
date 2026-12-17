@@ -8,7 +8,7 @@ description: Take a mobile assignment (a Jira ticket or a written brief) to a cl
 Claude does the volume (reading, research, variants, code); the designer makes the calls. Five phases, **one at a
 time**, each ending at a checkpoint. Talk in the designer's language; files, routes and UI text are in English.
 
-Build only with what the repository has: the library, `docs/screen-recipes.md`, `docs/design-rules/default.md` and
+Build only with what the repository has: the library, `docs/screen-recipes.md`, the design rules (`docs/design-rules/default.md`, or `project.md` when `project.config.json` says so) and
 the skills figma-to-screen and screen-to-figma. If something is truly missing, say so instead of building it.
 
 ## Files of an assignment
@@ -64,7 +64,7 @@ status.
 3. All variants follow the rules; a variant that breaks one says so in `04-variants.md` with the ID.
 4. The other screens once, enough to click through.
 5. A screen `app/<name>/states.tsx` lists every screen and variant as `ActionItem`s that open them (it grows with the
-   states in phase 5). Links also open from outside: `vlmobilekit://<name>/<screen>?variant=b`.
+   states in phase 5). Links also open from outside: `<scheme>://<name>/<screen>?variant=b` (the scheme is `app.scheme` in `project.config.json`).
 6. Check: `npm run check`; every variant on the iOS Simulator in light and dark, screenshots.
 7. `04-variants.md`: per screen a table (principle, pros, cons, link), your recommendation and why.
 
