@@ -146,3 +146,17 @@ readiness report fixes" (`2433959483325224198`).
 - Only the version line changed; the rest of each description already matched the specs. Each node was written only
   when the result matched the hash of `docs/figma-descriptions.json`.
 - Read back: all 87 descriptions and links match the specs, none missing.
+
+## 2026-12-17 · Spec versions in the component descriptions (AI readiness round 2)
+
+File: Mobile App Library (`9mpQpAPVTVY6FsxGdLL8Yu`). Saved version first: "Before: spec versions after AI readiness
+round 2" (`2433988714863365723`).
+
+| | Before | After |
+|---|---|---|
+| Last line of 82 component descriptions | `Full spec (v2)` (71), `Full spec (v3)` (11) | `Full spec (v3)`, `Full spec (v4)` for Text and DatePicker |
+| Documentation links, icon sets (5 nodes) | unchanged | unchanged |
+
+- Only the version line changed. Each node was written only when the result matched the hash of
+  `docs/figma-descriptions.json`.
+- Read back: all 87 descriptions match the specs, every node has its documentation link, none missing.
