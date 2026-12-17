@@ -25,6 +25,7 @@ The owner wants to use the terminal as little as possible. Run commands yourself
 | `packages/mobile-ui/eslint` | Lint rules for apps that use the library |
 | `packages/mobile-ui/tokens/MAPPING.md` | React Native Reusables variables ↔ our tokens |
 | `apps/mobile` | Expo Router app, TanStack Query and Form, Zustand, Storybook config |
+| `README.md` | For people: what this is and where to start |
 | `NEW_PROJECT_GUIDE.md` | For designers: a new client project from this template, step by step, and what only a person does |
 | `FIGMA-FIXES.md` | What to fix in Figma, and every difference between Figma and code |
 | `docs/figma-changes.md` | Every change written into Figma, before and after |
@@ -104,6 +105,7 @@ A small tracker of company expenses. Everything is made up and kept in memory, t
 | `lib/screen.tsx` | `Screen`: top bar, scrolling, keyboard and a fixed button at the bottom. Start a new screen with it |
 | `lib/go-back.ts` | `goBack()` for every back button. It also works when the screen was opened from a link |
 | `app.test.tsx` | Tests of whole flows |
+| `a11y.test.tsx` | Every screen checked for VoiceOver and TalkBack (`lib/a11y-check.ts`). Add each new screen |
 
 - Server data goes through TanStack Query, forms through TanStack Form, only settings through Zustand.
 - Open a screen that has a form as a normal screen, not as a native modal. A native modal covers toasts and bottom sheets.
@@ -118,9 +120,10 @@ Each is in `.claude/skills/<name>/SKILL.md`. Use the one that fits the request.
 | `sync-from-figma` | Bring tokens, changed components and new components from Figma into the code |
 | `add-component` | Build one new library component from Figma |
 | `figma-to-screen` | Build app screens from Figma frames or a description |
-| `screen-to-figma` | Draw app screens into Figma from library instances (needs a yes) |
+| `screen-to-figma` | Draw app screens into Figma from library instances (needs a yes). `apps/mobile/scripts/screen-inventory.mjs` lists what a screen is built from |
 | `ui-design-flow` | From a Jira ticket or brief to a prototype in five phases, with the designer approving each |
 | `design-rules` | Check a screen against the rules, add or change a rule, a project's own rules |
+| `review-sync` | One page on which the designer approves a sync (`scripts/sync-review.mjs`) |
 | `new-project` | A new client project: copy of the repository and the Figma file, `project.config.json` |
 | `pull-base-updates` | Bring the base template's updates into a project's copy |
 

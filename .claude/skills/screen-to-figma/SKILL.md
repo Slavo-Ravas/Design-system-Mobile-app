@@ -17,13 +17,15 @@ drawn copy. The Figma page `Templates` (`22883:2`) is the example to follow: ope
 - Draw on a new page named after the task, or the page the designer names. Never change library components.
 
 ## 1. Read each screen
-For every screen and state, from the code (`apps/mobile/src/app/…` and its components) note the tree: `Screen`
-(top bar, content with `gap-6 px-4 pt-4 pb-8`, footer), each library component with its props, and the gaps between
-them. Take a screenshot on the simulator for comparison.
+For every screen run `node apps/mobile/scripts/screen-inventory.mjs <screen.tsx>`. It prints the tree from the code:
+each library component with its props, its Figma node and the Code Connect template that maps the props to Figma
+properties, the layout views (row or column, gaps and padding in px) and the app's own parts (`ExpenseRow`), each once.
+The `Screen` wrapper is a top bar, content with `gap-6 px-4 pt-4 pb-8` and the footer. The inventory shows every
+branch of a condition and a list's row once: take a screenshot of each state on the simulator for what is on screen.
 
 ## 2. Map to Figma
-- Find each component set by its `figma-node` in the spec (`packages/mobile-ui/src/components/<name>/README.md`).
-  Props map to Figma properties as the `<name>.figma.ts` template shows (it is the same mapping in reverse).
+- Each component's Figma node and template are in the inventory. Props map to Figma properties as the template shows
+  (it is the same mapping in reverse). A node in `nodeOverrides` of `project.config.json` is the project's copy: use that ID.
 - Text properties are set with `setProperties` on the instance (`Card Title`, `Title Text` and others are TEXT
   properties, not switches). Instance swaps (icons) take a component key; when that is not possible, hide the layer.
 - The phone frame: 375 × 812 (L-01), the `iOS Status-bar` instance at the top, `Nav Bar` (TopBar) and, on tab

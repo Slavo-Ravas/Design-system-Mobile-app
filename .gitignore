@@ -22,3 +22,4 @@ apps/mobile/scripts/figma-compare/out/
 
 # Results of agent evals
 evals/results/
+.sync-review/
