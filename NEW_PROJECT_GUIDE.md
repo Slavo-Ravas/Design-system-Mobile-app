@@ -3,6 +3,26 @@
 How to work with this repo, from setting up a client project to a finished prototype in the app. For designers and
 PMs: you say what you want to Claude Code in plain words, and it does the technical work. You make the decisions.
 
+## Why use it
+
+You design in Figma as usual. Claude Code does the mechanical work: code, states, checks on iOS and Android and the
+way back to Figma. You decide at each step.
+
+| Without this repo | With it |
+|---|---|
+| A Figma prototype only clicks between static screens | A real app on a phone or simulator: data, forms, validation, keyboard, sheets, light and dark |
+| Mostly the happy path gets designed | Loading, empty and error states are required, plus worst-case data (`?state=worst`), large text and screen readers |
+| AI tools invent their own fonts, colours and spacing | The agent may use only library components and tokens; lint enforces it |
+| Consistency depends on each person's discipline | Every screen is checked against the project's design rules; you decide on every difference |
+| Figma and code drift apart | Changes go Figma → code with a review page you approve, and prototypes go back to Figma as library instances |
+| Every project starts from zero | Duplicate, restyle, start prototyping; improvements to the base arrive with one command |
+
+The result: from an assignment to something you can put in users' or the client's hands on a real phone in hours, not
+days. Developers get a prototype built from the components they will use, so the handoff is a review, not a
+translation.
+
+## The steps
+
 ```
 Set up a project ─▶ Restyle in Figma ─▶ Bring it into code ─▶ Templates + design rules ─▶ Assignment ─▶ Prototype ─▶ Back to Figma
   (once)              (designer)           (Claude Code)          (design, code, decide)     (5 phases, you decide each)   (new Figma page)
