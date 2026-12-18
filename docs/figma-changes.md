@@ -160,3 +160,17 @@ round 2" (`2433988714863365723`).
 - Only the version line changed. Each node was written only when the result matched the hash of
   `docs/figma-descriptions.json`.
 - Read back: all 87 descriptions match the specs, every node has its documentation link, none missing.
+
+## 2026-12-18 · Documentation links point at the renamed repo
+
+The GitHub repo was renamed from `Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs` to
+`Slavo-Ravas/Design-system-Mobile-app` (branch `rename-repo`). File: Mobile App Library (`9mpQpAPVTVY6FsxGdLL8Yu`).
+Saved version first: "Before: documentation links to renamed repo" (`2433992142240396531`).
+
+| | Before | After |
+|---|---|---|
+| Documentation links (87 nodes) | `https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs/blob/main/packages/mobile-ui/…/README.md` | `https://github.com/Slavo-Ravas/Design-system-Mobile-app/blob/main/packages/mobile-ui/…/README.md` |
+| Descriptions | unchanged | unchanged |
+
+- Written with `node scripts/figma-docs.mjs script`: 87 links set, no description differs from the specs, none missing.
+- Read back: all 87 nodes link to the new repo, none to the old one. A human still has to publish the library.
