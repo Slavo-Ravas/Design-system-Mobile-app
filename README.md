@@ -1,12 +1,27 @@
 # VL Mobile Kit
 
-A design system for iOS and Android apps: the React Native component library `@vacuumlabs/mobile-ui`, linked
-component by component to the Figma file **Mobile App Library**, and a sample app built only from it (a tracker of
-company expenses). It is a template: each client project gets a copy of the repository and of the Figma file, and the
-link between them stays.
+**A design system template for Vacuumlabs client projects on iOS and Android, where the Figma library and the code
+library are one thing.**
 
-**Designers and PMs, start here:** [NEW_PROJECT_GUIDE.md](NEW_PROJECT_GUIDE.md). You say what you want to Claude Code
-in plain words and it does the technical work. **Agents:** [CLAUDE.md](CLAUDE.md).
+Every component in the Figma file **Mobile App Library** has a React Native twin in `@vacuumlabs/mobile-ui` with the
+same name, properties and tokens, linked by Code Connect. Figma decides how things look; this repo decides how they
+behave. For each new project, the Figma file and this repo are duplicated and restyled to the client's brand, and the
+link between them stays, so no project starts from zero.
+
+Its main job is **prototyping with AI**: Claude Code turns a Jira ticket, a brief or Figma screens into a clickable app
+on the iOS Simulator, an Android emulator or a phone, built only from the library, with loading, empty and error
+states, light and dark themes, large text, screen-reader checks and checks against the project's design rules. The
+prototype can then be redrawn in Figma from library instances, so the designer keeps working where they left off.
+
+**Who it's for:** designers and PMs (prototypes, via Claude Code; start with [`NEW_PROJECT_GUIDE.md`](NEW_PROJECT_GUIDE.md)),
+developers (a prototype built from the components the app will use, each with a spec and its code in Figma's Dev Mode)
+and AI agents ([`CLAUDE.md`](CLAUDE.md), [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md)).
+
+**What it isn't:** a production app, and not a published package. The sample app (a tracker of company expenses) and
+the prototypes in `apps/mobile` are for testing ideas and handing them over, not for the App Store or Google Play.
+Everything in them is made up and kept in memory.
+
+## The library
 
 - 78 components (actions, forms, navigation, content, feedback, charts) and five icon sets, in light and dark.
 - Every component has a spec, stories, tests and a Code Connect template, so Figma's Dev Mode shows its real code.
