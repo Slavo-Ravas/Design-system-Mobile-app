@@ -2,7 +2,7 @@
   "$comment": "The project this copy of the mobile design system belongs to. A new project changes only this file (and later its Figma theme). After editing run: node packages/mobile-ui/scripts/project.mjs. It updates figma.config.json (Code Connect) and apps/mobile/app.json. app: the name and IDs of the app in the stores; bundleId is reverse-domain (com.client.app) and must not change after the first store release. designRules.source: \"default\" (docs/design-rules/default.md) or \"project\" (docs/design-rules/project.md, written with the design-rules skill). nodeOverrides (optional): { \"<base node ID>\": \"<project node ID>\" } for base components copied into the project's Figma file later (pull-base-updates).",
   "name": "VL Mobile Kit",
   "figmaFile": "https://www.figma.com/design/9mpQpAPVTVY6FsxGdLL8Yu/Mobile-App-Library",
-  "repo": "https://github.com/Slavo-Ravas/Design-system-Mobile-app-Vacuumlabs",
+  "repo": "https://github.com/Slavo-Ravas/Design-system-Mobile-app",
   "branch": "main",
   "app": {
     "name": "VL Mobile Kit",
