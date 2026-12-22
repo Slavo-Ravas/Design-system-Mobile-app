@@ -61,7 +61,7 @@ connection, a floor map, checking in at the room, administration of rooms.
 
 ## Constraints and platform
 - **Technical:** a prototype with made-up data in memory, no backend. Only components of `@vacuumlabs/mobile-ui`.
-- **Legal:** the name of a meeting can be sensitive (e.g. an interview). Who sees it is an open question.
+- **Legal:** the name of a meeting can be sensitive (e.g. an interview). Only its author sees it (answer 3).
 - **Time:** none given.
 - **iOS and Android:** same look; the back gesture, the pickers and the dialog are the system's. The form works with
   the keyboard open. No permissions are needed. Nothing is cut off with large system text.
@@ -75,9 +75,10 @@ connection, a floor map, checking in at the room, administration of rooms.
 - [ASSUMPTION] Bookings are in steps of 15 minutes, within office hours 8:00–18:00.
 - [ASSUMPTION] Anyone may book any room, no approval is needed.
 
-## Open questions
-1. What does the app open on: the list of rooms, or my bookings with a button to book?
-2. Is the name of the meeting required?
-3. Who sees the name of the meeting: everyone, or only its author?
-4. How long can one booking be, and how far ahead can people book?
-5. What do we show for a room that is free only for part of the chosen time?
+## Answers (approved by the designer, 2026-12-22)
+1. The app opens on the list of free rooms. My bookings is a second tab or a button in the top bar: decided in phase 3.
+2. The name of the meeting is optional. Without it the booking is called "Meeting".
+3. Only the author sees the name. Others see "Taken".
+4. One booking is at most 4 hours long and at most 14 days ahead.
+5. A room that is free only for part of the chosen time is listed separately under the free ones ("Free until 10:30"),
+   and the person can shorten the time.
