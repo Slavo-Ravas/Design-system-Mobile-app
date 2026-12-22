@@ -13,6 +13,8 @@
     "start": "npm run start -w mobile",
     "ios": "npm run ios -w mobile",
     "android": "npm run android -w mobile",
+    "ios:client": "npm run ios:client -w mobile --",
+    "android:client": "npm run android:client -w mobile --",
     "storybook": "npm run storybook -w mobile",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",

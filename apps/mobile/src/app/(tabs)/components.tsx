@@ -8,6 +8,9 @@ import { Screen } from '../../lib/screen';
 export default function Components() {
   return (
     <Screen title="Library">
+      <ActionItemGroup>
+        <ActionItem title="Prototypes" onPress={() => router.push('/prototypes')} />
+      </ActionItemGroup>
       {catalog.map(({ group, screens }) => (
         <View key={group} className="gap-3">
           <Text variant="large" role="heading">

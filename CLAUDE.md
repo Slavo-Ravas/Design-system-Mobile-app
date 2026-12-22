@@ -45,6 +45,7 @@ first. Offer a terminal command only when there is no other way, one at a time, 
 | `DESIGN_SYSTEM.md` | **Prototyping guide**: which component to pick, behaviour rules, screen recipes and where prototypes live. **Read it before building any screen** |
 | `docs/design-rules/` | The **design rules** every new screen follows (IDs like `L-05`, recipes `R-01`…`R-06`): `default.md` (the base's) or `project.md` (the project's); `project.config.json` → `designRules.source` says which applies |
 | `docs/templates.md` | The 6 screen templates: design checklist, status and the process (design in Figma → code in the app → derive the design rules) |
+| `docs/client-testing.md` | Prototypes on a client's phone: the client version of the app, builds, TestFlight, the Android link |
 | `docs/research/<name>/` | Research and decisions of one assignment (`ui-design-flow`) |
 | `scripts/` | Repo tools: `new-prototype.mjs`, `screen-inventory.mjs`, `a11y-check.mjs` |
 | `README.md` | For people: what this is and where to start |
@@ -150,6 +151,8 @@ and sign-in accepts any email and a password of 8 characters.
 | `app/<prototype>` | Prototypes, outside the sign-in guard |
 | `features/<name>` | Data, queries and stores of one feature or prototype |
 | `lib/screen.tsx`, `lib/go-back.ts` | `Screen` and `goBack()` |
+| `app/prototypes.tsx`, `features/prototypes.ts` | The list of prototypes. `ready: true` (only on the designer's word) shows one to the client |
+| `lib/audience.ts` | Whether this build is for a client: only the ready prototypes, nothing else (`client-preview.test.tsx`) |
 | `lib/prototype-tools.tsx` | A prototype's one button: a sheet with the variant switch and every state, drawn by its `_layout.tsx` |
 | `app.test.tsx` | Tests of whole flows |
 | `a11y.test.tsx` | Every screen checked for VoiceOver and TalkBack (`lib/a11y-check.ts`). Add each new screen |
@@ -257,6 +260,7 @@ dark on the iOS Simulator and an Android emulator. If one could not be checked, 
 |---|---|
 | `npm install` | Install everything |
 | `npm run ios` / `npm run android` | Build and open the development app. Expo Go is not used |
+| `npm run ios:client` / `npm run android:client` | The client's version of the app as a release build (`docs/client-testing.md`). `-- --device` for a phone |
 | `npm run storybook` | Component catalog, opened in the same development app |
 | `npm run check` | Lint, types, project file, tokens, specs and tests together. GitHub runs the same. Run it before every commit |
 | `npm run build:docs` | Rebuilds `docs/components.md`, `docs/components.json`, `llms.txt`, `docs/figma-nodes.json`, `docs/figma-descriptions.json` and `docs/figma-guidelines/components.md` after a spec changes |

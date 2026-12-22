@@ -29,6 +29,7 @@ const SNAPSHOT = `${PKG}/docs/figma-components.json`;
 /** The project's own files: when both sides changed them, the project's version stays. */
 export const OURS = [
   'project.config.json',
+  'apps/mobile/src/features/prototypes.ts',
   `${PKG}/tokens/figma-variables.json`,
   `${PKG}/src/theme.css`,
   `${PKG}/docs/figma-check-baseline.json`,

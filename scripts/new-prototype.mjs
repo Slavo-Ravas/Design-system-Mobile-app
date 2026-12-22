@@ -6,10 +6,11 @@
 //                                             with the variant switch and every state (lib/prototype-tools.tsx)
 //   apps/mobile/src/app/<name>/states.tsx     the "All states" screen, where the prototype opens
 //   apps/mobile/src/features/<name>/states.ts the list of states and the screens with variants, used by both
+//   a line in apps/mobile/src/features/prototypes.ts, the list on the Prototypes screen (not ready for a client yet)
 //   apps/mobile/src/features/<name>/          made-up data, queries and the prototype's own parts
 // A prototype is a folder of routes in the one app, not an app of its own: each app would need its own native build.
 // Routes outside the sign-in guard in app/_layout.tsx open without signing in, which is what a prototype wants.
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -98,6 +99,10 @@ for (const [path, text] of Object.entries(files)) {
   writeFileSync(join(ROOT, path), text);
   console.log(`Created ${path}`);
 }
+const list = join(ROOT, 'apps/mobile/src/features/prototypes.ts');
+const entry = `  { name: '${name}', title: '${title}', description: '', start: '/${name}/states', ready: false },\n`;
+writeFileSync(list, readFileSync(list, 'utf8').replace(/\];\n$/, `${entry}];\n`));
+console.log('Added to apps/mobile/src/features/prototypes.ts');
 console.log(
   `Next: build the screens in apps/mobile/src/app/${name}/, list each state and the screens with variants in features/${name}/states.ts, and add the screens to apps/mobile/src/a11y.test.tsx. Reload the app to see the new folder.`,
 );

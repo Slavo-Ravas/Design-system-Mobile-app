@@ -231,6 +231,17 @@ into `main`** or not. Then:
 | It's only for you, no review needed | A **local merge** is enough: say *"Merge the assignment into main"*, then **Push origin** on `main` |
 | It is merged (either way) | A pull request isn't needed any more. Switch to `main` (GitHub Desktop → Current branch → `main`) and delete the assignment's branch (Branch → Delete) |
 
+### Show it to the client
+
+The client can click through the prototypes on their own phone, with no backend. Their version of the app has only a
+list of the prototypes you marked as ready; the sample app, the library and the tools for states are left out.
+
+1. Say *"Mark the prototype orb-142-trip-report ready for the client"*. Claude Code asks for one sentence that
+   introduces it. Until then the client's list doesn't show it.
+2. Try it yourself first: connect your iPhone with a cable and say *"Put the client version on my phone"*.
+3. Send it: iPhone through **TestFlight**, Android through an **installation link**. Both need accounts that a person
+   sets up once. What is needed, the steps and the texts for Apple: [`docs/client-testing.md`](docs/client-testing.md).
+
 ## 6. Prototype back to Figma
 
 Say *"Redraw the prototype in Figma"* (Claude Code also offers it at the end of phase 5). It asks before writing, then

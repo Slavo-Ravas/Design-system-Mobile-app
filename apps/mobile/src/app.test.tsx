@@ -6,6 +6,8 @@ import TabsLayout from './app/(tabs)/_layout';
 import Expenses from './app/(tabs)/expenses';
 import Overview from './app/(tabs)/index';
 import Settings from './app/(tabs)/settings';
+import CompareLayout from './app/compare/_layout';
+import CompareButton from './app/compare/button';
 import ExpenseDetail from './app/expense/[id]';
 import NewExpense from './app/expense/new';
 import SignIn from './app/sign-in';
@@ -31,6 +33,8 @@ const routes = {
   'expense/[id]': ExpenseDetail,
   'expense/new': NewExpense,
   'catalog/[name]': () => null,
+  'compare/_layout': CompareLayout,
+  'compare/button': CompareButton,
 };
 
 test('signing in checks the fields and then opens the overview', async () => {
@@ -63,4 +67,11 @@ test('a new expense needs a name, an amount and a category', async () => {
   await fireEvent.press(await screen.findByRole('button', { name: 'Send for approval' }));
   expect(await screen.findByText('Choose a category.')).toBeOnTheScreen();
   expect(screen.getByText(/Enter an amount/)).toBeOnTheScreen();
+});
+
+test('the compare screens open without signing in, for measuring against Figma', async () => {
+  useSettings.setState({ email: null });
+  await renderRouter(routes, { initialUrl: '/compare/button' });
+  expect(screen).toHavePathname('/compare/button');
+  expect((await screen.findAllByRole('button', { name: 'Button' })).length).toBeGreaterThan(5);
 });

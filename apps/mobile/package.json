@@ -7,6 +7,8 @@
     "start": "expo start --dev-client",
     "ios": "sh ../../scripts/with-mobile-tools.sh expo run:ios",
     "android": "sh ../../scripts/with-mobile-tools.sh expo run:android",
+    "ios:client": "EXPO_PUBLIC_AUDIENCE=client sh ../../scripts/with-mobile-tools.sh expo run:ios --configuration Release",
+    "android:client": "EXPO_PUBLIC_AUDIENCE=client sh ../../scripts/with-mobile-tools.sh expo run:android --variant release",
     "storybook": "STORYBOOK_ENABLED=true expo start --dev-client",
     "storybook:list": "sb-rn-get-stories --config-path .rnstorybook",
     "typecheck": "tsc --noEmit",
