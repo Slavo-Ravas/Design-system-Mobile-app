@@ -14,4 +14,5 @@ export type Prototype = {
 
 /** Every prototype in the app, newest last. `scripts/new-prototype.mjs` adds a line. */
 export const prototypes: Prototype[] = [
+  { name: 'book-a-room', title: 'Book a room', description: '', start: '/book-a-room/states', ready: false },
 ];

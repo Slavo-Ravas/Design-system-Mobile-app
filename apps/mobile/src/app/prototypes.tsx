@@ -1,7 +1,6 @@
-import { Badge, Empty, Icon, Item, Text } from '@vacuumlabs/mobile-ui';
+import { Badge, Empty, Icon, Item, ItemGroup, Text } from '@vacuumlabs/mobile-ui';
 import { router } from 'expo-router';
 import { ChevronRight, Layers } from 'lucide-react-native';
-import { View } from 'react-native';
 
 import { prototypes } from '../features/prototypes';
 import { isClientPreview } from '../lib/audience';
@@ -18,18 +17,17 @@ export default function Prototypes() {
       ) : (
         <>
           <Text className="text-muted-foreground">Choose one to try. The data is made up and starts over when you close the app.</Text>
-          <View className="gap-3">
+          <ItemGroup className="-mx-4">
             {list.map(({ name, title, description, start, ready }) => (
               <Item
                 key={name}
-                variant="outline"
                 title={title}
                 description={description}
                 actions={ready ? <Icon as={ChevronRight} className="size-4" /> : <Badge variant="secondary" label="In progress" />}
                 onPress={() => router.push(start)}
               />
             ))}
-          </View>
+          </ItemGroup>
         </>
       )}
     </Screen>
