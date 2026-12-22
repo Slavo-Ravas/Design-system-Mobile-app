@@ -50,6 +50,10 @@ screens open without signing in.
 ## Starting or continuing
 - A new assignment: take the name from the ticket (above), confirm it with the designer, create the git branch, run
   `node scripts/new-prototype.mjs <name>`, start phase 1.
+- **Look and templates:** in a project (not the base), read `theme.restyle` and `designRules.ownTemplates` in
+  `project.config.json`. If either is missing, ask the two questions of the **new-project** skill (step 5) once, write
+  the answers down and commit them on `main` before creating the branch, so every assignment sees them. Neither answer
+  is a blocker: don't send the designer to restyle or design templates first.
 - "Continue" or the name of an existing assignment: switch to its git branch, read its `README.md` and continue from
   the status there. Re-read the documents of the finished phases before the next one.
 
@@ -193,7 +197,8 @@ whether it is merged into `main`, and what to do next:
 - **After a merge** (either way): a pull request isn't needed any more; switch to `main` and delete the branch
   (GitHub Desktop → Branch → Delete; also on GitHub if it was pushed).
 Always ask whether to redraw the prototype in Figma with `prototype-to-figma` so the designer continues there; it
-redraws **every state of the All states screen**, not only the default, on a page named after the assignment in the
+redraws **every state of the All states screen**, not only the default, on a page named after the assignment, one section per flow of
+`03-user-flow.md`, in the
 project's Figma file (it asks whether to draw light, dark or both). End with one line **Next step: …**.
 
 ## Rules

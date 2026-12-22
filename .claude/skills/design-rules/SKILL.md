@@ -82,7 +82,7 @@ the default value without asking. Write the answers down as you go.
    recipes (group R) point at the template screens of the app.
 2. Show the designer a short summary: counts per group, what changed against the previous set (or the default), the
    open gaps (states not drawn). On their approval set in `project.config.json`:
-   `"designRules": { "source": "project", "templates": "<Templates page node ID>", "approved": "<YYYY-MM-DD>" }`.
+   `"designRules": { "source": "project", "ownTemplates": true, "templates": "<Templates page node ID>", "approved": "<YYYY-MM-DD>" }`.
 3. `node packages/mobile-ui/scripts/design-rules.mjs --check` must pass (every ID decided, every rule well formed).
 4. Update `docs/templates.md` (status table) and rewrite `docs/figma-guidelines/layout.md` and `behavior.md` from the
    new rules (same structure, rule IDs in brackets), then `npm run check` (size limit, rule IDs). Tell the designer

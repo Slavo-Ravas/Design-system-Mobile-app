@@ -39,6 +39,19 @@ Set up a project ─▶ Restyle in Figma ─▶ Bring it into code ─▶ Templa
 | [6. Prototype to Figma](#6-prototype-back-to-figma) | *"Redraw the prototype in Figma"* | `prototype-to-figma` |
 | [7. Updates from the base](#7-updates-from-the-base-template) | *"Pull base updates"* | `pull-base-updates` |
 
+## Keeping the default look and templates
+
+Not every project restyles the library or designs its own templates (for example a product manager who wants to
+prototype straight away). In step 1 Claude Code asks two questions:
+
+| Question | No | Yes |
+|---|---|---|
+| Will you restyle the design system in Figma? | Skip steps 2 and 3: the project keeps the default look | Steps 2 and 3 |
+| Do you have, or will you design, your own screen templates? | Skip step 4: the default templates and rules apply | Step 4 |
+
+With two noes you go from step 1 straight to step 5. You still duplicate the Figma file and the repo, so prototypes
+can go back to Figma (step 6) and you can restyle or add templates later.
+
 ## Before you start (once per computer)
 
 - **Install:** the Claude desktop app (Claude Code runs in its **Code** tab), GitHub Desktop, Figma desktop,
@@ -78,7 +91,10 @@ the repo URL. It:
 - checks that every component survived the Figma copy;
 - writes the component descriptions into your Figma file (with your yes) and builds the app once. The first build
   takes several minutes; the app installs next to the base one under the new name. If iOS asks *Open in "<app
-  name>"?*, tap **Open**.
+  name>"?*, tap **Open**;
+- asks whether you'll restyle the design system and whether you'll have your own screen templates
+  ([see above](#keeping-the-default-look-and-templates)), remembers both answers and gives you your to-do: only the
+  steps of this guide that apply to you, each with what to say.
 
 **You, at the end:**
 1. GitHub Desktop → File → **Add Local Repository** → the new folder → **Publish branch**. (If it offers only
@@ -221,8 +237,11 @@ Say *"Redraw the prototype in Figma"* (Claude Code also offers it at the end of 
 in the project's Figma file it:
 - adds a new page named after the assignment (`🧪 orb-142-trip-report`); nothing else in the file changes;
 - asks whether to draw light, dark or both (one mode is usually enough: you can switch any frame's mode in Figma);
+- shows you the flows it found (steps and their states) so you can correct them before it draws;
 - draws every state from All states as its own 375 × 812 frame, built only from library components with auto layout
   and variables;
+- lays each flow out in its own section: the steps from left to right with labels and arrows, the states of each step
+  below it;
 - lists anything the library couldn't do.
 
 You continue designing on that page.

@@ -19,8 +19,12 @@ routes and UI text are in English. Work on a branch named after the task (`git s
   theme or components since the last sync, the prototype won't match. Quick check: the designer's answer, or
   `node packages/mobile-ui/scripts/figma-fingerprints.mjs --script` run with `use_figma` and `--compare`. If they
   differ, offer **sync-from-figma** first (or go on and say the colours and sizes follow the last synced state).
+- **Look and templates:** `theme.restyle` and `designRules.ownTemplates` in `project.config.json`. In a project (not
+  the base) where either is missing, ask the two questions of the **new-project** skill (step 5) once and write the
+  answers down. With `restyle: false` the project keeps the base look: skip the check above unless the frames visibly
+  use other colours or fonts.
 - **Which design rules:** `designRules.source` in `project.config.json`. With `default`, tell the designer the screens
-  follow the base template's default rules (fine for wireframes and drafts).
+  follow the base template's default rules. That is a complete setup for a project that keeps the default templates.
 - **Figma tools:** use the Figma tools that take a `fileKey`. If `get_design_context` asks for its design-to-code
   guidance, load it with `get_figma_skill` first.
 
@@ -43,6 +47,9 @@ Read first: `DESIGN_SYSTEM.md` (how to build a prototype, which component, how s
 ## 1. Understand what to build
 1. Figma: for each frame `get_screenshot` and `get_design_context`. The context includes the Code Connect snippets
    of library instances: they say which component and props to use. Note anything drawn by hand (not an instance).
+   **No snippets** (the project's Code Connect isn't published yet): take the component's name and variant values from
+   `get_metadata`, find its node in `packages/mobile-ui/docs/figma-nodes.json` (a project's copy: `nodeOverrides` in
+   `project.config.json`) and read its `*.figma.ts` template. Never guess props from pixels.
 2. A written description: list the screens and what each shows; ask about what is missing before you build.
 3. For each screen pick the closest recipe (Sign-in, Overview, List, Detail, Form, Settings) and say which.
 4. List the states each screen needs: default, loading, empty, error, success, disabled, long texts. Ask when the
@@ -54,8 +61,16 @@ Read first: `DESIGN_SYSTEM.md` (how to build a prototype, which component, how s
 - Hand-drawn parts: find the component that does it; if none, say so and propose it.
 - Spacing, colour and type come from token classes (`docs/tokens.md`), following the rules (S-01 steps, T-…, C-…).
   A value in Figma that is not a token is a question for the designer, not a hard-coded number.
-- Where Figma and the rules disagree, follow the frames and name the rule (`CLAUDE.md`: a request that breaks a rule
-  is followed and the rule named).
+- **Sample content** left in library instances (default titles, sample photos, placeholder icons) is not the design:
+  replace it with realistic content for the screen (`DESIGN_SYSTEM.md` 1.4) and list what you chose.
+- **Check the design against the design rules before writing code** (the procedure "Checking a design against the
+  rules" in the **design-rules** skill). List each difference with its rule ID and let the designer decide for each:
+  an exception for this screen, a change to the rule, or building it by the rule. Don't pick silently. What the frames
+  don't show (states, keyboard, behaviour) follows the rules without asking. This doesn't apply to coding the
+  templates: there the frames are the new source of the rules.
+- A **written request** that breaks a rule is followed and the rule named (`CLAUDE.md`).
+- Where Figma and the guide disagree and no rule decides: Figma wins for layout and look, `DESIGN_SYSTEM.md` §4 and the
+  component specs win for behaviour. Name each such choice in the hand-over.
 
 ## 3. Build
 1. Routes in `apps/mobile/src/app/`, data and queries in `apps/mobile/src/features/<name>/` (TanStack Query with
@@ -65,7 +80,13 @@ Read first: `DESIGN_SYSTEM.md` (how to build a prototype, which component, how s
    `maintainVisibleContentPosition={{ disabled: true }}`.
 4. States: `Skeleton` on first loading, `Empty` with an action, error `Alert` with "Try again" (the "No connection"
    switch in Settings makes every request fail), `toast()` after success, `loading` on the button while it waits.
-5. Imports only from `@vacuumlabs/mobile-ui` (and the icon-set paths). No hard-coded colours, sizes or React Native
+5. Every state opens from a link and is listed in `features/<name>/states.ts` (the All states screen): `?state=` for
+   data (`loading`, `empty`, `error`, `worst`), `?demo=` for states that need a tap (an open sheet, a validation error).
+6. `?state=worst` returns **realistic worst-case data**: the longest plausible names (a company's full legal name, a
+   double-barrelled surname), a two-letter name, an empty optional value, very large and very small amounts, a negative
+   one where it can happen, a long note, diacritics and an emoji. Plausible values, never "aaaa…". It comes through the
+   made-up data (`features/<name>/api.ts`), never by editing the screen.
+7. Imports only from `@vacuumlabs/mobile-ui` (and the icon-set paths). No hard-coded colours, sizes or React Native
    elements the library replaces; lint stops them.
 
 ## 4. Check
@@ -79,7 +100,34 @@ Read first: `DESIGN_SYSTEM.md` (how to build a prototype, which component, how s
    come from the library (`FIGMA-FIXES.md`).
 4. Go through the rules that apply and list any exception with its rule ID.
 
+Then the quality checks. They find what comparing screenshots misses; run all four on every screen:
+1. **Screen readers:** `node scripts/a11y-check.mjs` passes for every new screen. The script can't hear the order or
+   see touch sizes: read the screen's tree on the simulator (`inspect`) and check that the order makes sense, that
+   icon-only buttons say what they do and that errors are read out.
+2. **Worst case:** open every `?state=worst` in the default and in large text, on iOS and Android. Look for text cut
+   off or running out of its box, badges and amounts pushed out, squashed avatars, a separator with nothing after it,
+   a bottom button that covers content. Typical fixes: `flex-1` (and `min-w-0`) on the text column, `shrink-0` on what must keep its size,
+   minimum instead of fixed heights. If the **`break-ui`** skill is installed, use it for ideas of what to try.
+3. **Code against the specs:** for every library component used, compare the code with its spec's MUST rules and
+   invalid combinations, above all those checked by `manual (review by hand)`, which lint doesn't catch. Then by hand: each field has the
+   right keyboard and Next / Done, buttons are `loading` while a request runs, pressing twice doesn't send twice,
+   leaving a screen and coming back works, long lists use a virtualised list, dates and amounts follow the F rules.
+4. **Copy:** read every label, button, error, empty state and toast against the W rules (if the **`clarify`** skill is
+   installed, use it). Buttons say what happens, errors say what happened and what to do next, and one thing has one
+   name on every screen.
+
+Fix what is in the prototype and run the checks again on what you changed. A problem inside a library component or a
+token is not fixed in the prototype: list it for the designer (in an assignment, in its `README.md` under "For the
+library"). Don't use "make it look better" skills here (`CLAUDE.md` → Building prototypes).
+
 ## 5. Hand over
-What was built, the screenshots, which states exist and how to reach them, exceptions to the rules, and what the
-library is missing. Commit locally; the designer pushes in GitHub Desktop (**Push origin**). Offer **prototype-to-figma**
+Briefly:
+- what was built, the screenshots, which states exist and how to reach them (`<scheme>://<name>/states`);
+- which design rules applied (default or project), the differences and what the designer decided for each, and
+  decisions no rule covered (candidates for **design-rules**);
+- what in Figma had no equivalent in code and what you used instead;
+- what the quality checks found that the prototype can't fix, and compositions that could become library components;
+- what could not be checked (for example no Android emulator). Never claim it was.
+
+Commit locally; the designer pushes in GitHub Desktop (**Push origin**). Offer **prototype-to-figma**
 to draw the screens back into Figma. End with one line **Next step: …**.

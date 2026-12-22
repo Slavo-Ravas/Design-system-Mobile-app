@@ -12,6 +12,11 @@
 // nodeOverrides (optional): { "<base node ID>": "<project node ID>" } for a component the project's Figma file got
 // after it was duplicated (copied in from the base library, which gives it a new ID). Scripts that read or write
 // Figma use the project's ID; the snapshots and specs keep the base ID.
+//
+// The two answers of the new-project skill (optional, true or false; missing = not asked yet, skills then ask):
+//   theme.restyle             the project restyles the Figma library
+//   designRules.ownTemplates  the project has, or will have, its own screen templates. designRules.source stays
+//                             "default" until the design-rules skill has the project's rules approved.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -45,6 +50,10 @@ export function loadProject() {
   if (!/^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*){2,}$/.test(app.bundleId ?? '')) errors.push(`app.bundleId must look like com.client.app (lowercase, no dashes), got "${app.bundleId}"`);
   const rules = raw.designRules?.source ?? 'default';
   if (!['default', 'project'].includes(rules)) errors.push(`designRules.source must be "default" or "project", got "${rules}"`);
+  const restyle = raw.theme?.restyle ?? null;
+  if (restyle !== null && typeof restyle !== 'boolean') errors.push(`theme.restyle must be true or false, got "${restyle}"`);
+  const ownTemplates = raw.designRules?.ownTemplates ?? null;
+  if (ownTemplates !== null && typeof ownTemplates !== 'boolean') errors.push(`designRules.ownTemplates must be true or false, got "${ownTemplates}"`);
   const nodeOverrides = raw.nodeOverrides ?? {};
   for (const [from, to] of Object.entries(nodeOverrides)) {
     if (!NODE.test(from) || !NODE.test(String(to))) errors.push(`nodeOverrides: "${from}": "${to}" must map node IDs like "12:34"`);
@@ -61,6 +70,9 @@ export function loadProject() {
     branch,
     app,
     designRules: rules,
+    /** The two answers of the new-project skill: true, false or null (not asked yet). */
+    restyle,
+    ownTemplates,
     nodeOverrides,
     /** The node's ID in the project's Figma file (a base ID, or its override). */
     projectNode: (id) => nodeOverrides[id] ?? id,
@@ -140,7 +152,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.error(problems.join('\n'));
       process.exit(1);
     }
-    console.log(`Project "${project.name}": ${project.isBase ? 'the base Figma file' : `Figma file ${project.fileKey}`}, ${project.designRules} design rules.`);
+    const answer = (value) => (value === null ? 'not asked yet' : value ? 'yes' : 'no');
+    const answers = project.isBase ? '' : ` Restyle: ${answer(project.restyle)}. Own templates: ${answer(project.ownTemplates)}.`;
+    console.log(`Project "${project.name}": ${project.isBase ? 'the base Figma file' : `Figma file ${project.fileKey}`}, ${project.designRules} design rules.${answers}`);
   } else {
     for (const [path, text, name] of files) if (readFileSync(path, 'utf8') !== text) {
       writeFileSync(path, text);
