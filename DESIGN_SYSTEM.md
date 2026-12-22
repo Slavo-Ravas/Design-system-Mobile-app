@@ -38,6 +38,9 @@ prototype, **`figma-to-prototype`** for Figma screens, **`prototype-to-figma`** 
   which takes minutes, and each app would need its own store ID. Run `node scripts/new-prototype.mjs <name>`: it
   creates `apps/mobile/src/app/<name>/` with the **All states** screen, `apps/mobile/src/features/<name>/` for data and
   parts, and `docs/research/<name>/README.md`. Prototype screens open without signing in.
+- **For the client:** the script also adds the prototype to `apps/mobile/src/features/prototypes.ts` with `ready: false`.
+  Once the designer says the client may see it, set `ready: true`, `start` to its first real screen and `description`
+  to one sentence for the client. How the client gets it: [`docs/client-testing.md`](docs/client-testing.md).
 - Leave the sample app's screens unchanged. They are the coded templates (§5).
 - Leave `packages/mobile-ui` unchanged during prototyping. If the library seems to be missing something, tell the
   user instead of adding it (a new component comes from Figma through `sync-from-figma`).

@@ -11,6 +11,7 @@ import Overview from './app/(tabs)/index';
 import Settings from './app/(tabs)/settings';
 import ExpenseDetail from './app/expense/[id]';
 import NewExpense from './app/expense/new';
+import Prototypes from './app/prototypes';
 import SignIn from './app/sign-in';
 import { a11yProblems } from './lib/a11y-check';
 import { catalog } from './lib/catalog';
@@ -31,6 +32,7 @@ const routes = {
   '(tabs)/settings': Settings,
   'expense/[id]': ExpenseDetail,
   'expense/new': NewExpense,
+  prototypes: Prototypes,
 };
 
 /** The URL and a text that is there once the screen has loaded. */
@@ -42,6 +44,7 @@ const screens: [string, string, string | null][] = [
   ['settings', '/settings', 'Dark mode'],
   ['expense detail', '/expense/1', 'What for'],
   ['new expense', '/expense/new', 'Send for approval'],
+  ['prototypes', '/prototypes', 'Prototypes'],
 ];
 
 test.each(screens)('%s screen', async (_, url, loaded) => {

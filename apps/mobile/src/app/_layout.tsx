@@ -9,6 +9,7 @@ import { useEffect, useState } from 'react';
 import { useCSSVariable, useUniwind } from 'uniwind';
 
 import { useSettings } from '../features/settings/store';
+import { isClientPreview } from '../lib/audience';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -40,14 +41,18 @@ export default function RootLayout() {
             statusBarStyle: statusBar,
           }}
         >
-          <Stack.Protected guard={signedIn} redirectTo="/sign-in">
+          {/* A client's build has only the list of prototypes and the prototypes themselves. */}
+          <Stack.Protected guard={!isClientPreview && signedIn} redirectTo={isClientPreview ? '/prototypes' : '/sign-in'}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="expense/new" />
             <Stack.Screen name="expense/[id]" />
             <Stack.Screen name="catalog/[name]" />
           </Stack.Protected>
-          <Stack.Protected guard={!signedIn} redirectTo="/">
+          <Stack.Protected guard={!isClientPreview && !signedIn} redirectTo={isClientPreview ? '/prototypes' : '/'}>
             <Stack.Screen name="sign-in" />
+          </Stack.Protected>
+          <Stack.Protected guard={!isClientPreview} redirectTo="/prototypes">
+            <Stack.Screen name="compare" />
           </Stack.Protected>
         </Stack>
       </MobileUIProvider>

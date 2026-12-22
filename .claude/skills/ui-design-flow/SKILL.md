@@ -196,6 +196,10 @@ whether it is merged into `main`, and what to do next:
   (*"Merge the assignment into main"*: `git switch main && git merge <name>`), then they push `main`.
 - **After a merge** (either way): a pull request isn't needed any more; switch to `main` and delete the branch
   (GitHub Desktop → Branch → Delete; also on GitHub if it was pushed).
+Ask whether the client may see the prototype. Only on a yes set `ready: true`, `start` (its first real screen) and
+`description` (one sentence for the client) in `apps/mobile/src/features/prototypes.ts`; sending it is
+`docs/client-testing.md`.
+
 Always ask whether to redraw the prototype in Figma with `prototype-to-figma` so the designer continues there; it
 redraws **every state of the All states screen**, not only the default, on a page named after the assignment, one section per flow of
 `03-user-flow.md`, in the
